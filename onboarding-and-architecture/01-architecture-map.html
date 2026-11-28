@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L&D Agent & Skill Ecosystem — Interactive Architecture Map</title>
+  <meta name="description" content="Interactive clickable architecture map of the 8-stage L&D process flow, 4 Langdock Agents, 14 modular Pocock-style Skills, and Confluence/Jira/M365 integrations." />
+  <style>
+    :root {
+      --bg-canvas: #f6f4ef;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eeeae1;
+      --bg-elevated: #faf9f6;
+      --ink-primary: #172126;
+      --ink-secondary: #4a5860;
+      --ink-muted: #6e7c85;
+      --border-hairline: #dcd6c9;
+      --border-strong: #b8b0a0;
+      --accent-teal: #176656;
+      --accent-teal-soft: #e3f1ed;
+      --accent-amber: #9c6512;
+      --accent-amber-soft: #f9eedb;
+      --accent-clay: #b54d2b;
+      --accent-clay-soft: #faeae4;
+      --accent-slate: #2c4c66;
+      --accent-slate-soft: #e5eef5;
+      --shadow-card: 0 2px 6px rgba(23, 33, 38, 0.05), 0 1px 2px rgba(23, 33, 38, 0.04);
+      --shadow-focus: 0 10px 28px rgba(23, 33, 38, 0.10);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #12181c;
+      --bg-surface: #1a2228;
+      --bg-subtle: #232d35;
+      --bg-elevated: #1f2930;
+      --ink-primary: #eef2f4;
+      --ink-secondary: #b4c0c7;
+      --ink-muted: #82929b;
+      --border-hairline: #2d3a43;
+      --border-strong: #465865;
+      --accent-teal: #3fb69e;
+      --accent-teal-soft: rgba(63, 182, 158, 0.15);
+      --accent-amber: #e2a444;
+      --accent-amber-soft: rgba(226, 164, 68, 0.15);
+      --accent-clay: #e07a58;
+      --accent-clay-soft: rgba(224, 122, 88, 0.15);
+      --accent-slate: #6da8d6;
+      --accent-slate-soft: rgba(109, 168, 214, 0.15);
+      --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-focus: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout Shell */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .brand-block p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 13px;
+      min-width: 210px;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+    }
+
+    .btn-ghost {
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .filter-bar {
+      padding: 10px 24px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .phase-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--accent-teal);
+      color: var(--ink-primary);
+    }
+    .pill-btn.active {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .pill-btn.active {
+      color: #0d1514;
+    }
+
+    .hint-caption {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 410px;
+      gap: 22px;
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Section Headings */
+    .layer-section {
+      margin-bottom: 26px;
+    }
+
+    .layer-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .layer-header h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+    }
+
+    .layer-header span {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* 1. Process Flow Pipeline */
+    .flow-track {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(128px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .stage-node {
+      position: relative;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 11px 11px 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+    }
+    .stage-node:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-teal);
+    }
+    .stage-node.selected {
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 2px var(--accent-teal), var(--shadow-focus);
+    }
+    .stage-node.related {
+      border-color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+    }
+    .stage-node.dimmed, .agent-card.dimmed, .skill-card.dimmed, .system-card.dimmed {
+      opacity: 0.32;
+    }
+
+    .stage-step-num {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-teal);
+      margin-bottom: 4px;
+    }
+    .stage-node.gate-node .stage-step-num {
+      color: var(--accent-amber);
+    }
+
+    .stage-title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .stage-meta {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    /* 2. Agents Grid */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .agents-grid { grid-template-columns: 1fr; }
+    }
+
+    .agent-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+    }
+    .agent-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-slate);
+    }
+    .agent-card.selected {
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 2px var(--accent-teal), var(--shadow-focus);
+    }
+    .agent-card.related {
+      border-color: var(--accent-teal);
+    }
+
+    .agent-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge-teal { background: var(--accent-teal-soft); color: var(--accent-teal); }
+    .badge-slate { background: var(--accent-slate-soft); color: var(--accent-slate); }
+    .badge-amber { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .badge-clay { background: var(--accent-clay-soft); color: var(--accent-clay); }
+
+    .agent-title {
+      margin: 0 0 5px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .agent-desc {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mini-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .mini-chip:hover {
+      border-color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+    }
+
+    /* 3. Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 10px;
+    }
+
+    .skill-card {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
+    }
+    .skill-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-teal);
+    }
+    .skill-card.selected {
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 2px var(--accent-teal), var(--shadow-focus);
+    }
+    .skill-card.related {
+      border-color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+    }
+
+    .skill-slug {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-teal);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .skill-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .skill-pocock {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    /* 4. Tool & Governance Spine */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .system-card {
+      text-align: left;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease, opacity 0.2s ease;
+    }
+    .system-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+    .system-card.selected {
+      border-color: var(--accent-teal);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 2px var(--accent-teal), var(--shadow-focus);
+    }
+    .system-card.related {
+      border-color: var(--accent-teal);
+    }
+
+    .system-role {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .system-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .system-summary {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Right Inspector Panel */
+    .inspector {
+      position: sticky;
+      top: 76px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-focus);
+      max-height: calc(100vh - 98px);
+      overflow-y: auto;
+    }
+
+    .inspector-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .inspector h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .inspector-sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .detail-block {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    .detail-block h4 {
+      margin: 0 0 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink-primary);
+    }
+    .detail-list li {
+      margin-bottom: 5px;
+    }
+
+    .prompt-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--ink-primary);
+      white-space: pre-wrap;
+      margin-bottom: 8px;
+    }
+
+    .copy-btn {
+      background: var(--accent-teal);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .copy-btn {
+      color: #0d1514;
+    }
+
+    .file-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-block">
+      <h1>L&D Spec-Driven Agent &amp; Skill Architecture Map</h1>
+      <p>Click any Process Stage, Langdock Agent, Skill (`SKILL.md`), or Platform Node to inspect its contracts, guardrails, and starter prompts.</p>
+    </div>
+    <div class="toolbar">
+      <input id="architecture-search" class="search-input" type="search" placeholder="Filter skills, tools, or stages..." aria-label="Filter architecture components" />
+      <button id="reset-highlight-btn" class="btn-ghost" type="button">Reset Highlight</button>
+      <a id="open-intro-link" class="btn-ghost" href="03-ecosystem-intro-animation.html">Watch 50s Intro Animation &rarr;</a>
+      <button id="theme-toggle-btn" class="btn-ghost" type="button" aria-label="Toggle color theme">Dark Mode</button>
+    </div>
+  </header>
+
+  <nav class="filter-bar" aria-label="Workflow phase filter">
+    <div class="phase-pills" id="phase-pills">
+      <button class="pill-btn active" data-phase="all" type="button">All Layers (Full Spine)</button>
+      <button class="pill-btn" data-phase="discovery" type="button">1. Discovery &amp; Spec</button>
+      <button class="pill-btn" data-phase="backlog" type="button">2. Jira Ticket Graph</button>
+      <button class="pill-btn" data-phase="build" type="button">3. Multimodal Build</button>
+      <button class="pill-btn" data-phase="qaloc" type="button">4. QA, Lead-Lock &amp; Localization</button>
+    </div>
+    <span class="hint-caption">Lead Language: <strong>English (Always)</strong> &middot; Per-Project Options: <strong>DE, NL, SV, PL, CS, RO, IT</strong></span>
+  </nav>
+
+  <main class="workspace">
+    <div class="map-canvas">
+      <!-- LAYER 1: PROCESS FLOW -->
+      <section class="layer-section" aria-labelledby="heading-process">
+        <div class="layer-header">
+          <h2 id="heading-process">1. End-to-End Process Flow (8 Stages)</h2>
+          <span>Inspired by Matt Pocock’s <code>grill &rarr; to-spec &rarr; to-tickets &rarr; implement &rarr; review &rarr; retro</code></span>
+        </div>
+        <div class="flow-track" id="flow-track"></div>
+      </section>
+
+      <!-- LAYER 2: 4 LANGDOCK AGENTS -->
+      <section class="layer-section" aria-labelledby="heading-agents">
+        <div class="layer-header">
+          <h2 id="heading-agents">2. Langdock Specialized Agents (4 Role Environments)</h2>
+          <span>Operated exclusively by Core L&amp;D &middot; Two-Step Chat Commit enforced</span>
+        </div>
+        <div class="agents-grid" id="agents-grid"></div>
+      </section>
+
+      <!-- LAYER 3: 14 MODULAR SKILLS -->
+      <section class="layer-section" aria-labelledby="heading-skills">
+        <div class="layer-header">
+          <h2 id="heading-skills">3. Modular Langdock Skills (14 Uploadable <code>.zip</code> Bundles)</h2>
+          <span>Stateless reusable instructions + bundled <code>references/</code> playbooks</span>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+      </section>
+
+      <!-- LAYER 4: TOOLS, PLATFORMS & GOVERNANCE -->
+      <section class="layer-section" aria-labelledby="heading-systems">
+        <div class="layer-header">
+          <h2 id="heading-systems">4. Memory, Execution &amp; Authoring Tool Spine</h2>
+          <span>Zero extra license cost (No Copilot Studio or Copilot Cowork needed)</span>
+        </div>
+        <div class="systems-grid" id="systems-grid"></div>
+      </section>
+    </div>
+
+    <!-- STICKY INSPECTOR PANEL -->
+    <aside class="inspector" id="inspector-panel" aria-live="polite"></aside>
+  </main>
+
+  <script>
+    const DATA = {
+      stages: [
+        {
+          id: "stage-1", step: "01", phase: "discovery", title: "Intake & SME Docs", meta: "SharePoint + Jira",
+          summary: "Stakeholder training request arrives and raw SME slide decks, SOPs, or Teams call recordings land in SharePoint `/01-SME-Inputs/`.",
+          agents: ["agent-1"], skills: ["grill-discovery", "pedagogy-and-brand-voice"], systems: ["sys-sharepoint", "sys-jira", "sys-confluence"],
+          inputs: ["Stakeholder business request", "Raw SME decks, SOP PDFs, Teams transcripts"],
+          outputs: ["Pre-read baseline summary in Agent 1 (zero repetitive questions)"],
+          guardrails: ["Never jump straight from raw SME slides into storyboarding.", "Check Confluence first for overlapping existing modules."],
+          prompt: "Grill me on a new stakeholder training request — read the SME files in SharePoint /Initiatives/[LND-101]/01-SME-Inputs/ first."
+        },
+        {
+          id: "stage-2", step: "02", phase: "discovery", title: "Grill & SME Brief", meta: "Agent 1 (@grill)",
+          summary: "Agent 1 interviews the ID in 2–4 frontier rounds—challenging 'course-by-default' requests, confirming per-project languages, and exporting a 15-min SME Gap Brief.",
+          agents: ["agent-1"], skills: ["grill-discovery", "to-sme-questionnaire", "domain-glossary-adr", "pedagogy-and-brand-voice"], systems: ["sys-langdock", "sys-confluence", "sys-sharepoint"],
+          inputs: ["Pre-read SharePoint docs", "Confluence Domain Glossary & Modality Matrix"],
+          outputs: ["Discovery Settlement Ledger", "15-minute `[LND-XXX] SME Discovery & Gap Brief` (.docx / Confluence)"],
+          guardrails: ["Max 3–5 frontier questions per turn.", "Push back when WalkMe SmartTips beat a 30-minute Rise course.", "Confirm English Lead + project subset from {DE, NL, SV, PL, CS, RO, IT}."],
+          prompt: "Generate a 15-minute async @to-sme-questionnaire .docx from our open discovery gaps so our SME only verifies what's missing."
+        },
+        {
+          id: "stage-3", step: "03", phase: "discovery", title: "Confluence LDS Spec", meta: "@to-learning-spec",
+          summary: "Settled decisions + SME answers become the canonical Confluence Learning Design Spec (LDS) alongside updated Glossary, DNT, and LD-ADR records.",
+          agents: ["agent-1"], skills: ["to-learning-spec", "domain-glossary-adr", "pedagogy-and-brand-voice"], systems: ["sys-confluence"],
+          inputs: ["Settled Discovery Ledger", "Completed SME Gap Brief"],
+          outputs: ["Approved `[LND-XXX] Learning Design Specification (LDS)` in Confluence", "Updated Multilingual Glossary & DNT Registry"],
+          guardrails: ["Every deliverable (`DEL-*`) must trace to observable Bloom's objectives (`BO-*`)—ban 'understand/know'.", "Two-Step Commit: preview full LDS in Canvas before writing to Confluence."],
+          prompt: "Draft the Confluence Learning Design Spec (@to-learning-spec) for [LND-101] with English Lead and German + Dutch selected for this project."
+        },
+        {
+          id: "stage-4", step: "04", phase: "backlog", title: "Jira Ticket Graph", meta: "Agent 2 (@to-tickets)",
+          summary: "Agent 2 decomposes the approved Confluence LDS into self-contained English Lead Stories plus blocked per-project Localization Stories in Jira.",
+          agents: ["agent-2"], skills: ["to-jira-tickets", "ld-status-and-handoff"], systems: ["sys-jira", "sys-confluence"],
+          inputs: ["Approved Confluence LDS (`[LND-XXX]`)"],
+          outputs: ["Jira Epic + English Lead Stories (`lang:lead-en`) + `blocks` dependency links", "Blocked Localization Stories only for project-selected languages"],
+          guardrails: ["Refuse to split unresolved `[OPEN BLOCKER]` specs across multiple tickets.", "Preview full ticket table in chat before creating Jira issues.", "Omit localization tickets completely when project is `English Only` (`i18n:none`)."],
+          prompt: "Read the approved Confluence LDS for [LND-101] and preview the full Jira Epic, Lead EN Stories, selected Localization stories, and dependency links."
+        },
+        {
+          id: "stage-5", step: "05", phase: "build", title: "Multimodal Build", meta: "Agent 3 (1 Chat/Ticket)",
+          summary: "Agent 3 executes one Jira Story per fresh chat—publishing the Confluence Storyboard AND exporting the Tool-Native Prompt / Magic-Import Pack.",
+          agents: ["agent-3"], skills: ["implement-rise", "implement-synthesia", "implement-walkme", "implement-workshop", "pedagogy-and-brand-voice"], systems: ["sys-confluence", "sys-sharepoint", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
+          inputs: ["Single Jira Story (`[LND-YYY]`)", "Confluence LDS + Glossary + SharePoint SME inputs"],
+          outputs: ["Canonical Confluence Storyboard", "Rise Magic-Import `.docx` / Synthesia 135-WPM Studio Pack / WalkMe Blueprint / M365 Copilot `.pptx` & `.docx` Pack"],
+          guardrails: ["Bake +30% character headroom and <=135 WPM spoken pacing into every English Lead draft.", "Quote UI strings (`\"Submit\"`) to protect against case inflection.", "Zero sentences baked into `.png` images."],
+          prompt: "Pick up Jira Story [LND-103] (Articulate Rise 360 Lead EN): draft the Confluence Block Storyboard and export the stripped Magic-Import .docx + Rise AI prompts."
+        },
+        {
+          id: "stage-6", step: "06", phase: "qaloc", title: "Fresh-Context QA", meta: "Agent 4 (@qa-review)",
+          summary: "In an unbiased fresh session, Agent 4 audits the Storyboard against the LDS, Glossary, WCAG 2.1 AA, and +30% localization headroom before SMEs see it.",
+          agents: ["agent-4"], skills: ["qa-review", "pedagogy-and-brand-voice", "domain-glossary-adr"], systems: ["sys-confluence", "sys-jira"],
+          inputs: ["Confluence Storyboard", "Parent Confluence LDS + Glossary & DNT Registry"],
+          outputs: ["Categorized QA Audit (`Blockers` vs `Improvements` with exact rewrites)", "Gate Verdict (`Ready for SME Review`)"],
+          guardrails: ["Separate authoring (Agent 3) from QA (Agent 4) so drafting blindspots are caught.", "Verify every `BO-*` has active practice, not passive reading."],
+          prompt: "Run a fresh-context @qa-review on Confluence Storyboard [LND-103] against parent LDS [LND-101] and our Glossary."
+        },
+        {
+          id: "stage-7", step: "07", phase: "qaloc", isGate: true, title: "Lead Locked Gate", meta: "Jira Status #6 (EN)",
+          summary: "Hard human sign-off gate: SME & Sponsor approve the English Lead asset. Moving Jira to `6. Lead Locked` unblocks the project's selected target languages.",
+          agents: ["agent-2", "agent-4"], skills: ["ld-status-and-handoff", "localize-pack"], systems: ["sys-jira", "sys-sharepoint", "sys-lang-policy"],
+          inputs: ["QA-passed Storyboard + Built Review 360 / Synthesia / WalkMe / Deck asset"],
+          outputs: ["Signed-off English Lead exports in `/03-Lead-Exports/`", "Unblocked Jira `modality:localization` tickets (or direct move to `Published` if English-only)"],
+          guardrails: ["English is ALWAYS the Lead Language.", "Never run `@localize-pack` before `6. Lead Locked`—prevents multi-language SME rework."],
+          prompt: "Verify whether all English Lead stories under Epic [LND-101] have reached 6. Lead Locked and are ready for localization."
+        },
+        {
+          id: "stage-8", step: "08", phase: "qaloc", title: "Localize & Retro", meta: "DE·NL·SV·PL·CS·RO·IT",
+          summary: "Agent 4 generates Glossary-enforced localization packs strictly for the project's chosen languages, then runs `@retro-improve-ecosystem` post-launch.",
+          agents: ["agent-4"], skills: ["localize-pack", "retro-improve-ecosystem", "domain-glossary-adr"], systems: ["sys-lang-policy", "sys-confluence", "sys-jira", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
+          inputs: ["`Lead Locked` English Storyboard/Exports", "Project Target Languages from LDS", "Confluence Glossary & DNT Registry"],
+          outputs: ["Rise XLIFF/Glossary Brief, Synthesia timing-checked localized scripts, WalkMe Multi-Language CSV, M365 localized `.docx` packs", "Surgical `SKILL.md` retro diffs"],
+          guardrails: ["Enforce UTF-8 diacritics (Romanian comma-below `ș/ț`, Polish `ą/ę/ł`, Czech `ř/ů`, Swedish `å/ä/ö`).", "Auto-tighten German/Polish/Romanian/Italian Synthesia scenes if duration overflows >18%."],
+          prompt: "English Lead Story [LND-103] is now Lead Locked. Generate @localize-pack for this project's selected languages (German de-DE and Polish pl-PL)."
+        }
+      ],
+
+      agents: [
+        {
+          id: "agent-1", badge: "Agent 01", badgeClass: "badge-teal", phase: "discovery",
+          name: "L&D Strategist & Spec Architect",
+          desc: "Runs frontier needs-analysis grilling, extracts SharePoint SME docs into 15-min questionnaires, settles modality + per-project language scope, and publishes Confluence LDS blueprints.",
+          skills: ["grill-discovery", "to-sme-questionnaire", "to-learning-spec", "domain-glossary-adr", "pedagogy-and-brand-voice"],
+          systems: ["sys-langdock", "sys-confluence", "sys-sharepoint", "sys-jira"],
+          permissions: ["Confluence: Read, Create & Update Pages (Two-Step Commit)", "SharePoint/M365: Read SME files & transcripts", "Jira: Read-only intake lookup", "Tools: Canvas, File Creation (.docx), Search Meetings"],
+          file: "agents/01-learning-strategist-and-spec-architect.md",
+          prompt: "Grill me on a new stakeholder training request — here is what they asked for and where the SME slides live:"
+        },
+        {
+          id: "agent-2", badge: "Agent 02", badgeClass: "badge-slate", phase: "backlog",
+          name: "L&D Delivery & Backlog Lead",
+          desc: "Converts approved Confluence LDS pages into dependency-linked Jira Epics, English Lead Stories, and Lead-Locked Localization Stories; writes handoffs & status reports.",
+          skills: ["to-jira-tickets", "ld-status-and-handoff"],
+          systems: ["sys-langdock", "sys-jira", "sys-confluence"],
+          permissions: ["Jira: Read, Create, Update, Link (`blocks`), Comment (Two-Step Commit)", "Confluence: Read LDS & Append Jira Deliverable Table", "Tools: File Creation"],
+          file: "agents/02-ld-delivery-and-backlog-lead.md",
+          prompt: "Read the approved Confluence LDS for [LND-101] and preview the full Jira Epic, Lead EN Stories, selected project Localization tickets, and dependency breakdown."
+        },
+        {
+          id: "agent-3", badge: "Agent 03", badgeClass: "badge-clay", phase: "build",
+          name: "L&D Multimodal Content Studio",
+          desc: "Executes one Jira Story per fresh chat to produce paired Confluence Storyboards + Tool-Native Execution Packs for Rise 360, Synthesia, WalkMe, and M365 Copilot Workshops.",
+          skills: ["implement-rise", "implement-synthesia", "implement-walkme", "implement-workshop", "pedagogy-and-brand-voice"],
+          systems: ["sys-langdock", "sys-confluence", "sys-jira", "sys-sharepoint", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
+          permissions: ["Confluence: Read LDS/Glossary & Write Storyboards", "Jira: Read Story & Update Asset Links", "SharePoint: Read SME inputs", "Tools: Canvas + File Creation (.docx, .md, .csv)"],
+          file: "agents/03-multimodal-content-studio.md",
+          prompt: "Pick up Jira Story [LND-102] (Synthesia Lead EN): draft a 2-minute (~270-word) scene-by-scene avatar script and Synthesia Studio prompt pack."
+        },
+        {
+          id: "agent-4", badge: "Agent 04", badgeClass: "badge-amber", phase: "qaloc",
+          name: "L&D QA, Localization & Retro Auditor",
+          desc: "Audits storyboards in a fresh session against the LDS and i18n rubrics, builds post–Lead-Lock localization packs (DE, NL, SV, PL, CS, RO, IT), and runs skill retrospectives.",
+          skills: ["qa-review", "localize-pack", "retro-improve-ecosystem", "pedagogy-and-brand-voice", "domain-glossary-adr"],
+          systems: ["sys-langdock", "sys-confluence", "sys-jira", "sys-lang-policy"],
+          permissions: ["Confluence: Read LDS/Storyboards & Write QA/Localization Packs", "Jira: Read/Update Gate Status & QA Comments", "Tools: Canvas + File Creation (.docx, .csv)"],
+          file: "agents/04-qa-localization-and-retro-auditor.md",
+          prompt: "Run a fresh-context @qa-review on Confluence Storyboard [LND-103] against its parent LDS [LND-101] and Glossary."
+        }
+      ],
+
+      skills: [
+        {
+          id: "pedagogy-and-brand-voice", phase: "discovery", name: "Pedagogy, Modality & Brand Standards",
+          pocock: "Coding Standards & TDD", agents: ["agent-1", "agent-3", "agent-4"],
+          trigger: "Designing objectives, picking modalities, drafting copy, or checking brand/accessibility/i18n rules.",
+          outputs: ["Observable Bloom's `BO-*` verbs", "Modality Decision Matrix checks", "+30% text expansion & 135 WPM enforcement", "Inflection-safe quoted UI strings"],
+          file: "skills/pedagogy-and-brand-voice/SKILL.md (+ references/modality-decision-matrix.md)",
+          prompt: "Evaluate whether this training request is better served by WalkMe SmartTips, Rise 360, Synthesia, or a live Workshop."
+        },
+        {
+          id: "domain-glossary-adr", phase: "discovery", name: "Domain Glossary, DNT & Decision Records",
+          pocock: "GLOSSARY.md + ADRs", agents: ["agent-1", "agent-4"],
+          trigger: "Defining/updating domain terms, UI labels, Do-Not-Translate (DNT) rules, phonetics, or LD-ADRs.",
+          outputs: ["Canonical English Lead + 7-language Glossary rows", "Synthesia phonetic overrides", "`LD-ADR` trade-off records in Confluence"],
+          file: "skills/domain-glossary-adr/SKILL.md",
+          prompt: "Extract new UI literals, DNT rules, and deprecated synonyms from this session and preview updates for our Confluence Glossary."
+        },
+        {
+          id: "grill-discovery", phase: "discovery", name: "Grill Discovery & Needs Analysis",
+          pocock: "/grill-with-docs", agents: ["agent-1"],
+          trigger: "Kicking off a raw stakeholder request or running training needs analysis before writing a spec.",
+          outputs: ["2–4 rounds of 3–5 frontier questions", "Constructive pushback on non-training problems", "Discovery Settlement Ledger (with English Lead + project target languages)"],
+          file: "skills/grill-discovery/SKILL.md",
+          prompt: "Grill me on this new training request before we commit to a format or spec:"
+        },
+        {
+          id: "to-sme-questionnaire", phase: "discovery", name: "SME Discovery & Gap Questionnaire",
+          pocock: "/to-questionnaire", agents: ["agent-1"],
+          trigger: "Turning unresolved domain/UI questions and SharePoint/Teams docs into a concise SME brief.",
+          outputs: ["15-min async `[LND-XXX] SME Discovery & Gap Brief` (.docx / Confluence)", "Pre-filled `[Confirmed / Edit]` baseline to save SME time"],
+          file: "skills/to-sme-questionnaire/SKILL.md",
+          prompt: "Turn our open SME parking-lot questions and SharePoint deck into a 15-minute async SME Discovery Brief."
+        },
+        {
+          id: "to-learning-spec", phase: "discovery", name: "To Learning Design Spec (Confluence)",
+          pocock: "/to-spec", agents: ["agent-1"],
+          trigger: "Converting settled discovery notes and SME inputs into a canonical Confluence LDS blueprint.",
+          outputs: ["Complete `[LND-XXX] Learning Design Specification (LDS)`", "`BO-*` to `DEL-*` traceability + Per-Project Language Contract"],
+          file: "skills/to-learning-spec/SKILL.md (+ references/lds-schema.md)",
+          prompt: "Turn our settled discovery decisions and SME answers into the Confluence Learning Design Spec for [LND-101]."
+        },
+        {
+          id: "to-jira-tickets", phase: "backlog", name: "To Jira Tickets & Dependency Graph",
+          pocock: "/to-tickets", agents: ["agent-2"],
+          trigger: "Decomposing an approved Confluence LDS into Jira Epics, Lead EN Stories, Localization packs, and `blocks` links.",
+          outputs: ["Self-contained `lang:lead-en` Stories", "`6. Lead Locked`–gated Localization Stories ONLY for selected project languages"],
+          file: "skills/to-jira-tickets/SKILL.md (+ references/ticket-dependency-rules.md)",
+          prompt: "Preview the Jira Epic, Lead EN Stories, selected Localization stories, and blocking links for LDS [LND-101]."
+        },
+        {
+          id: "ld-status-and-handoff", phase: "backlog", name: "L&D Session Handoff & Status Report",
+          pocock: "/handoff + Status", agents: ["agent-2"],
+          trigger: "Wrapping up an incomplete session for a colleague or drafting a <220-word stakeholder update.",
+          outputs: ["Jira handoff comment + ready-to-paste Next-Session Prompt", "Executive Status Report grounded in live Jira/Confluence state"],
+          file: "skills/ld-status-and-handoff/SKILL.md",
+          prompt: "Generate a concise weekly stakeholder status update for Epic [LND-101] from live Jira and Confluence state."
+        },
+        {
+          id: "implement-rise", phase: "build", name: "Implement Articulate Rise 360 Module",
+          pocock: "/implement (Rise 360)", agents: ["agent-3"],
+          trigger: "Storyboarding or building an Articulate Rise 360 module from a Jira Story and LDS.",
+          outputs: ["Confluence Block Storyboard (Tabs, Accordion, Process, Scenario, Quiz)", "Clean stripped `[JIRA]-Rise-Magic-Import.docx` + inline Rise AI prompts"],
+          file: "skills/implement-rise/SKILL.md (+ references/rise-block-and-magic-import-guide.md)",
+          prompt: "Execute Jira Story [LND-103] (Rise 360 Lead EN): build the Confluence Block Storyboard and export the stripped Magic-Import .docx."
+        },
+        {
+          id: "implement-synthesia", phase: "build", name: "Implement Synthesia Video Script & Pack",
+          pocock: "/implement (Synthesia)", agents: ["agent-3"],
+          trigger: "Scripting an AI avatar training video for Synthesia Studio (no API required).",
+          outputs: ["135-WPM Scene Table + Phonetics + Clean `.srt` Caption Track", "Synthesia AI Assistant Scaffold Prompt + M365 PowerPoint-Import Pack"],
+          file: "skills/implement-synthesia/SKILL.md (+ references/synthesia-studio-playbook.md)",
+          prompt: "Execute Jira Story [LND-102] (Synthesia Lead EN): write a 90-second (~200-word) scene script and Studio prompt pack."
+        },
+        {
+          id: "implement-walkme", phase: "build", name: "Implement WalkMe In-App Guidance Blueprint",
+          pocock: "/implement (WalkMe)", agents: ["agent-3"],
+          trigger: "Designing WalkMe Smart Walk-Thrus, SmartTips, Launchers, ShoutOuts, and Goals.",
+          outputs: ["Confluence Step & Selector Blueprint (Title <=35c, Body <=110c, Start Points, Goals)", "Editor QA Checklist + Multi-Language Prep Table"],
+          file: "skills/implement-walkme/SKILL.md (+ references/walkme-builder-blueprint-guide.md)",
+          prompt: "Execute Jira Story [LND-104] (WalkMe Lead EN): design a 5-step Smart Walk-Thru + validation SmartTips and Main Goal."
+        },
+        {
+          id: "implement-workshop", phase: "build", name: "Implement Workshop & M365 Copilot Kit",
+          pocock: "/implement (ILT/VILT)", agents: ["agent-3"],
+          trigger: "Designing live or virtual workshops, facilitator guides, workbooks, and slide decks.",
+          outputs: ["Minute-by-minute Run-of-Show (10m VILT interaction rule, >=50% practice)", "Exported `.docx` outlines + M365 Copilot PowerPoint & Word prompts"],
+          file: "skills/implement-workshop/SKILL.md (+ references/m365-copilot-workshop-prompts.md)",
+          prompt: "Execute Jira Story [LND-105] (60m VILT Workshop): draft the Run-of-Show and export the M365 Copilot PowerPoint & Workbook source files."
+        },
+        {
+          id: "qa-review", phase: "qaloc", name: "L&D Storyboard, Spec & i18n QA Review",
+          pocock: "/code-review", agents: ["agent-4"],
+          trigger: "Auditing any storyboard, script, or export in a fresh session before SME review.",
+          outputs: ["6-Lens Defect Report (`Blockers` vs `Improvements` with exact fixes)", "Gate Verdict (`Ready for SME Review`)"],
+          file: "skills/qa-review/SKILL.md (+ references/modality-and-i18n-qa-rubric.md)",
+          prompt: "Audit Confluence Storyboard [LND-103] against LDS [LND-101], WCAG 2.1 AA, and our +30% European localization rubric."
+        },
+        {
+          id: "localize-pack", phase: "qaloc", name: "Localize Lead-Locked Module Pack",
+          pocock: "translate + i18n", agents: ["agent-4"],
+          trigger: "Translating a `Lead Locked` English deliverable into the project's selected languages.",
+          outputs: ["Per-project packs for DE, NL, SV, PL, CS, RO, IT", "Duration-tightened Synthesia scripts, WalkMe CSVs, UTF-8 diacritic & DNT checks"],
+          file: "skills/localize-pack/SKILL.md (+ references/localization-workflows-by-tool.md)",
+          prompt: "Story [LND-103] is Lead Locked. Generate @localize-pack for German (de-DE), Dutch (nl-NL), and Romanian (ro-RO)."
+        },
+        {
+          id: "retro-improve-ecosystem", phase: "qaloc", name: "L&D Ecosystem Retrospective & Skill Tuning",
+          pocock: "/retro", agents: ["agent-4"],
+          trigger: "Post-launch review to turn SME rework or tool friction into clean `SKILL.md` improvements.",
+          outputs: ["Anti-bloat root-cause synthesis", "Exact `Before -> After` Markdown diffs for `SKILL.md` files or Confluence templates"],
+          file: "skills/retro-improve-ecosystem/SKILL.md",
+          prompt: "Run @retro-improve-ecosystem on completed Epic [LND-101] and propose surgical diffs for our Skills."
+        }
+      ],
+
+      systems: [
+        {
+          id: "sys-langdock", role: "Control Plane", name: "Langdock (Browser)",
+          summary: "Hosts the 4 Agents + 14 `SKILL.md` bundles with OAuth connections to Confluence, Jira, SharePoint & M365.",
+          details: ["Skills hold no cross-session memory—Confluence & Jira hold durable state.", "Works today with zero Langdock Workflows via Two-Step Chat Commit.", "Canvas + File Creation generate `.docx`, `.md`, and `.csv` execution packs."]
+        },
+        {
+          id: "sys-confluence", role: "Spec & Memory Repo", name: "Confluence (`LND` Space)",
+          summary: "Replaces Pocock's Git repo: stores Config Index, Multilingual Glossaries, LD-ADRs, LDS Specs, and Storyboards.",
+          details: ["`00 — L&D Ecosystem Config Index` acts as `AGENTS.md`.", "Prefix pages with `[JIRA-KEY]` for deterministic agent lookup.", "Canonical review surface for SMEs and fresh-context QA."]
+        },
+        {
+          id: "sys-jira", role: "Dependency Engine", name: "Jira (`LND` Kanban)",
+          summary: "Tracks Epics -> English Lead Stories -> `6. Lead Locked` Gate -> Per-Project Localization Stories.",
+          details: ["8 columns: Intake -> Discovery & Spec -> Ready for Build -> In Authoring -> QA & SME Review -> Lead Locked -> Localizing -> Published.", "Uses zero-admin standard Labels (`modality:*`, `lang:lead-en`, `lang:de-DE`, etc.)."]
+        },
+        {
+          id: "sys-sharepoint", role: "Source & Office Last-Mile", name: "SharePoint + M365 Copilot",
+          summary: "Stores raw SME inputs/exports and converts Agent 3 `.docx` outlines into branded `.pptx` & `.docx` Workshop kits.",
+          details: ["Keep reasoning in Langdock; use M365 Copilot in PowerPoint (`Create presentation from file`) & Word for corporate styling.", "Eliminates extra Copilot Cowork & Copilot Studio licensing costs."]
+        },
+        {
+          id: "sys-rise", role: "Authoring Target", name: "Articulate Rise 360 (+ AI)",
+          summary: "Ingests Agent 3's stripped Magic-Import `.docx` + inline Articulate AI Scenario/Quiz prompts.",
+          details: ["Max 15–20 mins per module; zero >2 consecutive prose blocks.", "Exports XLIFF / Articulate Localization post–Lead Lock."]
+        },
+        {
+          id: "sys-synthesia", role: "Authoring Target", name: "Synthesia Studio",
+          summary: "Uses Agent 3's 135-WPM scene script + AI Video Assistant scaffold (or M365 PPTX speaker-notes import).",
+          details: ["90s–3m sweet spot; alternate avatar framing every 15–25s.", "Separates phonetic spoken overrides from clean `.srt` captions."]
+        },
+        {
+          id: "sys-walkme", role: "Authoring Target", name: "WalkMe DAP",
+          summary: "Built from Agent 3's URL/selector blueprint, character-capped balloons (<=110c), and behavioral Goals.",
+          details: ["Prefers SmartTips & Launchers over long unsolicited Walk-Thrus.", "Multi-Language CSV enforces `DNT` vs. localized UI screen match."]
+        },
+        {
+          id: "sys-lang-policy", role: "Translation Governance", name: "English Lead + 7 Selectable Languages",
+          summary: "English (`en`) is ALWAYS Lead. Projects pick from: German, Dutch, Swedish, Polish, Czech, Romanian, Italian.",
+          details: ["Selected per project in the LDS (`None — English Only` or subset).", "+30% text headroom & inflection-safe quoted UI strings baked into English Lead.", "UTF-8 diacritic verification (incl. Romanian comma-below `ș/ț`, Polish `ą/ę/ł`, Czech `ř/ů`)."]
+        }
+      ]
+    };
+
+    const flowTrack = document.getElementById("flow-track");
+    const agentsGrid = document.getElementById("agents-grid");
+    const skillsGrid = document.getElementById("skills-grid");
+    const systemsGrid = document.getElementById("systems-grid");
+    const inspector = document.getElementById("inspector-panel");
+    const searchInput = document.getElementById("architecture-search");
+
+    let activeSelection = { type: "stage", id: "stage-1" };
+    let activePhase = "all";
+
+    function renderAll() {
+      flowTrack.innerHTML = DATA.stages.map(s => `
+        <button id="${s.id}" class="stage-node ${s.isGate ? "gate-node" : ""}" data-type="stage" data-id="${s.id}" data-phase="${s.phase}" type="button">
+          <span class="stage-step-num">STEP ${s.step}${s.isGate ? " · GATE" : ""}</span>
+          <span class="stage-title">${s.title}</span>
+          <span class="stage-meta">${s.meta}</span>
+        </button>
+      `).join("");
+
+      agentsGrid.innerHTML = DATA.agents.map(a => `
+        <div id="${a.id}" class="agent-card" data-type="agent" data-id="${a.id}" data-phase="${a.phase}" tabindex="0" role="button" aria-label="${a.name}">
+          <div class="agent-top">
+            <span class="badge ${a.badgeClass}">${a.badge}</span>
+            <span style="font-size:11.5px;color:var(--ink-muted)">${a.skills.length} attached skills</span>
+          </div>
+          <h3 class="agent-title">${a.name}</h3>
+          <p class="agent-desc">${a.desc}</p>
+          <div class="chip-row">
+            ${a.skills.map(sk => `<span class="mini-chip" data-jump-skill="${sk}">@${sk}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      skillsGrid.innerHTML = DATA.skills.map(sk => `
+        <button id="skill-${sk.id}" class="skill-card" data-type="skill" data-id="${sk.id}" data-phase="${sk.phase}" type="button">
+          <span class="skill-slug">@${sk.id}</span>
+          <span class="skill-name">${sk.name}</span>
+          <span class="skill-pocock">Pocock ref: ${sk.pocock}</span>
+        </button>
+      `).join("");
+
+      systemsGrid.innerHTML = DATA.systems.map(sys => `
+        <button id="${sys.id}" class="system-card" data-type="system" data-id="${sys.id}" type="button">
+          <span class="system-role">${sys.role}</span>
+          <span class="system-name">${sys.name}</span>
+          <span class="system-summary">${sys.summary}</span>
+        </button>
+      `).join("");
+
+      updateSelectionAndFilters();
+    }
+
+    function getRelatedSet(sel) {
+      const rel = { stages: new Set(), agents: new Set(), skills: new Set(), systems: new Set() };
+      if (!sel) return rel;
+      if (sel.type === "stage") {
+        const st = DATA.stages.find(x => x.id === sel.id);
+        if (st) {
+          rel.stages.add(st.id);
+          st.agents.forEach(a => rel.agents.add(a));
+          st.skills.forEach(k => rel.skills.add(k));
+          st.systems.forEach(y => rel.systems.add(y));
+        }
+      } else if (sel.type === "agent") {
+        const ag = DATA.agents.find(x => x.id === sel.id);
+        if (ag) {
+          rel.agents.add(ag.id);
+          ag.skills.forEach(k => rel.skills.add(k));
+          ag.systems.forEach(y => rel.systems.add(y));
+          DATA.stages.filter(s => s.agents.includes(ag.id)).forEach(s => rel.stages.add(s.id));
+        }
+      } else if (sel.type === "skill") {
+        const sk = DATA.skills.find(x => x.id === sel.id);
+        if (sk) {
+          rel.skills.add(sk.id);
+          sk.agents.forEach(a => rel.agents.add(a));
+          DATA.stages.filter(s => s.skills.includes(sk.id)).forEach(s => rel.stages.add(s.id));
+        }
+      } else if (sel.type === "system") {
+        rel.systems.add(sel.id);
+        DATA.stages.filter(s => s.systems.includes(sel.id)).forEach(s => rel.stages.add(s.id));
+        DATA.agents.filter(a => a.systems.includes(sel.id)).forEach(a => rel.agents.add(a.id));
+      }
+      return rel;
+    }
+
+    function updateSelectionAndFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      const rel = getRelatedSet(activeSelection);
+      const hasRel = activeSelection !== null;
+
+      document.querySelectorAll(".stage-node").forEach(el => {
+        const st = DATA.stages.find(x => x.id === el.dataset.id);
+        const matchPhase = activePhase === "all" || st.phase === activePhase;
+        const matchQuery = !query || st.title.toLowerCase().includes(query) || st.summary.toLowerCase().includes(query);
+        el.classList.toggle("selected", activeSelection?.type === "stage" && activeSelection.id === st.id);
+        el.classList.toggle("related", hasRel && rel.stages.has(st.id) && !(activeSelection?.type === "stage" && activeSelection.id === st.id));
+        el.classList.toggle("dimmed", !matchPhase || !matchQuery || (hasRel && !rel.stages.has(st.id) && activePhase === "all" && !query));
+      });
+
+      document.querySelectorAll(".agent-card").forEach(el => {
+        const ag = DATA.agents.find(x => x.id === el.dataset.id);
+        const matchPhase = activePhase === "all" || ag.phase === activePhase;
+        const matchQuery = !query || ag.name.toLowerCase().includes(query) || ag.desc.toLowerCase().includes(query);
+        el.classList.toggle("selected", activeSelection?.type === "agent" && activeSelection.id === ag.id);
+        el.classList.toggle("related", hasRel && rel.agents.has(ag.id) && !(activeSelection?.type === "agent" && activeSelection.id === ag.id));
+        el.classList.toggle("dimmed", !matchPhase || !matchQuery || (hasRel && !rel.agents.has(ag.id) && activePhase === "all" && !query));
+      });
+
+      document.querySelectorAll(".skill-card").forEach(el => {
+        const sk = DATA.skills.find(x => x.id === el.dataset.id);
+        const matchPhase = activePhase === "all" || sk.phase === activePhase;
+        const matchQuery = !query || sk.id.toLowerCase().includes(query) || sk.name.toLowerCase().includes(query) || sk.trigger.toLowerCase().includes(query);
+        el.classList.toggle("selected", activeSelection?.type === "skill" && activeSelection.id === sk.id);
+        el.classList.toggle("related", hasRel && rel.skills.has(sk.id) && !(activeSelection?.type === "skill" && activeSelection.id === sk.id));
+        el.classList.toggle("dimmed", !matchPhase || !matchQuery || (hasRel && !rel.skills.has(sk.id) && activePhase === "all" && !query));
+      });
+
+      document.querySelectorAll(".system-card").forEach(el => {
+        const sy = DATA.systems.find(x => x.id === el.dataset.id);
+        const matchQuery = !query || sy.name.toLowerCase().includes(query) || sy.summary.toLowerCase().includes(query);
+        el.classList.toggle("selected", activeSelection?.type === "system" && activeSelection.id === sy.id);
+        el.classList.toggle("related", hasRel && rel.systems.has(sy.id) && !(activeSelection?.type === "system" && activeSelection.id === sy.id));
+        el.classList.toggle("dimmed", !matchQuery || (hasRel && rel.systems.size > 0 && !rel.systems.has(sy.id) && !query));
+      });
+
+      renderInspector();
+    }
+
+    function renderInspector() {
+      if (!activeSelection) {
+        inspector.innerHTML = `
+          <div class="inspector-kicker"><span class="badge badge-teal">Architecture Overview</span></div>
+          <h3>Select Any Node to Inspect</h3>
+          <p class="inspector-sub">Click any of the 8 Process Stages, 4 Langdock Agents, 14 Skills, or 8 Platform Cards on the left to inspect its inputs, outputs, guardrails, and starter prompts.</p>
+          <div class="detail-block">
+            <h4>Quick Orientation</h4>
+            <ul class="detail-list">
+              <li><strong>English (`en`)</strong> is always the mandatory Lead Language.</li>
+              <li>Target languages are chosen <strong>per project</strong> from: <strong>German, Dutch, Swedish, Polish, Czech, Romanian, Italian</strong>.</li>
+              <li>All 14 Skills are packaged in <code>dist/skills/*.zip</code> ready for drag-and-drop upload into Langdock.</li>
+            </ul>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeSelection.type === "stage") {
+        const st = DATA.stages.find(x => x.id === activeSelection.id);
+        inspector.innerHTML = `
+          <div class="inspector-kicker">
+            <span class="badge ${st.isGate ? "badge-amber" : "badge-teal"}">Process Stage ${st.step}</span>
+            <span style="font-size:12px;color:var(--ink-muted)">${st.meta}</span>
+          </div>
+          <h3>${st.title}</h3>
+          <p class="inspector-sub">${st.summary}</p>
+          <div class="detail-block">
+            <h4>Active Agent &amp; Skills (Click to Jump)</h4>
+            <div class="chip-row" style="margin-bottom:6px">
+              ${st.agents.map(aid => {
+                const a = DATA.agents.find(x => x.id === aid);
+                return `<span class="mini-chip" data-jump-agent="${a.id}">${a.badge}: ${a.name}</span>`;
+              }).join("")}
+            </div>
+            <div class="chip-row">
+              ${st.skills.map(sk => `<span class="mini-chip" data-jump-skill="${sk}">@${sk}</span>`).join("")}
+            </div>
+          </div>
+          <div class="detail-block">
+            <h4>Inputs Read</h4>
+            <ul class="detail-list">${st.inputs.map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>
+          <div class="detail-block">
+            <h4>Deliverables / State Written</h4>
+            <ul class="detail-list">${st.outputs.map(o => `<li>${o}</li>`).join("")}</ul>
+          </div>
+          <div class="detail-block">
+            <h4>Key Guardrails</h4>
+            <ul class="detail-list">${st.guardrails.map(g => `<li>${g}</li>`).join("")}</ul>
+          </div>
+          <div class="detail-block">
+            <h4>Sample Prompt</h4>
+            <div class="prompt-box" id="active-prompt-text">${st.prompt}</div>
+            <button class="copy-btn" type="button" data-copy-prompt>Copy Prompt</button>
+          </div>
+        `;
+      } else if (activeSelection.type === "agent") {
+        const ag = DATA.agents.find(x => x.id === activeSelection.id);
+        inspector.innerHTML = `
+          <div class="inspector-kicker">
+            <span class="badge ${ag.badgeClass}">Langdock ${ag.badge}</span>
+          </div>
+          <h3>${ag.name}</h3>
+          <p class="inspector-sub">${ag.desc}</p>
+          <div class="detail-block">
+            <h4>Attached Skills (${ag.skills.length})</h4>
+            <div class="chip-row">
+              ${ag.skills.map(sk => `<span class="mini-chip" data-jump-skill="${sk}">@${sk}</span>`).join("")}
+            </div>
+          </div>
+          <div class="detail-block">
+            <h4>Integrations &amp; Tool Permissions</h4>
+            <ul class="detail-list">${ag.permissions.map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>
+          <div class="detail-block">
+            <h4>Setup Specification File</h4>
+            <span class="file-path">${ag.file}</span>
+          </div>
+          <div class="detail-block">
+            <h4>Starter Prompt</h4>
+            <div class="prompt-box" id="active-prompt-text">${ag.prompt}</div>
+            <button class="copy-btn" type="button" data-copy-prompt>Copy Prompt</button>
+          </div>
+        `;
+      } else if (activeSelection.type === "skill") {
+        const sk = DATA.skills.find(x => x.id === activeSelection.id);
+        inspector.innerHTML = `
+          <div class="inspector-kicker">
+            <span class="badge badge-teal">Langdock Skill</span>
+            <span style="font-size:12px;color:var(--ink-muted)">Pocock: ${sk.pocock}</span>
+          </div>
+          <h3>@${sk.id}</h3>
+          <p class="inspector-sub"><strong>${sk.name}</strong> — ${sk.trigger}</p>
+          <div class="detail-block">
+            <h4>Attached to Agent(s)</h4>
+            <div class="chip-row">
+              ${sk.agents.map(aid => {
+                const a = DATA.agents.find(x => x.id === aid);
+                return `<span class="mini-chip" data-jump-agent="${a.id}">${a.badge}: ${a.name}</span>`;
+              }).join("")}
+            </div>
+          </div>
+          <div class="detail-block">
+            <h4>Outputs &amp; Built-In Guardrails</h4>
+            <ul class="detail-list">${sk.outputs.map(o => `<li>${o}</li>`).join("")}</ul>
+          </div>
+          <div class="detail-block">
+            <h4>Source &amp; Upload Bundle</h4>
+            <span class="file-path">${sk.file}</span>
+            <div style="margin-top:5px"><span class="file-path">dist/skills/${sk.id}.zip</span></div>
+          </div>
+          <div class="detail-block">
+            <h4>Example Invocation Prompt</h4>
+            <div class="prompt-box" id="active-prompt-text">${sk.prompt}</div>
+            <button class="copy-btn" type="button" data-copy-prompt>Copy Prompt</button>
+          </div>
+        `;
+      } else if (activeSelection.type === "system") {
+        const sy = DATA.systems.find(x => x.id === activeSelection.id);
+        inspector.innerHTML = `
+          <div class="inspector-kicker">
+            <span class="badge badge-slate">${sy.role}</span>
+          </div>
+          <h3>${sy.name}</h3>
+          <p class="inspector-sub">${sy.summary}</p>
+          <div class="detail-block">
+            <h4>Architectural Rules &amp; Integration Notes</h4>
+            <ul class="detail-list">${sy.details.map(d => `<li>${d}</li>`).join("")}</ul>
+          </div>
+        `;
+      }
+    }
+
+    document.addEventListener("click", e => {
+      const jumpSkill = e.target.closest("[data-jump-skill]");
+      if (jumpSkill) {
+        e.stopPropagation();
+        activeSelection = { type: "skill", id: jumpSkill.dataset.jumpSkill };
+        updateSelectionAndFilters();
+        return;
+      }
+      const jumpAgent = e.target.closest("[data-jump-agent]");
+      if (jumpAgent) {
+        e.stopPropagation();
+        activeSelection = { type: "agent", id: jumpAgent.dataset.jumpAgent };
+        updateSelectionAndFilters();
+        return;
+      }
+      const copyBtn = e.target.closest("[data-copy-prompt]");
+      if (copyBtn) {
+        const text = document.getElementById("active-prompt-text")?.textContent || "";
+        navigator.clipboard?.writeText(text);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy Prompt"; }, 1400);
+        return;
+      }
+      const card = e.target.closest("[data-type]");
+      if (card) {
+        activeSelection = { type: card.dataset.type, id: card.dataset.id };
+        updateSelectionAndFilters();
+      }
+    });
+
+    document.getElementById("phase-pills").addEventListener("click", e => {
+      const btn = e.target.closest("[data-phase]");
+      if (!btn) return;
+      activePhase = btn.dataset.phase;
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+      updateSelectionAndFilters();
+    });
+
+    searchInput.addEventListener("input", updateSelectionAndFilters);
+
+    document.getElementById("reset-highlight-btn").addEventListener("click", () => {
+      activeSelection = null;
+      activePhase = "all";
+      searchInput.value = "";
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b.dataset.phase === "all"));
+      updateSelectionAndFilters();
+    });
+
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeBtn.textContent = isDark ? "Dark Mode" : "Light Mode";
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

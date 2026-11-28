@@ -24,6 +24,10 @@ A spec-driven Instructional Design and Training Operations ecosystem inspired by
 ```text
 ld-agent-ecosystem/
 ├── README.md
+├── onboarding-and-architecture/      # Team Onboarding, Visual Map & 0-to-1 Setup Suite
+│   ├── 01-architecture-map.html      # Clickable interactive map of Stages, Agents, Skills & Tools
+│   ├── 02-zero-to-running-setup-guide.md # Step-by-step setup guide from 0 to live module
+│   └── 03-ecosystem-intro-animation.html # 52-second animated explainer for new teammates
 ├── scripts/
 │   └── validate_and_package.py       # Validates Langdock SKILL.md limits & builds .zip bundles
 ├── docs/

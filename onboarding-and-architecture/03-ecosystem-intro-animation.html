@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Spec-Driven L&D Works — 52-Second Interactive Explainer</title>
+  <meta name="description" content="A 52-second animated visual introduction explaining the rationale and workflow behind our spec-driven L&D Agent and Skill Ecosystem." />
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-stage: #fbfaf7;
+      --bg-card: #ffffff;
+      --bg-subtle: #ebe6db;
+      --ink: #172126;
+      --ink-mid: #46545c;
+      --ink-muted: #707f88;
+      --line: #d8d1c3;
+      --teal: #176656;
+      --teal-soft: #e1f0ec;
+      --clay: #b84b29;
+      --clay-soft: #fbe9e3;
+      --amber: #9b6410;
+      --amber-soft: #faeed9;
+      --slate: #294b66;
+      --slate-soft: #e4eef6;
+      --shadow-stage: 0 18px 48px rgba(23, 33, 38, 0.09), 0 2px 8px rgba(23, 33, 38, 0.05);
+      --shadow-card: 0 4px 14px rgba(23, 33, 38, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #10161a;
+      --bg-stage: #171f25;
+      --bg-card: #1f2a32;
+      --bg-subtle: #26333d;
+      --ink: #eff3f5;
+      --ink-mid: #b5c1c8;
+      --ink-muted: #80909a;
+      --line: #2f3e49;
+      --teal: #42ba9f;
+      --teal-soft: rgba(66, 186, 159, 0.16);
+      --clay: #e57c5b;
+      --clay-soft: rgba(229, 124, 91, 0.16);
+      --amber: #e6a947;
+      --amber-soft: rgba(230, 169, 71, 0.16);
+      --slate: #74aedb;
+      --slate-soft: rgba(116, 174, 219, 0.16);
+      --shadow-stage: 0 22px 54px rgba(0, 0, 0, 0.45);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .player-shell {
+      width: 100%;
+      max-width: 1040px;
+    }
+
+    .shell-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .shell-header h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .small-btn {
+      background: var(--bg-card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .small-btn:hover {
+      border-color: var(--teal);
+    }
+
+    /* Main Stage */
+    .stage-frame {
+      position: relative;
+      background: var(--bg-stage);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-stage);
+      overflow: hidden;
+      min-height: 510px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .act-topbar {
+      padding: 16px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 5;
+    }
+
+    .act-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .time-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Animated Scene Layers */
+    .scenes-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 365px;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 10px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .scene-headline {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .scene-lead {
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      color: var(--ink-mid);
+      max-width: 680px;
+    }
+
+    /* Act-Specific Visuals */
+    .chaos-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+    @media (max-width: 760px) {
+      .chaos-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .anim-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .anim-card.reveal {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .anim-card.error-tint {
+      border-color: var(--clay);
+      background: var(--clay-soft);
+    }
+    .anim-card.good-tint {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .anim-card.amber-tint {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .card-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 5px;
+      color: var(--ink);
+    }
+
+    .card-copy {
+      font-size: 12.5px;
+      color: var(--ink-mid);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .rework-banner {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--clay-soft);
+      border: 1px solid var(--clay);
+      color: var(--clay);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.35s ease;
+    }
+    .rework-banner.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Act 2 Grill Split */
+    .grill-layout {
+      display: grid;
+      grid-template-columns: 1fr 56px 1.15fr;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .grill-layout { grid-template-columns: 1fr; }
+      .arrow-bridge { display: none; }
+    }
+
+    .arrow-bridge {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .question-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-bubble {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all 0.35s ease;
+    }
+    .q-bubble.reveal {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Act 3 Spec -> Ticket Fan-out */
+    .spec-fan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .spec-fan-grid { grid-template-columns: 1fr; }
+    }
+
+    .ticket-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    /* Act 5 Language Stamp & Pills */
+    .lang-gate-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 760px) {
+      .lang-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .lang-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 8px;
+      text-align: center;
+      opacity: 0.35;
+      transform: scale(0.95);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lang-tile.unlocked {
+      opacity: 1;
+      transform: scale(1);
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .lang-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal);
+      display: block;
+    }
+    .lang-label {
+      font-size: 11.5px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Act 6 CTA */
+    .cta-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 720px) {
+      .cta-steps { grid-template-columns: 1fr; }
+    }
+
+    .cta-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .primary-cta {
+      background: var(--teal);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    [data-theme="dark"] .primary-cta {
+      color: #0d1614;
+    }
+
+    /* Caption Bar */
+    .caption-dock {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--line);
+      padding: 13px 24px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .caption-text {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      max-width: 820px;
+    }
+
+    /* Controls Dock */
+    .controls-bar {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .play-btn {
+      background: var(--teal);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 86px;
+    }
+    [data-theme="dark"] .play-btn {
+      color: #0d1614;
+    }
+
+    .scrubber-wrap {
+      position: relative;
+      flex: 1;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .scrubber-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    .chapters-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 720px) {
+      .chapters-row { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .chapter-btn {
+      background: var(--bg-stage);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-mid);
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chapter-btn.current {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+  </style>
+</head>
+<body>
+  <div class="player-shell">
+    <header class="shell-header">
+      <h1>From Prompt Guesswork to Spec-Driven L&amp;D — 52s Intro</h1>
+      <div class="header-actions">
+        <button id="speed-btn" class="small-btn" type="button">Speed: 1x</button>
+        <button id="theme-btn" class="small-btn" type="button">Dark Mode</button>
+        <a class="small-btn" href="01-architecture-map.html">Open Clickable Architecture Map &rarr;</a>
+      </div>
+    </header>
+
+    <main class="stage-frame" id="stage-frame">
+      <div class="act-topbar">
+        <span class="act-counter" id="act-indicator">ACT 01 / 06 &middot; THE OLD TRAP</span>
+        <span class="time-readout" id="time-readout">00:00 / 00:52</span>
+      </div>
+
+      <div class="scenes-viewport">
+        <!-- ACT 1: 0s - 9s -->
+        <section class="scene active" id="scene-0" aria-label="Act 1: The Old AI Trap">
+          <h2 class="scene-headline">Why "Just Prompt AI for a Course" Backfires</h2>
+          <p class="scene-lead">Generating slides in 30 seconds feels fast—until ambiguous requirements collide with SMEs and multi-language rollouts.</p>
+          <div class="chaos-row">
+            <div class="anim-card" data-cue="0.4">
+              <span class="card-kicker" style="color:var(--ink-muted)">Day 1 &middot; Vague Ask</span>
+              <h3 class="card-title">"Build a 30m Rise course!"</h3>
+              <p class="card-copy">Nobody checked if the real problem was just one confusing button in the CRM.</p>
+            </div>
+            <div class="anim-card" data-cue="1.8">
+              <span class="card-kicker" style="color:var(--ink-muted)">Day 2 &middot; Cold Prompt</span>
+              <h3 class="card-title">40 Screens of Text</h3>
+              <p class="card-copy">AI invents policy details, mixes up terms, and writes passive walls of prose.</p>
+            </div>
+            <div class="anim-card error-tint" data-cue="3.4">
+              <span class="card-kicker" style="color:var(--clay)">Day 12 &middot; SME Pushback</span>
+              <h3 class="card-title">"That's Not What Reps Do!"</h3>
+              <p class="card-copy">Storyboards, videos, and quizzes unravel because decisions weren't settled upfront.</p>
+            </div>
+            <div class="anim-card error-tint" data-cue="5.0">
+              <span class="card-kicker" style="color:var(--clay)">Day 20 &middot; Translation Chaos</span>
+              <h3 class="card-title">Rework × 5 Languages</h3>
+              <p class="card-copy">Every late English edit breaks German, Polish, and Italian drafts all over again.</p>
+            </div>
+          </div>
+          <div class="rework-banner" data-cue="6.4">
+            <span>Result: Fast first draft &rarr; Slowest possible finish line.</span>
+            <span>What if we flipped the order?</span>
+          </div>
+        </section>
+
+        <!-- ACT 2: 9s - 18s -->
+        <section class="scene" id="scene-1" aria-label="Act 2: Grill Before You Build">
+          <h2 class="scene-headline">Step 1: Grill the Idea Before Writing a Slide</h2>
+          <p class="scene-lead">Inspired by Matt Pocock’s engineering skills, <strong>Agent 1 (<code>@grill-discovery</code>)</strong> interviews us in short rounds to settle real behaviors first.</p>
+          <div class="grill-layout">
+            <div class="question-stack">
+              <div class="q-bubble" data-cue="9.5">
+                <span><strong>Round 1:</strong> What observable mistake do reps make on the job today?</span>
+                <span style="color:var(--teal);font-weight:700">&check;</span>
+              </div>
+              <div class="q-bubble" data-cue="11.2">
+                <span><strong>Modality Pushback:</strong> Would 4 WalkMe SmartTips beat a 30-min course here?</span>
+                <span style="color:var(--teal);font-weight:700">&check;</span>
+              </div>
+              <div class="q-bubble" data-cue="13.0">
+                <span><strong>Languages:</strong> English Lead + which project languages (DE, NL, SV, PL, CS, RO, IT)?</span>
+                <span style="color:var(--teal);font-weight:700">&check;</span>
+              </div>
+            </div>
+            <div class="arrow-bridge">&rarr;</div>
+            <div class="anim-card good-tint" data-cue="14.6">
+              <span class="card-kicker" style="color:var(--teal)">Agent 1 + @to-sme-questionnaire</span>
+              <h3 class="card-title">15-Minute SME Gap Brief</h3>
+              <p class="card-copy">Reads existing SharePoint slides first so busy SMEs only confirm baseline facts and answer 4 high-value edge-case questions.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACT 3: 18s - 27s -->
+        <section class="scene" id="scene-2" aria-label="Act 3: Confluence Spec to Self-Contained Jira Tickets">
+          <h2 class="scene-headline">One Source of Truth &rarr; Self-Contained Jira Tickets</h2>
+          <p class="scene-lead">Because chat sessions have no memory, durable decisions lock into <strong>Confluence</strong> and fan out into dependency-linked <strong>Jira</strong> stories.</p>
+          <div class="spec-fan-grid">
+            <div class="anim-card good-tint" data-cue="18.5">
+              <span class="card-kicker" style="color:var(--teal)">Confluence (Our "Git Repo")</span>
+              <h3 class="card-title">Learning Design Spec (LDS) + Glossary</h3>
+              <p class="card-copy">Locks measurable Bloom's objectives (<code>BO-1</code>, <code>BO-2</code>), modality roles, and Do-Not-Translate (<code>DNT</code>) UI terms in one place.</p>
+            </div>
+            <div class="ticket-stack">
+              <div class="anim-card" data-cue="20.4">
+                <span class="card-kicker" style="color:var(--slate)">Agent 2 &middot; @to-jira-tickets</span>
+                <h3 class="card-title">[DEL-01] Synthesia Video (Lead EN)</h3>
+                <p class="card-copy">2m mental model &middot; Carries exact LDS + Glossary links.</p>
+              </div>
+              <div class="anim-card" data-cue="21.6">
+                <span class="card-kicker" style="color:var(--slate)">Parallel Story</span>
+                <h3 class="card-title">[DEL-02] Rise 360 Scenarios (Lead EN)</h3>
+                <p class="card-copy">15m judgment practice &middot; Zero click-path duplication.</p>
+              </div>
+              <div class="anim-card" data-cue="22.8">
+                <span class="card-kicker" style="color:var(--slate)">In-App Execution</span>
+                <h3 class="card-title">[DEL-03] WalkMe Guide (Lead EN)</h3>
+                <p class="card-copy">5-step Smart Walk-Thru + field validation tips.</p>
+              </div>
+              <div class="anim-card amber-tint" data-cue="24.0">
+                <span class="card-kicker" style="color:var(--amber)">Blocked Until "Lead Locked"</span>
+                <h3 class="card-title">[Localization] Selected Languages</h3>
+                <p class="card-copy">Automatically held until English Lead passes SME sign-off.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACT 4: 27s - 38s -->
+        <section class="scene" id="scene-3" aria-label="Act 4: Multimodal Content Studio">
+          <h2 class="scene-headline">One Ticket in a Fresh Chat &rarr; Tool-Ready Packs</h2>
+          <p class="scene-lead"><strong>Agent 3 (Multimodal Studio)</strong> doesn't stop at Confluence storyboards—it outputs ready-to-import files and prompts for every authoring tool.</p>
+          <div class="chaos-row">
+            <div class="anim-card" data-cue="27.5">
+              <span class="card-kicker" style="color:var(--teal)">@implement-rise</span>
+              <h3 class="card-title">Articulate Rise 360</h3>
+              <p class="card-copy">Clean <strong>Magic-Import <code>.docx</code></strong> stripped of reviewer tags + inline Rise AI Scenario &amp; Quiz prompts.</p>
+            </div>
+            <div class="anim-card" data-cue="29.3">
+              <span class="card-kicker" style="color:var(--teal)">@implement-synthesia</span>
+              <h3 class="card-title">Synthesia Studio</h3>
+              <p class="card-copy"><strong>135-WPM</strong> scene script with phonetic dictionary cues + Studio AI / PowerPoint speaker-note import pack.</p>
+            </div>
+            <div class="anim-card" data-cue="31.1">
+              <span class="card-kicker" style="color:var(--teal)">@implement-walkme</span>
+              <h3 class="card-title">WalkMe DAP</h3>
+              <p class="card-copy">URL/selector hints, character-capped balloons (<code>&le;110c</code>), Start Points, and behavioral <strong>WalkMe Goals</strong>.</p>
+            </div>
+            <div class="anim-card" data-cue="32.9">
+              <span class="card-kicker" style="color:var(--teal)">@implement-workshop</span>
+              <h3 class="card-title">Workshops + M365</h3>
+              <p class="card-copy">Minute-by-minute Run-of-Show + <code>.docx</code> outlines engineered for <strong>M365 Copilot in PowerPoint &amp; Word</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACT 5: 38s - 46s -->
+        <section class="scene" id="scene-4" aria-label="Act 5: Fresh-Context QA & Lead-Locked Translation">
+          <h2 class="scene-headline">Fresh-Eyes QA &amp; English Lead-Locked Translation</h2>
+          <p class="scene-lead"><strong>Agent 4</strong> audits drafts in a separate chat before SMEs review. Once <strong>English (Lead)</strong> locks, selected project languages roll out cleanly.</p>
+          <div class="lang-gate-wrap">
+            <div class="chaos-row" style="grid-template-columns: 1fr 1fr;">
+              <div class="anim-card good-tint" data-cue="38.4">
+                <span class="card-kicker" style="color:var(--teal)">1. Fresh-Session @qa-review</span>
+                <h3 class="card-title">Catches Drift Before Your SME Does</h3>
+                <p class="card-copy">Checks <code>BO-*</code> practice, WCAG 2.1 AA, quoted UI labels, and +30% character headroom.</p>
+              </div>
+              <div class="anim-card amber-tint" data-cue="40.0">
+                <span class="card-kicker" style="color:var(--amber)">2. Jira Gate: 6. Lead Locked (EN)</span>
+                <h3 class="card-title">English Always Leads &middot; Zero Premature Rework</h3>
+                <p class="card-copy">Unlocks <code>@localize-pack</code> strictly for the languages chosen on your project:</p>
+              </div>
+            </div>
+            <div class="lang-grid">
+              <div class="lang-tile" data-lang-cue="41.4"><span class="lang-code">de-DE</span><span class="lang-label">German</span></div>
+              <div class="lang-tile" data-lang-cue="41.9"><span class="lang-code">nl-NL</span><span class="lang-label">Dutch</span></div>
+              <div class="lang-tile" data-lang-cue="42.4"><span class="lang-code">sv-SE</span><span class="lang-label">Swedish</span></div>
+              <div class="lang-tile" data-lang-cue="42.9"><span class="lang-code">pl-PL</span><span class="lang-label">Polish</span></div>
+              <div class="lang-tile" data-lang-cue="43.4"><span class="lang-code">cs-CZ</span><span class="lang-label">Czech</span></div>
+              <div class="lang-tile" data-lang-cue="43.9"><span class="lang-code">ro-RO</span><span class="lang-label">Romanian</span></div>
+              <div class="lang-tile" data-lang-cue="44.4"><span class="lang-code">it-IT</span><span class="lang-label">Italian</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACT 6: 46s - 52s -->
+        <section class="scene" id="scene-5" aria-label="Act 6: Try It on Your Next Module">
+          <h2 class="scene-headline">Less Rework. Sharper Learning. You Stay in Control.</h2>
+          <p class="scene-lead">Every Confluence write and Jira ticket previews in chat first—nothing happens behind your back. Ready to test-drive it on one real request?</p>
+          <div class="cta-steps">
+            <div class="anim-card reveal">
+              <span class="card-kicker" style="color:var(--teal)">Experiment 01</span>
+              <h3 class="card-title">Bring a Raw Request</h3>
+              <p class="card-copy">Open <strong>Agent 1</strong> in Langdock with any upcoming training ask and run <code>@grill-discovery</code>.</p>
+            </div>
+            <div class="anim-card reveal">
+              <span class="card-kicker" style="color:var(--teal)">Experiment 02</span>
+              <h3 class="card-title">Lock One Spec &amp; Ticket</h3>
+              <p class="card-copy">Publish the Confluence LDS and let <strong>Agent 2</strong> map your English Lead + target language stories.</p>
+            </div>
+            <div class="anim-card reveal">
+              <span class="card-kicker" style="color:var(--teal)">Experiment 03</span>
+              <h3 class="card-title">Test a Magic-Import Pack</h3>
+              <p class="card-copy">Generate a Rise, Synthesia, WalkMe, or M365 Workshop pack in <strong>Agent 3</strong> &amp; tune via <code>@retro</code>.</p>
+            </div>
+          </div>
+          <div class="cta-btn-row">
+            <a class="primary-cta" href="01-architecture-map.html">Explore Clickable Architecture Map &rarr;</a>
+            <button id="replay-cta-btn" class="small-btn" type="button" style="padding:10px 16px;">&#8635; Replay 52s Intro</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="caption-dock">
+        <p class="caption-text" id="caption-text"></p>
+      </div>
+    </main>
+
+    <!-- PLAYER CONTROLS -->
+    <div class="controls-bar" role="region" aria-label="Animation playback controls">
+      <div class="timeline-row">
+        <button id="play-pause-btn" class="play-btn" type="button">Pause</button>
+        <div class="scrubber-wrap" id="scrubber" role="slider" aria-label="Animation timeline" aria-valuemin="0" aria-valuemax="52" aria-valuenow="0" tabindex="0">
+          <div class="scrubber-fill" id="scrubber-fill"></div>
+        </div>
+      </div>
+      <div class="chapters-row" id="chapters-row">
+        <button class="chapter-btn current" data-jump="0" type="button">1. Old AI Trap (0:00)</button>
+        <button class="chapter-btn" data-jump="9" type="button">2. Grill First (0:09)</button>
+        <button class="chapter-btn" data-jump="18" type="button">3. Spec &rarr; Jira (0:18)</button>
+        <button class="chapter-btn" data-jump="27" type="button">4. 4 Tool Packs (0:27)</button>
+        <button class="chapter-btn" data-jump="38" type="button">5. QA &amp; Lead Lock (0:38)</button>
+        <button class="chapter-btn" data-jump="46" type="button">6. Try It Out (0:46)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DURATION = 52.0;
+    const ACTS = [
+      { start: 0, end: 9, label: "ACT 01 / 06 · THE OLD TRAP" },
+      { start: 9, end: 18, label: "ACT 02 / 06 · GRILL BEFORE YOU BUILD" },
+      { start: 18, end: 27, label: "ACT 03 / 06 · CONFLUENCE SPEC TO JIRA" },
+      { start: 27, end: 38, label: "ACT 04 / 06 · MULTIMODAL STUDIO PACKS" },
+      { start: 38, end: 46, label: "ACT 05 / 06 · FRESH QA & ENGLISH LEAD LOCK" },
+      { start: 46, end: 52.01, label: "ACT 06 / 06 · YOUR TURN AT THE CONTROLS" }
+    ];
+
+    const CAPTIONS = [
+      { start: 0, end: 4.5, text: "When a training request lands, jumping straight into AI slide generation feels fast at first..." },
+      { start: 4.5, end: 9, text: "...until SMEs spot wrong assumptions and late edits break five translations at once." },
+      { start: 9, end: 14, text: "Our Langdock ecosystem flips that script: Agent 1 interviews you in short rounds BEFORE building." },
+      { start: 14, end: 18, text: "It challenges 'course-by-default' asks and distills SharePoint docs into a 15-minute SME brief." },
+      { start: 18, end: 23, text: "Settled decisions lock into a Confluence Learning Design Spec and Multilingual Glossary." },
+      { start: 23, end: 27, text: "Agent 2 turns that Spec into self-contained Jira stories—holding translations behind a Lead-Locked gate." },
+      { start: 27, end: 33, text: "In fresh chats, Agent 3 generates both Confluence storyboards AND tool-ready execution packs..." },
+      { start: 33, end: 38, text: "...from Rise Magic-Import docs and 135-WPM Synthesia scripts to WalkMe blueprints and M365 Copilot kits." },
+      { start: 38, end: 42, text: "Agent 4 audits drafts with fresh eyes first. Once English (always our Lead Language) is Lead Locked..." },
+      { start: 42, end: 46, text: "...localization packs roll out cleanly for whichever languages your project selected (DE, NL, SV, PL, CS, RO, IT)." },
+      { start: 46, end: 52.1, text: "Two-step confirmation keeps you in full control. Pick one upcoming request and test @grill-discovery today!" }
+    ];
+
+    let elapsed = 0;
+    let isPlaying = true;
+    let speed = 1;
+    let lastTs = null;
+
+    const scenes = Array.from(document.querySelectorAll(".scene"));
+    const actIndicator = document.getElementById("act-indicator");
+    const timeReadout = document.getElementById("time-readout");
+    const captionText = document.getElementById("caption-text");
+    const scrubberFill = document.getElementById("scrubber-fill");
+    const scrubber = document.getElementById("scrubber");
+    const playPauseBtn = document.getElementById("play-pause-btn");
+    const chapterBtns = Array.from(document.querySelectorAll(".chapter-btn"));
+    const cueCards = Array.from(document.querySelectorAll("[data-cue]"));
+    const langTiles = Array.from(document.querySelectorAll("[data-lang-cue]"));
+
+    function fmt(sec) {
+      const s = Math.min(Math.floor(sec), 52);
+      return "00:" + String(s).padStart(2, "0");
+    }
+
+    function renderAtTime(t) {
+      const actIdx = Math.max(0, ACTS.findIndex(a => t >= a.start && t < a.end));
+      actIndicator.textContent = ACTS[actIdx].label;
+      timeReadout.textContent = `${fmt(t)} / 00:52`;
+      scrubberFill.style.width = `${Math.min(100, (t / DURATION) * 100)}%`;
+      scrubber.setAttribute("aria-valuenow", Math.floor(t));
+
+      scenes.forEach((sc, idx) => sc.classList.toggle("active", idx === actIdx));
+      chapterBtns.forEach((btn, idx) => btn.classList.toggle("current", idx === actIdx));
+
+      const cap = CAPTIONS.find(c => t >= c.start && t < c.end) || CAPTIONS[CAPTIONS.length - 1];
+      captionText.textContent = cap.text;
+
+      cueCards.forEach(el => {
+        const cue = parseFloat(el.dataset.cue);
+        el.classList.toggle("reveal", t >= cue);
+      });
+
+      langTiles.forEach(tile => {
+        const cue = parseFloat(tile.dataset.langCue);
+        tile.classList.toggle("unlocked", t >= cue);
+      });
+    }
+
+    function tick(ts) {
+      if (lastTs === null) lastTs = ts;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+
+      if (isPlaying) {
+        elapsed += dt * speed;
+        if (elapsed >= DURATION) {
+          elapsed = DURATION;
+          isPlaying = false;
+          playPauseBtn.textContent = "Replay";
+        }
+        renderAtTime(elapsed);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    playPauseBtn.addEventListener("click", () => {
+      if (elapsed >= DURATION) {
+        elapsed = 0;
+        isPlaying = true;
+        playPauseBtn.textContent = "Pause";
+        renderAtTime(0);
+        return;
+      }
+      isPlaying = !isPlaying;
+      playPauseBtn.textContent = isPlaying ? "Pause" : "Play";
+    });
+
+    document.getElementById("replay-cta-btn").addEventListener("click", () => {
+      elapsed = 0;
+      isPlaying = true;
+      playPauseBtn.textContent = "Pause";
+      renderAtTime(0);
+    });
+
+    scrubber.addEventListener("click", e => {
+      const rect = scrubber.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      elapsed = ratio * DURATION;
+      if (elapsed < DURATION && playPauseBtn.textContent === "Replay") {
+        playPauseBtn.textContent = isPlaying ? "Pause" : "Play";
+      }
+      renderAtTime(elapsed);
+    });
+
+    document.getElementById("chapters-row").addEventListener("click", e => {
+      const btn = e.target.closest("[data-jump]");
+      if (!btn) return;
+      elapsed = parseFloat(btn.dataset.jump);
+      isPlaying = true;
+      playPauseBtn.textContent = "Pause";
+      renderAtTime(elapsed);
+    });
+
+    document.getElementById("speed-btn").addEventListener("click", e => {
+      speed = speed === 1 ? 1.25 : 1;
+      e.currentTarget.textContent = `Speed: ${speed}x`;
+    });
+
+    document.getElementById("theme-btn").addEventListener("click", e => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+      e.currentTarget.textContent = isDark ? "Dark Mode" : "Light Mode";
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.code === "Space" && e.target.tagName !== "BUTTON" && e.target.tagName !== "A") {
+        e.preventDefault();
+        playPauseBtn.click();
+      } else if (e.code === "ArrowRight") {
+        elapsed = Math.min(DURATION, elapsed + 4);
+        renderAtTime(elapsed);
+      } else if (e.code === "ArrowLeft") {
+        elapsed = Math.max(0, elapsed - 4);
+        renderAtTime(elapsed);
+      }
+    });
+
+    renderAtTime(0);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
