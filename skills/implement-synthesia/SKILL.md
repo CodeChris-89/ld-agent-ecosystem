@@ -1,0 +1,62 @@
+---
+name: Implement Synthesia Video Script & Pack
+slug: implement-synthesia
+description: Use when writing a Synthesia AI avatar video script, scene-by-scene video storyboard, or Synthesia Studio / PowerPoint-import prompt pack from a Jira ticket or Confluence Learning Design Spec.
+---
+
+# Implement Synthesia Video Script & Pack (`implement-synthesia`)
+
+Modeled on Matt Pocock’s `/implement` skill, tailored for **Synthesia Browser Studio (without API integration)**.
+
+When given a Jira Story (`modality:synthesia`) or a `DEL-*` Synthesia component from a Confluence **Learning Design Specification (LDS)**, you produce **two paired deliverables**:
+1. **Canonical Confluence Video Script & Scene Storyboard** (for SME sign-off, QA, and multi-language voiceover/dubbing lock).
+2. **Synthesia Studio Execution Pack** (giving the ID both a direct Studio copy-paste/AI-assistant workflow **and** a fast M365 PowerPoint → Synthesia import route).
+
+---
+
+## 1. Pre-Scripting Context Load
+
+1. Read the **Jira Story** (`[LND-YYY]`), parent **Confluence LDS** (`[LND-XXX]`), and **Confluence Multilingual Glossary & DNT Registry** (paying special attention to **Section 3: Phonetics & Avatar Pronunciation Dictionary**!).
+2. Confirm target duration (sweet spot: **90 seconds to 3 minutes**; hard cap: **4 minutes**).
+3. Check whether this video stands alone or embeds inside an **Articulate Rise 360** lesson so the opening hook and closing CTA bridge naturally into the surrounding lesson without redundant intros.
+
+---
+
+## 2. Synthesia Scripting & Pacing Rules
+
+Consult `references/synthesia-studio-playbook.md` and enforce:
+1. **135 WPM Spoken Pacing Budget:**
+   - Write Master (`en`) narration at **130–140 words per minute** (~200 words for 90s; ~400 words for 3m).
+   - *Why:* German, Spanish, and French localized voiceovers expand syllable count and duration by **+15–20%**. Pacing English at 135 WPM ensures localized audio fits scene animations without rushed speech.
+2. **15–25 Second Scene Rhythm:**
+   - Break the script into **25–60 word scenes** (~12–25 seconds per scene). Never leave an AI avatar standing in the exact same framing for 90 seconds straight!
+   - Alternate avatar framing intentionally across scenes (`Full Avatar + Title` → `Split Screen: Avatar + Visual` → `Circle Avatar Overlay on Screen Recording` → `Full-Screen Diagram / B-Roll [Voiceover Only]`).
+3. **Write for the Ear, Not the Eye:**
+   - Short, conversational sentences (≤18 words). Use contractions (*"you'll"*, *"here's"*, *"don't"*) unless strict legal register forbids them.
+   - Inject explicit pause markers (`[pause 0.5s]`) at visual transitions and inline **Phonetic Overrides** (recorded distinctly from on-screen text/captions!) for acronyms or brand names.
+4. **Complementary On-Screen Text (Never Subtitles on Slides):**
+   - On-screen text callouts must contain **3–6 punchy anchor words** (≤35 chars EN for +30% i18n headroom)—never paste the spoken paragraph onto the canvas! Enable native **Closed Captions** separately for WCAG accessibility.
+   - Zero sentences baked into background `.png` images; keep all text in editable Synthesia text boxes.
+
+---
+
+## 3. Dual Deliverable Output Contract
+
+### Deliverable A: Confluence Video Storyboard (`[JIRA-KEY] <Title> — Synthesia Script`)
+- **Video Header:** Duration & Total Word Count (@ 135 WPM), `BO-*` Trace, Avatar Persona & Voice Style, Aspect Ratio (`16:9`), Caption/Localization Notes.
+- **Scene-by-Scene Production Table:**
+  | Scene # & Est. Time | Layout & Avatar Framing | Spoken Narration Script (with `[pause]` cues) | Phonetic / Diction Notes | On-Screen Text Layer (≤35 chars) | Visual / Screen Capture / Animation Cue & Alt Context |
+- **Clean Closed-Caption / Transcript Block:** Phonetic-free display text so exported `.srt`/`.vtt` captions spell acronyms (`SOX 404`, `QBR`) properly rather than phonetically (`Socks four-oh-four`).
+
+### Deliverable B: Synthesia Studio Execution Pack (No-API Workaround)
+Provide **both** rapid build pathways (documented in `references/synthesia-studio-playbook.md`) so the ID picks whichever fits the video's visual style:
+1. **Pathway 1 — Native Synthesia Studio AI Scaffold + Scene Paste Sheet:**
+   - Ready-to-paste prompt for Synthesia's **AI Video Assistant** (setting scene count, corporate template, layout rhythm, and tone), followed by clean **Scene 1..N Copy-Paste Script Blocks** (with phonetic spellings applied) ready to paste directly into Synthesia's script box per scene.
+2. **Pathway 2 — M365 Copilot PowerPoint → Synthesia `.pptx` Import Pack *(Best for Custom Corporate Layouts)*:**
+   - A structured slide-by-slide outline + speaker-notes block so M365 Copilot generates a clean `.pptx` where **every slide's Speaker Notes contain the exact Scene Narration**—when imported into Synthesia (`Import PowerPoint`), Synthesia automatically creates every scene and pre-fills every voiceover script in seconds!
+
+---
+
+## 4. Two-Step Commit Protocol
+
+Preview the complete Scene Table and Execution Pack in chat/Canvas first. Wait for explicit user confirmation before creating/updating the **Confluence Storyboard** page and updating the **Jira Story**.

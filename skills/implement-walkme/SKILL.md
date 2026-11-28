@@ -1,0 +1,62 @@
+---
+name: Implement WalkMe In-App Guidance Blueprint
+slug: implement-walkme
+description: Use when designing, scripting, or specifying WalkMe in-app guidance (Smart Walk-Thrus, Launchers, SmartTips, ShoutOuts, Validation rules, and WalkMe Goals) from a Jira ticket or Confluence Learning Design Spec.
+---
+
+# Implement WalkMe In-App Guidance Blueprint (`implement-walkme`)
+
+Modeled on Matt Pocock’s `/implement` skill, built for **WalkMe Digital Adoption Platform (DAP)** authoring.
+
+WalkMe fails when Instructional Designers treat balloons like eLearning paragraphs—blocking half the application screen, breaking on dynamic DOM states, or mistranslating live UI field names. When given a Jira Story (`modality:walkme`) or `DEL-*` WalkMe item from a Confluence **LDS**, you produce **two paired deliverables**:
+1. **Canonical Confluence WalkMe Technical & UX Blueprint** (the review, QA, and localization source of truth).
+2. **WalkMe Editor Build Checklist & Multi-Language Text Table** (so an ID or WalkMe Builder wires the flow in the WalkMe Editor rapidly without guesswork).
+
+---
+
+## 1. Pre-Design Context Load
+
+1. Read the **Jira Story** (`[LND-YYY]`), parent **Confluence LDS** (`[LND-XXX]`), and **Confluence Multilingual Glossary & DNT Registry** (specifically checking whether the target web app UI is **localized per user locale** or **English-only DNT**!).
+2. Inspect any uploaded UI screenshots, SOPs, or process maps in SharePoint (`/01-SME-Inputs/`).
+3. If critical application states are unknown (e.g., modal popups, conditional fields by role, or URL pattern changes), list exact staging-verification questions at the top rather than guessing DOM behavior.
+
+---
+
+## 2. WalkMe Mechanism & UX Microcopy Rules
+
+Consult `references/walkme-builder-blueprint-guide.md` and enforce:
+1. **Pick the Lightest Effective WalkMe Mechanism:**
+   - **SmartTips (Guidance or Validation):** Prefer over a full Walk-Thru when only 2–4 specific form fields cause errors! Zero extra clicks for the user.
+   - **Launcher:** Non-intrusive on-screen button (`?` or `"Guide Me"`) letting users pull help at the moment of need (always prefer Pull over unsolicited Auto-Play!).
+   - **Smart Walk-Thru:** Limit to **4–7 focused steps**. If a workflow spans 15+ steps across modules, split into 2–3 milestone Walk-Thrus chained via Menu/Launchers.
+   - **ShoutOut:** Reserve strictly for high-priority release announcements or one-time workflow changes—never spam returning users daily!
+2. **Strict Microcopy Character Ceilings (+30% Localization Buffer Built In):**
+   - **Balloon Title:** **≤ 35 characters** (`en`)
+   - **Balloon Body:** **≤ 110 characters** (`en`) — 1 imperative action + 1 brief *why* if non-obvious. Never explain what the button already says (*"Click Save to save"* is forbidden!).
+   - **SmartTip Text:** **≤ 120 characters** (`en`)
+   - **Launcher / ShoutOut CTA Button:** **≤ 18 characters** (`en`)
+3. **Trigger, Branching & Resilience Discipline:**
+   - Specify exact **Advance Trigger** for every step (`Click` on target element, `Text Input` / `Change`, `Next` button only when non-clickable reading is essential, or `Page Refresh / URL Match` across page loads).
+   - Include **Start Points** (so users starting mid-process on Step 3 don't get forced back to Step 1!) and **Error Handling / Wait-For Conditions** for slow-loading SPA modals.
+4. **Behavioral Outcome Tracking (`WalkMe Goals`):**
+   - Every WalkMe deliverable must define **1 Main Goal** (the actual business completion event, e.g., `URL contains /quote/submitted` OR `Click on #submit-approval-btn` — proving the user succeeded even if they closed the Walk-Thru early!) plus optional Milestone Goals.
+
+---
+
+## 3. Dual Deliverable Output Contract
+
+### Deliverable A: Confluence Blueprint (`[JIRA-KEY] <Title> — WalkMe Blueprint`)
+1. **Architecture & Segmentation Header:** Mechanism mix, Target App & Environment, User Segmentation Rule (role/profile/URL), Entry Trigger (WalkMe Menu / Launcher / Auto-Play condition & frequency cap).
+2. **Step-by-Step Smart Walk-Thru Table** (and/or **SmartTips Set Table**):
+   `Step #` | `Screen / URL Condition` | `Target UI Element & Selector Hint` | `Balloon Position` | `Title (≤35c)` | `Body Microcopy (≤110c)` | `Advance Trigger` | `Start Point / Branch / Wait Rule`
+3. **WalkMe Goals & Analytics Spec:** Main Goal rule + Fallback/Milestone Goals mapped to `BO-*`.
+
+### Deliverable B: WalkMe Editor Build Sheet & Multi-Language Prep Table
+1. **WalkMe Editor Pre-Flight & QA Checklist** (Element Precision/jQuery notes, SPA dynamic wait rules, Z-index/modal checks, Resolution 1366×768 balloon overlap check).
+2. **Multi-Language Text Export Prep Table:** Every user-visible string (`Text ID`, `Component`, `Master en-US Copy`, `Char Count`, `Referenced UI Literal [DNT vs. Localized]`) ready for `@localize-pack` once `Master Locked`.
+
+---
+
+## 4. Two-Step Commit Protocol
+
+Preview the Confluence Blueprint and Multi-Language Prep Table in chat/Canvas first. Confirm with the user before writing to **Confluence** and updating **Jira**.
