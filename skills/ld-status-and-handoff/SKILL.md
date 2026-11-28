@@ -10,22 +10,22 @@ Combines Matt Pocock’s `/handoff` skill (preserving state cleanly across state
 
 ---
 
-## Mode A: Session Handoff (`/handoff` Equivalent)
+## Mode A: Session Handoff (`/handoff` Equivalent — Available in All 4 Agents)
 
-Activate Mode A whenever an Instructional Designer finishes an incomplete session, switches tasks, or hands a deliverable to a peer/builder.
+Activate Mode A inside **Agent 1, Agent 2, Agent 3, or Agent 4** whenever an Instructional Designer pauses an incomplete discovery, backlog, authoring, or QA/localization session, switches tasks, or hands a deliverable to a peer/builder.
 
 ### Required Handoff Output Structure
 1. **Canonical Pointers:** Jira Key + URL, Confluence LDS URL, Confluence Storyboard/Draft URL (if started), SharePoint folder.
 2. **Settled in This Session:** Bullet list of concrete decisions made, sections drafted, or SME inputs integrated (so the next session never re-asks them).
 3. **Current State vs. Definition of Done:** What is complete vs. what remains unfinished.
 4. **Open Blockers / Pending Human Actions:** Specific questions waiting on SME, Sponsor, Staging UI, or Legal (`[Owner] — [Question/Action]`).
-5. **Exact Next-Session Starter Prompt:** A copy-paste 2–3 sentence prompt the next ID (or yourself tomorrow) can paste into Agent 1, 3, or 4 to resume cleanly from Confluence/Jira with zero lost context.
+5. **Exact Next-Session Starter Prompt:** A copy-paste 2–3 sentence prompt the next ID (or yourself tomorrow) can paste into Agent 1, 2, 3, or 4 to resume cleanly from Confluence/Jira with zero lost context.
 
 *Two-Step Commit:* Show the handoff note in chat first and ask *"Post this handoff as a comment on `<JIRA-KEY>`?"* before writing to Jira.
 
 ---
 
-## Mode B: Stakeholder / Weekly L&D Status Update
+## Mode B: Stakeholder / Weekly L&D Status Update (Primary Owner: Agent 2)
 
 Activate Mode B when asked for a progress update, sprint summary, or sponsor report on an initiative or Epic (`[LND-XXX]`).
 

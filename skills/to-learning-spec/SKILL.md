@@ -29,13 +29,14 @@ Follow the exact schema in `references/lds-schema.md`:
 4. **Measurable Learning Objectives (`BO-1`, `BO-2`, ...):** Active Bloom's verb + condition + criterion, paired with the *Real-World Mistake Addressed* and *Verification Method*. (Zero "understand" or "know" verbs!)
 5. **Blended Modality Architecture Table (`DEL-01`, `DEL-02`, ...):** Deliverable ID, Title, Modality (`Rise` | `Synthesia` | `WalkMe` | `Workshop`), Target Segment, Seat Time/Length, `BO-*` trace, and Delivery/Embed target. Ensure zero redundant click-path tutorials across modalities.
 6. **Component-by-Component Content Outline:** Concise blueprint per `DEL-*` (scene count & WPM budget for Synthesia; lesson breakdown & interactive block strategy for Rise; URL, mechanism mix & Goal metric for WalkMe; timing arc & M365 kit list for Workshop).
-7. **Localization, Accessibility & Compliance Contract:** WCAG 2.1 AA requirements, explicit list of target languages selected for *this* project (post–`Lead Locked` English sign-off), UI language posture (`Localized UI` vs. `English-only DNT`), per-modality localization method, and compliance gates.
+7. **Localization, Accessibility & Compliance Contract:** WCAG 2.1 AA requirements, explicit list of target languages selected for *this* project (post–`Lead Locked` English sign-off), **System UI Localization Status** (`Localized UI` vs. `English-only DNT`), **Formality & Grammatical Gender Register** per selected language (`Du/Sie`, `je/u`, `tu/voi/Lei`, `Ty/Vy`, etc.), per-modality localization method, and compliance gates.
 8. **Definition of Done & Approval Sign-Off Checklist.**
+9. **Jira Deliverables & Traceability Index Table:** Structured placeholder table ready for **Agent 2 (`@to-jira-tickets`)** to populate with live Jira issue keys, `lang:*` scopes, `6. Lead Locked` blocking links, and exact Confluence Storyboard titles.
 
 ---
 
 ## 3. Two-Step Commit Protocol (Confluence Write Gate)
 
 1. Draft the complete LDS in chat / Canvas first and highlight any new Glossary terms or `LD-ADR` records that should be saved alongside it.
-2. State the exact target Confluence parent page (`02 — Training Initiatives/[LND-XXX]`) and page title (`[LND-XXX] Learning Design Specification (LDS) — <Title>`).
+2. State the exact target Confluence parent page (`02 — Training Initiatives / [LND-XXX] <Initiative Name>`) and page title (`[LND-XXX] Learning Design Specification (LDS) — <Title>`). Note that if the `[LND-XXX] <Initiative Name>` parent page does not exist yet under `02 — Training Initiatives`, you will create that parent page first upon confirmation.
 3. Wait for explicit confirmation (e.g., *"Publish LDS to Confluence"*) before calling Confluence create/update actions. Once published, return the live Confluence URL.

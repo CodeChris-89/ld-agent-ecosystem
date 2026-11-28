@@ -585,7 +585,7 @@
     <div class="toolbar">
       <input id="architecture-search" class="search-input" type="search" placeholder="Filter skills, tools, or stages..." aria-label="Filter architecture components" />
       <button id="reset-highlight-btn" class="btn-ghost" type="button">Reset Highlight</button>
-      <a id="open-intro-link" class="btn-ghost" href="03-ecosystem-intro-animation.html">Watch 50s Intro Animation &rarr;</a>
+      <a id="open-intro-link" class="btn-ghost" href="03-ecosystem-intro-animation.html">Watch 52s Intro Animation &rarr;</a>
       <button id="theme-toggle-btn" class="btn-ghost" type="button" aria-label="Toggle color theme">Dark Mode</button>
     </div>
   </header>
@@ -649,56 +649,56 @@
       stages: [
         {
           id: "stage-1", step: "01", phase: "discovery", title: "Intake & SME Docs", meta: "SharePoint + Jira",
-          summary: "Stakeholder training request arrives and raw SME slide decks, SOPs, or Teams call recordings land in SharePoint `/01-SME-Inputs/`.",
+          summary: "Stakeholder training request arrives on the Jira Parent Epic (`[LND-XXX]`) and raw SME slide decks, SOPs, or Teams call recordings land in SharePoint `/01-SME-Inputs/` (or directly in chat).",
           agents: ["agent-1"], skills: ["grill-discovery", "pedagogy-and-brand-voice"], systems: ["sys-sharepoint", "sys-jira", "sys-confluence"],
-          inputs: ["Stakeholder business request", "Raw SME decks, SOP PDFs, Teams transcripts"],
+          inputs: ["Stakeholder business request on Parent Epic `[LND-XXX]`", "Raw SME decks, SOP PDFs, Teams transcripts (via SharePoint or direct chat upload)"],
           outputs: ["Pre-read baseline summary in Agent 1 (zero repetitive questions)"],
           guardrails: ["Never jump straight from raw SME slides into storyboarding.", "Check Confluence first for overlapping existing modules."],
-          prompt: "Grill me on a new stakeholder training request — read the SME files in SharePoint /Initiatives/[LND-101]/01-SME-Inputs/ first."
+          prompt: "Grill me on a new stakeholder training request — read the SME files in SharePoint /Initiatives/[LND-101]/01-SME-Inputs/ (or attached here) first."
         },
         {
           id: "stage-2", step: "02", phase: "discovery", title: "Grill & SME Brief", meta: "Agent 1 (@grill)",
-          summary: "Agent 1 interviews the ID in 2–4 frontier rounds—challenging 'course-by-default' requests, confirming per-project languages, and exporting a 15-min SME Gap Brief.",
+          summary: "Agent 1 interviews the ID in 2–4 frontier rounds—challenging 'course-by-default' requests, confirming per-project languages + UI posture + formality registers, and exporting a 15-min SME Gap Brief.",
           agents: ["agent-1"], skills: ["grill-discovery", "to-sme-questionnaire", "domain-glossary-adr", "pedagogy-and-brand-voice"], systems: ["sys-langdock", "sys-confluence", "sys-sharepoint"],
-          inputs: ["Pre-read SharePoint docs", "Confluence Domain Glossary & Modality Matrix"],
+          inputs: ["Pre-read SharePoint/chat docs", "Confluence Domain Glossary & Modality Matrix"],
           outputs: ["Discovery Settlement Ledger", "15-minute `[LND-XXX] SME Discovery & Gap Brief` (.docx / Confluence)"],
-          guardrails: ["Max 3–5 frontier questions per turn.", "Push back when WalkMe SmartTips beat a 30-minute Rise course.", "Confirm English Lead + project subset from {DE, NL, SV, PL, CS, RO, IT}."],
+          guardrails: ["Max 3–5 frontier questions per turn.", "Push back when WalkMe SmartTips beat a 30-minute Rise course.", "Confirm English Lead + project subset from {DE, NL, SV, PL, CS, RO, IT}, UI localization status, and formality registers."],
           prompt: "Generate a 15-minute async @to-sme-questionnaire .docx from our open discovery gaps so our SME only verifies what's missing."
         },
         {
           id: "stage-3", step: "03", phase: "discovery", title: "Confluence LDS Spec", meta: "@to-learning-spec",
-          summary: "Settled decisions + SME answers become the canonical Confluence Learning Design Spec (LDS) alongside updated Glossary, DNT, and LD-ADR records.",
+          summary: "Settled decisions + SME answers become the canonical Confluence Learning Design Spec (LDS) under `02 — Training Initiatives / [LND-XXX] <Initiative Name>` alongside updated Glossary, DNT, and LD-ADR records.",
           agents: ["agent-1"], skills: ["to-learning-spec", "domain-glossary-adr", "pedagogy-and-brand-voice"], systems: ["sys-confluence"],
           inputs: ["Settled Discovery Ledger", "Completed SME Gap Brief"],
-          outputs: ["Approved `[LND-XXX] Learning Design Specification (LDS)` in Confluence", "Updated Multilingual Glossary & DNT Registry"],
+          outputs: ["Approved `[LND-XXX] Learning Design Specification (LDS) — <Title>` in Confluence (auto-creating `[LND-XXX]` parent page if new)", "Updated Multilingual Glossary & DNT Registry"],
           guardrails: ["Every deliverable (`DEL-*`) must trace to observable Bloom's objectives (`BO-*`)—ban 'understand/know'.", "Two-Step Commit: preview full LDS in Canvas before writing to Confluence."],
           prompt: "Draft the Confluence Learning Design Spec (@to-learning-spec) for [LND-101] with English Lead and German + Dutch selected for this project."
         },
         {
           id: "stage-4", step: "04", phase: "backlog", title: "Jira Ticket Graph", meta: "Agent 2 (@to-tickets)",
-          summary: "Agent 2 decomposes the approved Confluence LDS into self-contained English Lead Stories plus blocked per-project Localization Stories in Jira.",
+          summary: "Agent 2 decomposes the approved Confluence LDS into self-contained English Lead Stories plus blocked per-project Localization Stories in Jira, and populates Section 8 of the LDS.",
           agents: ["agent-2"], skills: ["to-jira-tickets", "ld-status-and-handoff"], systems: ["sys-jira", "sys-confluence"],
           inputs: ["Approved Confluence LDS (`[LND-XXX]`)"],
-          outputs: ["Jira Epic + English Lead Stories (`lang:lead-en`) + `blocks` dependency links", "Blocked Localization Stories only for project-selected languages"],
-          guardrails: ["Refuse to split unresolved `[OPEN BLOCKER]` specs across multiple tickets.", "Preview full ticket table in chat before creating Jira issues.", "Omit localization tickets completely when project is `English Only` (`i18n:none`)."],
+          outputs: ["English Lead Stories (`lang:lead-en`) + `blocks` dependency links under Parent Epic", "Blocked Localization Stories (1 per Deliverable) only for project-selected languages", "Section 8 Jira Deliverables Table populated on the Confluence LDS"],
+          guardrails: ["Parent Epic tracks Discovery & Spec (no separate `modality:spec` Story).", "Preview full ticket table in chat before creating Jira issues.", "Omit localization tickets completely when project is `English Only` (`i18n:none`)."],
           prompt: "Read the approved Confluence LDS for [LND-101] and preview the full Jira Epic, Lead EN Stories, selected Localization stories, and dependency links."
         },
         {
           id: "stage-5", step: "05", phase: "build", title: "Multimodal Build", meta: "Agent 3 (1 Chat/Ticket)",
-          summary: "Agent 3 executes one Jira Story per fresh chat—publishing the Confluence Storyboard AND exporting the Tool-Native Prompt / Magic-Import Pack.",
-          agents: ["agent-3"], skills: ["implement-rise", "implement-synthesia", "implement-walkme", "implement-workshop", "pedagogy-and-brand-voice"], systems: ["sys-confluence", "sys-sharepoint", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
+          summary: "Agent 3 executes one Jira Story per fresh chat—publishing the modality-suffixed Confluence Storyboard (with Universal Header Block) AND exporting the downloadable Tool-Native Execution Pack in chat.",
+          agents: ["agent-3"], skills: ["implement-rise", "implement-synthesia", "implement-walkme", "implement-workshop", "pedagogy-and-brand-voice", "ld-status-and-handoff"], systems: ["sys-confluence", "sys-sharepoint", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
           inputs: ["Single Jira Story (`[LND-YYY]`)", "Confluence LDS + Glossary + SharePoint SME inputs"],
-          outputs: ["Canonical Confluence Storyboard", "Rise Magic-Import `.docx` / Synthesia 135-WPM Studio Pack / WalkMe Blueprint / M365 Copilot `.pptx` & `.docx` Pack"],
-          guardrails: ["Bake +30% character headroom and <=135 WPM spoken pacing into every English Lead draft.", "Quote UI strings (`\"Submit\"`) to protect against case inflection.", "Zero sentences baked into `.png` images."],
+          outputs: ["Canonical Confluence Storyboard (`— Rise 360 Storyboard`, `— Synthesia Script`, `— WalkMe Blueprint`, `— Workshop Blueprint`)", "Downloadable Rise Magic-Import `.docx` / Synthesia 135-WPM Studio Pack / WalkMe `.csv` / M365 Copilot `.docx` Pack"],
+          guardrails: ["Bake +30% character headroom (Rise Tabs <=28c, WalkMe Title <=35c/Body <=110c) and <=135 WPM spoken pacing into every English Lead draft.", "Quote UI strings (`\"Submit\"`) to protect against case inflection.", "Zero sentences baked into `.png` images."],
           prompt: "Pick up Jira Story [LND-103] (Articulate Rise 360 Lead EN): draft the Confluence Block Storyboard and export the stripped Magic-Import .docx + Rise AI prompts."
         },
         {
           id: "stage-6", step: "06", phase: "qaloc", title: "Fresh-Context QA", meta: "Agent 4 (@qa-review)",
-          summary: "In an unbiased fresh session, Agent 4 audits the Storyboard against the LDS, Glossary, WCAG 2.1 AA, and +30% localization headroom before SMEs see it.",
-          agents: ["agent-4"], skills: ["qa-review", "pedagogy-and-brand-voice", "domain-glossary-adr"], systems: ["sys-confluence", "sys-jira"],
+          summary: "In an unbiased fresh session, Agent 4 audits the Storyboard against the LDS, Glossary, WCAG 2.1 AA, and +30% localization headroom. If Blockers are found, Agent 3 remediates them before SME review.",
+          agents: ["agent-4"], skills: ["qa-review", "pedagogy-and-brand-voice", "domain-glossary-adr", "ld-status-and-handoff"], systems: ["sys-confluence", "sys-jira"],
           inputs: ["Confluence Storyboard", "Parent Confluence LDS + Glossary & DNT Registry"],
-          outputs: ["Categorized QA Audit (`Blockers` vs `Improvements` with exact rewrites)", "Gate Verdict (`Ready for SME Review`)"],
-          guardrails: ["Separate authoring (Agent 3) from QA (Agent 4) so drafting blindspots are caught.", "Verify every `BO-*` has active practice, not passive reading."],
+          outputs: ["Categorized QA Audit (`Blockers` vs `Improvements` with exact Concrete Rewrites)", "Gate Verdict (`Ready for SME Review` -> adds `qa-passed` and moves to `5. QA & SME Review`)"],
+          guardrails: ["Separate authoring (Agent 3) from QA (Agent 4) so drafting blindspots are caught.", "Remediate all `Blockers` in Agent 3/Canvas before building in Rise/Synthesia/WalkMe or sending to SMEs."],
           prompt: "Run a fresh-context @qa-review on Confluence Storyboard [LND-103] against parent LDS [LND-101] and our Glossary."
         },
         {
@@ -712,12 +712,12 @@
         },
         {
           id: "stage-8", step: "08", phase: "qaloc", title: "Localize & Retro", meta: "DE·NL·SV·PL·CS·RO·IT",
-          summary: "Agent 4 generates Glossary-enforced localization packs strictly for the project's chosen languages, then runs `@retro-improve-ecosystem` post-launch.",
-          agents: ["agent-4"], skills: ["localize-pack", "retro-improve-ecosystem", "domain-glossary-adr"], systems: ["sys-lang-policy", "sys-confluence", "sys-jira", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
-          inputs: ["`Lead Locked` English Storyboard/Exports", "Project Target Languages from LDS", "Confluence Glossary & DNT Registry"],
-          outputs: ["Rise XLIFF/Glossary Brief, Synthesia timing-checked localized scripts, WalkMe Multi-Language CSV, M365 localized `.docx` packs", "Surgical `SKILL.md` retro diffs"],
-          guardrails: ["Enforce UTF-8 diacritics (Romanian comma-below `ș/ț`, Polish `ą/ę/ł`, Czech `ř/ů`, Swedish `å/ä/ö`).", "Auto-tighten German/Polish/Romanian/Italian Synthesia scenes if duration overflows >18%."],
-          prompt: "English Lead Story [LND-103] is now Lead Locked. Generate @localize-pack for this project's selected languages (German de-DE and Polish pl-PL)."
+          summary: "Agent 4 generates Glossary-enforced localization packs (1 language per turn to prevent truncation) strictly for the project's chosen languages, then runs `@retro-improve-ecosystem` post-launch.",
+          agents: ["agent-4"], skills: ["localize-pack", "retro-improve-ecosystem", "domain-glossary-adr", "ld-status-and-handoff"], systems: ["sys-lang-policy", "sys-confluence", "sys-jira", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
+          inputs: ["`Lead Locked` English Storyboard/Exports", "Project Target Languages, UI posture & registers from LDS Section 6", "Confluence Glossary & DNT Registry"],
+          outputs: ["Confluence `[LND-ZZZ] <Title> — Localization Pack (<Locale>)` + downloadable `.docx`/`.csv` packs (1 language per turn)", "Surgical `SKILL.md` retro diffs + rebuilt `dist/skills/*.zip` bundles"],
+          guardrails: ["Execute 1 target language per turn so tables never truncate.", "Enforce UTF-8 diacritics (Romanian comma-below `ș/ț`, Polish `ą/ę/ł`, Czech `ř/ů`, Swedish `å/ä/ö`).", "Auto-tighten German/Polish/Romanian/Italian Synthesia scenes if duration overflows >18%."],
+          prompt: "English Lead Story [LND-103] is now Lead Locked. Generate @localize-pack one language per turn for this project's selected languages (German de-DE and Polish pl-PL)."
         }
       ],
 
@@ -725,40 +725,40 @@
         {
           id: "agent-1", badge: "Agent 01", badgeClass: "badge-teal", phase: "discovery",
           name: "L&D Strategist & Spec Architect",
-          desc: "Runs frontier needs-analysis grilling, extracts SharePoint SME docs into 15-min questionnaires, settles modality + per-project language scope, and publishes Confluence LDS blueprints.",
-          skills: ["grill-discovery", "to-sme-questionnaire", "to-learning-spec", "domain-glossary-adr", "pedagogy-and-brand-voice"],
+          desc: "Runs frontier needs-analysis grilling, extracts SharePoint/chat SME docs into 15-min questionnaires, settles modality + per-project language/UI/register scope, and publishes Confluence LDS blueprints.",
+          skills: ["grill-discovery", "to-sme-questionnaire", "to-learning-spec", "domain-glossary-adr", "pedagogy-and-brand-voice", "ld-status-and-handoff"],
           systems: ["sys-langdock", "sys-confluence", "sys-sharepoint", "sys-jira"],
-          permissions: ["Confluence: Read, Create & Update Pages (Two-Step Commit)", "SharePoint/M365: Read SME files & transcripts", "Jira: Read-only intake lookup", "Tools: Canvas, File Creation (.docx), Search Meetings"],
+          permissions: ["Confluence: Read, Create & Update Pages (Two-Step Commit + Auto-Parent creation)", "SharePoint/M365: Read SME files & transcripts (or direct chat upload)", "Jira: Read intake + Add handoff comments", "Tools: Canvas, File Creation (.docx), Search Meetings"],
           file: "agents/01-learning-strategist-and-spec-architect.md",
           prompt: "Grill me on a new stakeholder training request — here is what they asked for and where the SME slides live:"
         },
         {
           id: "agent-2", badge: "Agent 02", badgeClass: "badge-slate", phase: "backlog",
           name: "L&D Delivery & Backlog Lead",
-          desc: "Converts approved Confluence LDS pages into dependency-linked Jira Epics, English Lead Stories, and Lead-Locked Localization Stories; writes handoffs & status reports.",
+          desc: "Converts approved Confluence LDS pages into dependency-linked Jira English Lead Stories and Lead-Locked Localization Stories, updates Section 8 of the LDS, and writes handoffs & status reports.",
           skills: ["to-jira-tickets", "ld-status-and-handoff"],
           systems: ["sys-langdock", "sys-jira", "sys-confluence"],
-          permissions: ["Jira: Read, Create, Update, Link (`blocks`), Comment (Two-Step Commit)", "Confluence: Read LDS & Append Jira Deliverable Table", "Tools: File Creation"],
+          permissions: ["Jira: Read, Create, Update, Link (`blocks`), Comment (Two-Step Commit)", "Confluence: Read LDS & Populate Section 8 Jira Deliverables Table", "Tools: File Creation"],
           file: "agents/02-ld-delivery-and-backlog-lead.md",
           prompt: "Read the approved Confluence LDS for [LND-101] and preview the full Jira Epic, Lead EN Stories, selected project Localization tickets, and dependency breakdown."
         },
         {
           id: "agent-3", badge: "Agent 03", badgeClass: "badge-clay", phase: "build",
           name: "L&D Multimodal Content Studio",
-          desc: "Executes one Jira Story per fresh chat to produce paired Confluence Storyboards + Tool-Native Execution Packs for Rise 360, Synthesia, WalkMe, and M365 Copilot Workshops.",
-          skills: ["implement-rise", "implement-synthesia", "implement-walkme", "implement-workshop", "pedagogy-and-brand-voice"],
+          desc: "Executes one Jira Story per fresh chat to produce paired Confluence Storyboards (with Universal Header Block) + downloadable Tool-Native Execution Packs for Rise 360, Synthesia, WalkMe, and M365 Copilot Workshops.",
+          skills: ["implement-rise", "implement-synthesia", "implement-walkme", "implement-workshop", "pedagogy-and-brand-voice", "ld-status-and-handoff"],
           systems: ["sys-langdock", "sys-confluence", "sys-jira", "sys-sharepoint", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
-          permissions: ["Confluence: Read LDS/Glossary & Write Storyboards", "Jira: Read Story & Update Asset Links", "SharePoint: Read SME inputs", "Tools: Canvas + File Creation (.docx, .md, .csv)"],
+          permissions: ["Confluence: Read LDS/Glossary & Write Modality-Suffixed Storyboards", "Jira: Read Story, Update Asset Links & Add Handoff Comments", "SharePoint: Read SME inputs", "Tools: Canvas + File Creation (.docx, .md, .csv)"],
           file: "agents/03-multimodal-content-studio.md",
           prompt: "Pick up Jira Story [LND-102] (Synthesia Lead EN): draft a 2-minute (~270-word) scene-by-scene avatar script and Synthesia Studio prompt pack."
         },
         {
           id: "agent-4", badge: "Agent 04", badgeClass: "badge-amber", phase: "qaloc",
           name: "L&D QA, Localization & Retro Auditor",
-          desc: "Audits storyboards in a fresh session against the LDS and i18n rubrics, builds post–Lead-Lock localization packs (DE, NL, SV, PL, CS, RO, IT), and runs skill retrospectives.",
-          skills: ["qa-review", "localize-pack", "retro-improve-ecosystem", "pedagogy-and-brand-voice", "domain-glossary-adr"],
+          desc: "Audits storyboards in a fresh session against the LDS and i18n rubrics, builds post–Lead-Lock localization packs 1 language per turn (DE, NL, SV, PL, CS, RO, IT), and runs skill retrospectives.",
+          skills: ["qa-review", "localize-pack", "retro-improve-ecosystem", "pedagogy-and-brand-voice", "domain-glossary-adr", "ld-status-and-handoff"],
           systems: ["sys-langdock", "sys-confluence", "sys-jira", "sys-lang-policy"],
-          permissions: ["Confluence: Read LDS/Storyboards & Write QA/Localization Packs", "Jira: Read/Update Gate Status & QA Comments", "Tools: Canvas + File Creation (.docx, .csv)"],
+          permissions: ["Confluence: Read LDS/Storyboards & Write QA Reports + Localization Packs", "Jira: Read/Update Gate Status (`qa-passed`), QA & Handoff Comments", "Tools: Canvas + File Creation (.docx, .csv)"],
           file: "agents/04-qa-localization-and-retro-auditor.md",
           prompt: "Run a fresh-context @qa-review on Confluence Storyboard [LND-103] against its parent LDS [LND-101] and Glossary."
         }
@@ -815,8 +815,8 @@
         },
         {
           id: "ld-status-and-handoff", phase: "backlog", name: "L&D Session Handoff & Status Report",
-          pocock: "/handoff + Status", agents: ["agent-2"],
-          trigger: "Wrapping up an incomplete session for a colleague or drafting a <220-word stakeholder update.",
+          pocock: "/handoff + Status", agents: ["agent-1", "agent-2", "agent-3", "agent-4"],
+          trigger: "Wrapping up an incomplete session in any Agent for a colleague or drafting a <220-word stakeholder update in Agent 2.",
           outputs: ["Jira handoff comment + ready-to-paste Next-Session Prompt", "Executive Status Report grounded in live Jira/Confluence state"],
           file: "skills/ld-status-and-handoff/SKILL.md",
           prompt: "Generate a concise weekly stakeholder status update for Epic [LND-101] from live Jira and Confluence state."

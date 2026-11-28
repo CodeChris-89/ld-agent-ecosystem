@@ -45,13 +45,19 @@ Use this checklist and Markdown skeleton when generating `[LND-XXX] Learning Des
 ## 6. Localization, Accessibility & Compliance Contract
 - **Accessibility Bar (WCAG 2.1 AA):**
 - **Selected Project Target Languages (Post–`Lead Locked` Gate):**
-- **UI Language Handling (`Localized UI` vs. `English-Only DNT`):**
+- **System UI Localization Status (`Localized UI` vs. `English-Only DNT`):**
+- **Formality & Grammatical Gender Register per Selected Language:**
 - **Per-Modality Localization Plan:**
 - **Compliance / Legal Sign-Off Gate:**
 
 ## 7. Definition of Done & Approval Sign-Off
 - [ ] All `BO-*` objectives use observable active verbs and map to practice
-- [ ] Canonical terms & DNT strings added to Confluence Glossary
+- [ ] Canonical terms, UI localization posture (`DNT` vs. localized), and formality registers added to Confluence Glossary & Section 6
 - [ ] Business Sponsor sign-off (`<Name / Date>`)
 - [ ] Lead SME sign-off (`<Name / Date>`)
+
+## 8. Jira Deliverables & Traceability Index (Populated by Agent 2 `@to-jira-tickets`)
+| Deliverable ID | Modality / Type | Jira Issue Key & Summary | Language Scope | Blocked By (`6. Lead Locked` Gate) | Canonical Confluence Storyboard / Pack Title |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `<DEL-01>` | `<Modality>` | `<To be populated by @to-jira-tickets>` | `lang:lead-en` | `Epic [LND-XXX] LDS Approved` | `[LND-YYY] <Title> — <Rise 360 Storyboard \| Synthesia Script \| WalkMe Blueprint \| Workshop Blueprint>` |
 ```

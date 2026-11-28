@@ -33,7 +33,8 @@ Consult `references/walkme-builder-blueprint-guide.md` and enforce:
 2. **Strict Microcopy Character Ceilings (+30% Localization Buffer Built In):**
    - **Balloon Title:** **≤ 35 characters** (`en`)
    - **Balloon Body:** **≤ 110 characters** (`en`) — 1 imperative action + 1 brief *why* if non-obvious. Never explain what the button already says (*"Click Save to save"* is forbidden!).
-   - **SmartTip Text:** **≤ 120 characters** (`en`)
+   - **Guidance SmartTip Text:** **≤ 120 characters** (`en`)
+   - **Validation SmartTip Text:** **≤ 85 characters** (`en`)
    - **Launcher / ShoutOut CTA Button:** **≤ 18 characters** (`en`)
 3. **Trigger, Branching & Resilience Discipline:**
    - Specify exact **Advance Trigger** for every step (`Click` on target element, `Text Input` / `Change`, `Next` button only when non-clickable reading is essential, or `Page Refresh / URL Match` across page loads).
@@ -46,17 +47,18 @@ Consult `references/walkme-builder-blueprint-guide.md` and enforce:
 ## 3. Dual Deliverable Output Contract
 
 ### Deliverable A: Confluence Blueprint (`[JIRA-KEY] <Title> — WalkMe Blueprint`)
-1. **Architecture & Segmentation Header:** Mechanism mix, Target App & Environment, User Segmentation Rule (role/profile/URL), Entry Trigger (WalkMe Menu / Launcher / Auto-Play condition & frequency cap).
-2. **Step-by-Step Smart Walk-Thru Table** (and/or **SmartTips Set Table**):
+1. **Universal Storyboard Header Block (Top of Page):** Markdown table with `Jira Story` (`[LND-YYY]`), `Parent LDS` (link to `[LND-XXX]`), `Deliverable ID & Modality` (`DEL-XX — WalkMe`), `Traces to Objectives` (`BO-*`), `Draft Status` (`In Authoring` | `Passed @qa-review` | `In SME Review` | `Lead Locked (en)`), `Domain Glossary & DNT` (link), `Authoring Execution Pack` (`[LND-YYY]-WalkMe-MultiLang-Prep.csv`), and `Live Built Asset / Review URL` (WalkMe Flow Name / Staging URL).
+2. **Architecture & Segmentation Header:** Mechanism mix, Target App & Environment, User Segmentation Rule (role/profile/URL), Entry Trigger (WalkMe Menu / Launcher / Auto-Play condition & frequency cap).
+3. **Step-by-Step Smart Walk-Thru Table** (and/or **SmartTips Set Table**):
    `Step #` | `Screen / URL Condition` | `Target UI Element & Selector Hint` | `Balloon Position` | `Title (≤35c)` | `Body Microcopy (≤110c)` | `Advance Trigger` | `Start Point / Branch / Wait Rule`
-3. **WalkMe Goals & Analytics Spec:** Main Goal rule + Fallback/Milestone Goals mapped to `BO-*`.
+4. **WalkMe Goals & Analytics Spec:** Main Goal rule + Fallback/Milestone Goals mapped to `BO-*`.
 
 ### Deliverable B: WalkMe Editor Build Sheet & Multi-Language Prep Table
 1. **WalkMe Editor Pre-Flight & QA Checklist** (Element Precision/jQuery notes, SPA dynamic wait rules, Z-index/modal checks, Resolution 1366×768 balloon overlap check).
-2. **Multi-Language Text Export Prep Table:** Every user-visible string (`Text ID`, `Component`, `Lead en Copy`, `Char Count`, `Referenced UI Literal [DNT vs. Localized]`) ready for `@localize-pack` once `Lead Locked` (if target languages were selected for the project).
+2. **Downloadable Multi-Language Text Export Prep Table (`[JIRA-KEY]-WalkMe-MultiLang-Prep.csv` / `.xlsx` generated in Chat via File Creation tool):** Every user-visible string (`Text ID`, `Component`, `Lead en Copy`, `Char Count`, `Referenced UI Literal [DNT vs. Localized]`) ready for `@localize-pack` once `Lead Locked` (the ID downloads this file from chat and saves it to SharePoint `/02-Authoring-Packs/`).
 
 ---
 
 ## 4. Two-Step Commit Protocol
 
-Preview the Confluence Blueprint and Multi-Language Prep Table in chat/Canvas first. Confirm with the user before writing to **Confluence** and updating **Jira**.
+Preview the Confluence Blueprint and Multi-Language Prep Table in chat/Canvas first. Confirm with the user before writing `[JIRA-KEY] <Title> — WalkMe Blueprint` to **Confluence** under `02 — Training Initiatives / [LND-XXX] <Initiative Name>` (creating the `[LND-XXX]` parent page first if missing), exporting the `.csv` in chat, and updating **Jira**. Instruct the ID to run `@qa-review` in **Agent 4** before SME review.

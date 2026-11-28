@@ -30,25 +30,26 @@ Consult `references/m365-copilot-workshop-prompts.md` and enforce:
    - Do **not** write word-for-word robotic lecture paragraphs for facilitators to read off slides.
    - **Do** write exact: (a) Activity setup instructions, (b) Debrief probing questions, (c) **"Listen For" Coaching Rubrics** (good responses vs. subtle misconceptions to challenge), and (d) Time-recovery flex notes (*"If behind by >5 mins, shorten Debrief #2 from 10m to 5m; never cut Breakout Practice #1"*).
 4. **Slide Minimalism (+30% Localization Safe):**
-   - Slides anchor visual attention and activity instructions—never act as teleprompters! Cap English Lead slide body text at **≤30 words per slide** so localized decks (`de-DE`, `pl-PL`, `ro-RO`, `it-IT`, `nl-NL`, `cs-CZ`, `sv-SE`) never overflow corporate `.potx` placeholders.
+   - Slides anchor visual attention and activity instructions—never act as teleprompters! Cap English Lead slide titles at **≤45 characters** and slide body text at **≤30 words per slide** (max 3 bullets, ≤10 words each) so localized decks (`de-DE`, `pl-PL`, `ro-RO`, `it-IT`, `nl-NL`, `cs-CZ`, `sv-SE`) never overflow corporate `.potx` placeholders.
 
 ---
 
 ## 3. Dual Deliverable Output Contract
 
 ### Deliverable A: Confluence Workshop Blueprint (`[JIRA-KEY] <Title> — Workshop Blueprint`)
-1. **Session Logistics & Prep Checklist:** Duration, Max Cohort Size, Pre-Work Check, Room/Teams Setup (Breakout room configuration, Polls pre-loaded, SharePoint links), Time-Flex Contingency Rule.
-2. **Minute-by-Minute Facilitator Run-of-Show Table:**
+1. **Universal Storyboard Header Block (Top of Page):** Markdown table with `Jira Story` (`[LND-YYY]`), `Parent LDS` (link to `[LND-XXX]`), `Deliverable ID & Modality` (`DEL-XX — Workshop`), `Traces to Objectives` (`BO-*`), `Draft Status` (`In Authoring` | `Passed @qa-review` | `In SME Review` | `Lead Locked (en)`), `Domain Glossary & DNT` (link), `Authoring Execution Pack` (`[LND-YYY]-Slide-Outline-for-Copilot.docx` & `[LND-YYY]-Participant-Workbook-Source.docx`), and `Live Built Asset / Review URL` (SharePoint Deck URL placeholder).
+2. **Session Logistics & Prep Checklist:** Duration, Max Cohort Size, Pre-Work Check, Room/Teams Setup (Breakout room configuration, Polls pre-loaded, SharePoint links), Time-Flex Contingency Rule.
+3. **Minute-by-Minute Facilitator Run-of-Show Table:**
    `Clock Time` | `Duration` | `Segment & Slide #` | `Traces to BO-*` | `Facilitator Action & Key Prompts` | `Learner Interaction Mode` | `Producer / Tech Cue`
-3. **Breakout Case(s) & Facilitator Coaching Rubric:** Full scenario prompts, role briefs (if role-play), and `"What Good Looks Like" vs. "Red Flags to Coach"` table.
+4. **Breakout Case(s) & Facilitator Coaching Rubric:** Full scenario prompts, role briefs (if role-play), and `"What Good Looks Like" vs. "Red Flags to Coach"` table.
 
 ### Deliverable B: M365 Copilot PowerPoint & Word Execution Pack
-Generate downloadable source files (via Langdock File Creation) **plus** copy-paste M365 Copilot prompts (per `references/m365-copilot-workshop-prompts.md`):
-1. **`[JIRA-KEY]-Slide-Outline-for-Copilot.docx` + PowerPoint Copilot Prompt:** Structured slide-by-slide Markdown/Word document where `# Heading 1` = Slide Title, bullets = Minimal On-Slide Visual/Text (≤30 words), and `[Facilitator Notes:]` = Speaker Notes—ready for **M365 Copilot in PowerPoint (`Create presentation from file`)** inside your corporate `.potx` template!
+Generate downloadable source files in chat (via Langdock File Creation, which the ID downloads and saves to SharePoint `/02-Authoring-Packs/`) **plus** copy-paste M365 Copilot prompts (per `references/m365-copilot-workshop-prompts.md`):
+1. **`[JIRA-KEY]-Slide-Outline-for-Copilot.docx` + PowerPoint Copilot Prompt:** Structured slide-by-slide Markdown/Word document where `# Heading 1` = Slide Title (≤45 chars), bullets = Minimal On-Slide Visual/Text (≤30 words), and `Speaker Notes:` = Facilitator Notes—ready for **M365 Copilot in PowerPoint (`Create presentation from file`)** inside your corporate `.potx` template!
 2. **`[JIRA-KEY]-Participant-Workbook-Source.docx` + Word Copilot Prompt:** Clean participant case briefs, reflection capture tables, and 30-day action commitment worksheet—ready for **M365 Copilot in Word** formatting.
 
 ---
 
 ## 4. Two-Step Commit Protocol
 
-Preview the Confluence Blueprint and M365 Copilot Pack in chat/Canvas first. Wait for explicit confirmation before publishing to **Confluence**, exporting `.docx` files for SharePoint `/02-Authoring-Packs/`, and updating **Jira**.
+Preview the Confluence Blueprint and M365 Copilot Pack in chat/Canvas first. Wait for explicit confirmation before publishing `[JIRA-KEY] <Title> — Workshop Blueprint` to **Confluence** under `02 — Training Initiatives / [LND-XXX] <Initiative Name>` (creating the `[LND-XXX]` parent page first if missing), exporting the downloadable `.docx` files in chat, and updating **Jira**. Instruct the ID to run `@qa-review` in **Agent 4** before SME review.

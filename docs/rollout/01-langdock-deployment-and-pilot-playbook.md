@@ -45,10 +45,10 @@ Do **not** roll out all 4 modalities across 10 projects on Day 1. Pick **one rea
 3. **Authoring (`Agent 3` — Fresh Chat per Ticket):**
    - Open a fresh chat in Agent 3 for `DEL-01` (Synthesia, Lead EN) → publish Confluence Script + paste into Synthesia Studio.
    - Open a fresh chat in Agent 3 for `DEL-02` (Rise 360, Lead EN) → publish Confluence Storyboard + upload exported `.docx` into Rise **Magic Import** + run inline Rise AI Scenario prompt.
-4. **Fresh-Session QA & Localization (`Agent 4`):**
-   - Audit each English Lead Confluence Storyboard via `@qa-review` *before* sending to the SME.
-   - Once SME signs off (`6. Lead Locked` in Jira), run `@localize-pack` in Agent 4 for the project’s selected languages.
-5. **Retro (`Agent 4`):** Run `@retro-improve-ecosystem`, apply approved diffs to this Git repository, re-run `validate_and_package.py`, and update only the changed Skills in Langdock.
+4. **Fresh-Session QA, Remediation & Localization (`Agent 4`):**
+   - Audit each English Lead Confluence Storyboard via `@qa-review` *before* building/sending to the SME; if `Blockers` are flagged, apply the Concrete Rewrites in Agent 3/Canvas first until `@qa-review` passes (`qa-passed`).
+   - Once SME signs off (`6. Lead Locked` in Jira), run `@localize-pack` in Agent 4 **one language per turn** for the project’s selected languages.
+5. **Retro (`Agent 4`):** Run `@retro-improve-ecosystem`, apply approved diffs to this Git repository, re-run `python3 scripts/validate_and_package.py`, and re-upload the rebuilt `dist/skills/<slug>.zip` archives in Langdock (especially whenever bundled `references/*.md` files change).
 
 ### 4 Metrics That Prove Real Value (Track During Pilot)
 1. **SME Rework Cycles:** Did settling `BO-*` and Glossary/DNT in the LDS cut late-stage Review 360 / SME rewrite rounds?

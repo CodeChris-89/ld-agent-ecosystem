@@ -43,7 +43,7 @@ Consult `references/synthesia-studio-playbook.md` and enforce:
 ## 3. Dual Deliverable Output Contract
 
 ### Deliverable A: Confluence Video Storyboard (`[JIRA-KEY] <Title> — Synthesia Script`)
-- **Video Header:** Duration & Total Word Count (@ 135 WPM), `BO-*` Trace, Avatar Persona & Voice Style, Aspect Ratio (`16:9`), Caption/Localization Notes.
+- **Universal Storyboard Header Block (Top of Page):** Markdown table containing `Jira Story` (`[LND-YYY]`), `Parent LDS` (link to `[LND-XXX]`), `Deliverable ID & Modality` (`DEL-XX — Synthesia`), `Traces to Objectives` (`BO-*`), `Draft Status` (`In Authoring` | `Passed @qa-review` | `In SME Review` | `Lead Locked (en)`), `Domain Glossary & DNT` (link), `Authoring Execution Pack` (inline Studio prompt pack / `.docx` slide source), and `Live Built Asset / Review URL` (Synthesia Share link placeholder), plus Duration & Total Word Count (@ 135 WPM), Avatar Persona & Voice Style, and Aspect Ratio (`16:9`).
 - **Scene-by-Scene Production Table:**
   | Scene # & Est. Time | Layout & Avatar Framing | Spoken Narration Script (with `[pause]` cues) | Phonetic / Diction Notes | On-Screen Text Layer (≤35 chars) | Visual / Screen Capture / Animation Cue & Alt Context |
 - **Clean Closed-Caption / Transcript Block:** Phonetic-free display text so exported `.srt`/`.vtt` captions spell acronyms (`SOX 404`, `QBR`) properly rather than phonetically (`Socks four-oh-four`).
@@ -53,10 +53,10 @@ Provide **both** rapid build pathways (documented in `references/synthesia-studi
 1. **Pathway 1 — Native Synthesia Studio AI Scaffold + Scene Paste Sheet:**
    - Ready-to-paste prompt for Synthesia's **AI Video Assistant** (setting scene count, corporate template, layout rhythm, and tone), followed by clean **Scene 1..N Copy-Paste Script Blocks** (with phonetic spellings applied) ready to paste directly into Synthesia's script box per scene.
 2. **Pathway 2 — M365 Copilot PowerPoint → Synthesia `.pptx` Import Pack *(Best for Custom Corporate Layouts)*:**
-   - A structured slide-by-slide outline + speaker-notes block so M365 Copilot generates a clean `.pptx` where **every slide's Speaker Notes contain the exact Scene Narration**—when imported into Synthesia (`Import PowerPoint`), Synthesia automatically creates every scene and pre-fills every voiceover script in seconds!
+   - A downloadable `[JIRA-KEY]-Synthesia-Slide-Source.docx` outline (generated in chat via File Creation) + M365 Copilot prompt so PowerPoint generates a clean `.pptx` where **every slide's Speaker Notes contain the exact Scene Narration**—when imported into Synthesia (`Import PowerPoint`), Synthesia automatically creates every scene and pre-fills every voiceover script in seconds!
 
 ---
 
 ## 4. Two-Step Commit Protocol
 
-Preview the complete Scene Table and Execution Pack in chat/Canvas first. Wait for explicit user confirmation before creating/updating the **Confluence Storyboard** page and updating the **Jira Story**.
+Preview the complete Scene Table and Execution Pack in chat/Canvas first. Wait for explicit user confirmation before creating/updating `[JIRA-KEY] <Title> — Synthesia Script` under **Confluence** `02 — Training Initiatives / [LND-XXX] <Initiative Name>` (creating the `[LND-XXX]` parent page first if missing) and updating the **Jira Story**. Instruct the ID to run `@qa-review` in **Agent 4** before sending to SMEs.

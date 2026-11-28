@@ -37,6 +37,6 @@ Before proposing any edit to a `SKILL.md` file or Confluence template, apply Mat
 2. **Glossary / `LD-ADR` Additions** (domain-specific learnings routed to Confluence).
 3. **Proposed `SKILL.md` or Template Diffs:**
    - For each recommended ecosystem improvement, show:
-     - **Target File:** e.g., `skills/implement-rise/SKILL.md`
+     - **Target File:** e.g., `skills/implement-rise/SKILL.md` (or `skills/implement-rise/references/*.md`)
      - **Why (Root Cause):** 1 sentence
-     - **Exact Markdown Diff (`Before` → `After`)** ready to commit to your `ld-agent-ecosystem` repo and re-upload to Langdock (`Skills → Edit skill`).
+     - **Exact Markdown Diff (`Before` → `After`)** ready to commit to your `ld-agent-ecosystem` repo, rebuild via `python3 scripts/validate_and_package.py`, and update in Langdock (note: if a single-file `SKILL.md` body changed, you can paste into `Skills → Edit skill` or re-upload the `.zip`; if any bundled `references/*.md` file changed, always re-upload the rebuilt `dist/skills/<slug>.zip` archive so supporting files update cleanly).

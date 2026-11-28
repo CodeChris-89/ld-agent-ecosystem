@@ -47,7 +47,13 @@ Return a direct, high-signal assessment (zero filler praise):
    - Format every item as: **`[Category] [Block/Scene/Step ID]`** — *Exact problem* → **Concrete Rewrite / Fix**.
 4. **Gate Verdict (Pick Exactly One):**
    - `Ready for SME Review` *(Zero blockers)*
-   - `Needs Targeted Revisions` *(Fix listed blockers before sending to SME / Review 360)*
+   - `Needs Targeted Revisions` *(Fix listed blockers before building/sending to SME / Review 360)*
    - `Major Spec Misalignment` *(Must reconcile with LDS / Agent 1 first)*
 
-*Two-Step Commit:* Ask before posting the QA report to Confluence or updating the Jira Story (`qa-passed` label / comment).
+---
+
+## 4. Remediation Loop & Two-Step Commit
+
+1. **Preview in Chat First:** Show the complete QA report in chat/Canvas and ask before posting it as a comment on Jira Story `[LND-YYY]` and/or publishing `[LND-YYY] <Title> — QA Review Report` under Confluence `02 — Training Initiatives / [LND-XXX] <Initiative Name>`.
+2. **If `Verdict = Needs Targeted Revisions`:** Keep the Jira Story in `4. In Authoring` (do **not** add `qa-passed`). Instruct the ID to apply the **Concrete Rewrites** inside **Agent 3** (or Canvas) to update both the Confluence Storyboard and the downloadable Execution Pack (`.docx`/`.csv`) before building inside the authoring tool or inviting SME review.
+3. **If `Verdict = Ready for SME Review` (Zero Blockers):** Upon confirmation, update the Storyboard's `Draft Status` to `Passed @qa-review`, add label `qa-passed` to Jira Story `[LND-YYY]`, and transition the Story to `5. QA & SME Review`.

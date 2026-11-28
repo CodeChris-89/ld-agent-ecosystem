@@ -36,7 +36,8 @@ ld-agent-ecosystem/
 │   │   ├── 01-multilingual-glossary-and-dnt.md
 │   │   ├── 02-learning-design-decisions-adr.md
 │   │   ├── 03-sme-discovery-brief.md
-│   │   └── 04-learning-design-spec-lds.md
+│   │   ├── 04-learning-design-spec-lds.md
+│   │   └── 05-modality-storyboard-index.md
 │   ├── jira-setup/
 │   │   └── jira-project-blueprint.md # Jira Issue Hierarchy, Statuses, Labels & Dependency Rules
 │   └── rollout/                      # Admin Setup, Pilot Playbook & Future Workflow Upgrade Guide

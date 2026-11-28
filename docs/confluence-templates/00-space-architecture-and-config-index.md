@@ -23,17 +23,17 @@ LND (Learning & Development Hub)
 │
 └── 02 — Training Initiatives
     └── [INIT-KEY] Initiative Name (e.g., "[LND-101] CRM Opportunity Pipeline Rollout")
-        ├── [LND-101] Learning Design Spec (LDS) <-- Canonical Spec produced by @to-learning-spec
-        ├── [LND-101] SME Discovery & Gap Brief  <-- Async SME questions & extracted transcript notes
-        ├── [LND-101] Initiative Decision Log    <-- Optional local ADRs if complex
-        ├── [LND-104] Rise Storyboard — Module 1 <-- Produced by @implement-rise
-        ├── [LND-105] Synthesia Script — Demo 1  <-- Produced by @implement-synthesia
-        ├── [LND-106] WalkMe Blueprint — Opp Flow<-- Produced by @implement-walkme
-        ├── [LND-107] Workshop Run-of-Show       <-- Produced by @implement-workshop
-        └── [LND-101] QA & Localization Reports  <-- Produced by @qa-review & @localize-pack
+        ├── [LND-101] Learning Design Specification (LDS) — CRM Opportunity Pipeline <-- Produced by @to-learning-spec
+        ├── [LND-101] SME Discovery & Gap Brief — CRM Opportunity Pipeline           <-- Produced by @to-sme-questionnaire
+        ├── [LND-102] Executive Why & Process Overview — Synthesia Script            <-- Produced by @implement-synthesia
+        ├── [LND-103] Mastering CPQ Judgment — Rise 360 Storyboard                   <-- Produced by @implement-rise
+        ├── [LND-104] First-Time Quote Guide — WalkMe Blueprint                      <-- Produced by @implement-walkme
+        ├── [LND-105] Deal Coaching Clinic — Workshop Blueprint                      <-- Produced by @implement-workshop
+        ├── [LND-103] Mastering CPQ Judgment — QA Review Report                      <-- Produced by @qa-review
+        └── [LND-106] Mastering CPQ Judgment — Localization Pack (de-DE)             <-- Produced by @localize-pack
 ```
 
-> **Page Naming Rule:** Prefix every initiative folder, spec, and storyboard page title with its **Jira Key in brackets** (e.g., `[LND-101] Learning Design Spec — CRM Opportunity Pipeline`). This lets Langdock’s Confluence search locate exact specs and storyboards reliably in one query.
+> **Page Naming & Auto-Parent Rule:** Prefix every initiative parent page, spec, storyboard, QA report, and localization pack title with its **Jira Key in brackets** (e.g., `[LND-101] Learning Design Specification (LDS) — <Title>`). Always search and resolve Confluence pages by their **exact `[JIRA-KEY]` title prefix**. When publishing the first Confluence artifact for a new initiative (`[LND-XXX]`), if the initiative parent page (`[LND-XXX] <Initiative Name>`) does not exist yet under `02 — Training Initiatives`, the Agent creates that parent page first before publishing the child page.
 
 ---
 
@@ -48,13 +48,13 @@ Copy the Markdown below into your root Confluence page titled **`00 — L&D Ecos
 
 ## 1. System Locations & Keys
 
-| System | Identifier / Key | Canonical Root Location / Convention |
+| System | Identifier / Key | Canonical Root Location / Lookup Convention |
 | :--- | :--- | :--- |
 | **Confluence Space** | `LND` | `<https://your-org.atlassian.net/wiki/spaces/LND>` |
-| **Initiatives Parent Page** | `02 — Training Initiatives` | Page ID: `<CONFLUENCE_PAGE_ID>` |
-| **Global Glossary & DNT** | `Global Corporate Glossary & DNT Registry` | Page ID: `<CONFLUENCE_PAGE_ID>` |
+| **Initiatives Parent Page** | `02 — Training Initiatives` | Exact Title Lookup: `02 — Training Initiatives` (Optional Page ID: `<CONFLUENCE_PAGE_ID>`) |
+| **Global Glossary & DNT** | `Global Corporate Glossary & DNT Registry` | Exact Title Lookup: `Global Corporate Glossary & DNT Registry` (under `01 — Domain Glossaries & Decision Logs`) |
 | **Jira Project Key** | `LND` | `<https://your-org.atlassian.net/jira/software/c/projects/LND>` |
-| **SharePoint Source Hub** | `L&D-Production` | `/Sites/LD-Production/Initiatives/[JIRA-EPIC-KEY]/` |
+| **SharePoint Source Hub** | `L&D-Production` | `/Sites/LD-Production/Initiatives/[JIRA-EPIC-KEY]/` *(or direct file upload/download in Langdock Chat)* |
 
 ## 2. SharePoint Initiative Folder Convention
 

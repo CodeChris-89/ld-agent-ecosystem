@@ -101,8 +101,9 @@ Every module component and assessment item must trace to at least one numbered B
 - **Accessibility Bar:** WCAG 2.1 AA — alt text on non-decorative visuals, closed captions/transcripts on all Synthesia media, keyboard-accessible Rise blocks (avoid drag-and-drop-only gates without accessible alternatives), color-contrast compliance.
 - **Per-Project Localization Strategy (Strictly Post–`Lead Locked` English Sign-Off):**
   - **Selected Target Languages for This Project:** `<None (English Only) | List subset from: German, Dutch, Swedish, Polish, Czech, Romanian, Italian>`
-  - **UI Language Handling:** `<e.g., CRM UI is localized in DE/NL/PL/IT -> map exact UI labels from Glossary; or UI is English-only -> apply bold DNT + bracketed translation on first use.>`
-  - **Media Localization:** `<e.g., Rise via XLIFF/Articulate Localization; Synthesia via script translation + localized avatar voice; WalkMe via Multi-Language export table; Workshop via M365 Copilot localized PPTX/DOCX.>`
+  - **System UI Localization Status (`Localized UI` vs. `English-Only DNT`):** `<e.g., CRM UI is localized in DE/NL/PL/IT -> map exact UI labels from Glossary; or UI is English-only globally -> apply bold DNT + bracketed translation on first use.>`
+  - **Formality & Grammatical Gender Register per Selected Language:** `<e.g., de-DE: formal Sie (gender-neutral role nouns); nl-NL: je/jij; pl-PL: 2nd-person imperative/infinitive on UI & Państwo in prose; cs-CZ: plural Vy; ro-RO: dumneavoastră (comma-below ș/ț); it-IT: direct tu/voi; sv-SE: du.>`
+  - **Media Localization Method:** `<e.g., Rise via XLIFF/Articulate Localization; Synthesia via script translation + localized avatar voice; WalkMe via Multi-Language export table; Workshop via M365 Copilot localized PPTX/DOCX.>`
 - **Compliance / Legal Sign-Off Required?** `<No | Yes — Reviewer Name & Gate>`
 
 ---
@@ -110,7 +111,17 @@ Every module component and assessment item must trace to at least one numbered B
 ## 7. Definition of Done & Approval Sign-Off
 
 - [ ] Learning Objectives (`BO-*`) verified as observable behaviors, not passive topics
-- [ ] Domain terms & DNT rules added to Confluence Glossary
+- [ ] Domain terms, UI localization posture (`DNT` vs. localized), and formality registers added to Confluence Glossary & Section 6
 - [ ] Stakeholder Sponsor approved scope & modality architecture (`<Name / Date>`)
 - [ ] Lead SME approved factual outline & assessment criteria (`<Name / Date>`)
+
+---
+
+## 8. Jira Deliverables & Traceability Index (Populated by Agent 2 `@to-jira-tickets`)
+
+| Deliverable ID | Modality / Type | Jira Issue Key & Summary | Language Scope | Blocked By (`6. Lead Locked` Gate) | Canonical Confluence Storyboard / Pack Title |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `DEL-01` | `Synthesia` | `<[LND-102] [DEL-01][Synthesia] Executive Why & Process Overview (Lead EN)>` | `lang:lead-en` | `Epic [LND-101] LDS Approved` | `[LND-102] Executive Why & Process Overview — Synthesia Script` |
+| `DEL-02` | `Rise 360` | `<[LND-103] [DEL-02][Rise] Mastering CPQ Judgment & Exceptions (Lead EN)>` | `lang:lead-en` | `Epic [LND-101] LDS Approved` | `[LND-103] Mastering CPQ Judgment & Exceptions — Rise 360 Storyboard` |
+| `DEL-02-LOC` | `Localization` | `<[LND-106] [DEL-02][Localization] Mastering CPQ Judgment (de-DE, pl-PL)>` | `lang:de-DE`, `lang:pl-PL` | `Blocked by [LND-103] reaching 6. Lead Locked` | `[LND-106] Mastering CPQ Judgment — Localization Pack (<Locale>)` |
 ```
