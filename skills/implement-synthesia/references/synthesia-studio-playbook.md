@@ -4,9 +4,9 @@ Because no Synthesia API integration is active in Langdock, use these two zero-f
 
 ---
 
-## 1. Word-Count & Scene Pacing Calculator (@ 135 WPM Master Ceiling)
+## 1. Word-Count & Scene Pacing Calculator (@ 135 WPM English Lead Ceiling)
 
-| Target Video Length | Master (`en`) Total Words | Recommended Scene Count | Avg Words per Scene | Localized (`de/es/fr`) Est. Length |
+| Target Video Length | Lead (`en`) Total Words | Recommended Scene Count | Avg Words per Scene | Localized (`de/pl/ro/it`) Est. Length |
 | :--- | :--- | :--- | :--- | :--- |
 | **60 seconds** | 130 – 140 words | 4 – 5 scenes | 28 – 35 words | ~70 sec |
 | **90 seconds** | 195 – 210 words | 5 – 7 scenes | 30 – 40 words | ~1m 45s |

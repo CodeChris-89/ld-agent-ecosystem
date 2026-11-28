@@ -5,8 +5,8 @@
 | Dimension | Allowed Labels |
 | :--- | :--- |
 | **Modality** | `modality:spec`, `modality:rise`, `modality:synthesia`, `modality:walkme`, `modality:workshop`, `modality:localization` |
-| **Language** | `lang:master-en`, `i18n:none`, `lang:de-DE`, `lang:fr-FR`, `lang:es-ES`, `lang:pt-BR`, `lang:zh-CN`, `lang:ja-JP` |
-| **Readiness / Gate** | `needs-sme-input`, `ready-for-agent`, `qa-passed`, `master-locked` |
+| **Language** | Mandatory Lead: `lang:lead-en` (plus `i18n:none` if English-only); Per-Project Options: `lang:de-DE`, `lang:nl-NL`, `lang:sv-SE`, `lang:pl-PL`, `lang:cs-CZ`, `lang:ro-RO`, `lang:it-IT` |
+| **Readiness / Gate** | `needs-sme-input`, `ready-for-agent`, `qa-passed`, `lead-locked` |
 
 ---
 
@@ -14,19 +14,20 @@
 
 ```text
 [Spec Story: LDS Sign-Off]
-   ├── blocks ──► [DEL-01][Synthesia] Overview Video (Master EN)
-   │                 ├── blocks (final embed only) ──► [DEL-02][Rise] Core Module (Master EN)
-   │                 └── blocks (Master Locked gate) ──► [DEL-01][Localization] Overview Video (DE/FR/ES)
+   ├── blocks ──► [DEL-01][Synthesia] Overview Video (Lead EN)
+   │                 ├── blocks (final embed only) ──► [DEL-02][Rise] Core Module (Lead EN)
+   │                 └── blocks (Lead Locked gate) ──► [DEL-01][Localization] Overview Video (<Selected Project Locales>)
    │
-   ├── blocks ──► [DEL-02][Rise] Core Module (Master EN)
-   │                 └── blocks (Master Locked gate) ──► [DEL-02][Localization] Core Module (DE/FR/ES)
+   ├── blocks ──► [DEL-02][Rise] Core Module (Lead EN)
+   │                 └── blocks (Lead Locked gate) ──► [DEL-02][Localization] Core Module (<Selected Project Locales>)
    │
-   ├── blocks ──► [DEL-03][WalkMe] In-App Flow (Master EN)
-   │                 └── blocks (Master Locked gate) ──► [DEL-03][Localization] In-App Flow (DE/FR/ES)
+   ├── blocks ──► [DEL-03][WalkMe] In-App Flow (Lead EN)
+   │                 └── blocks (Lead Locked gate) ──► [DEL-03][Localization] In-App Flow (<Selected Project Locales>)
    │
-   └── blocks ──► [DEL-04][Workshop] Manager Clinic Kit (Master EN)
-                     └── blocks (Master Locked gate) ──► [DEL-04][Localization] Manager Clinic Kit (DE/FR/ES)
+   └── blocks ──► [DEL-04][Workshop] Manager Clinic Kit (Lead EN)
+                     └── blocks (Lead Locked gate) ──► [DEL-04][Localization] Manager Clinic Kit (<Selected Project Locales>)
 ```
+*(Note: Omit the `[Localization]` branch entirely on projects where `Project Target Languages = None (English Only)`.)*
 
 ---
 
@@ -42,6 +43,7 @@
 
 ## Scope & Behavioral Alignment
 - **Modality:** <Articulate Rise 360 | Synthesia | WalkMe | Workshop | Localization Pack>
+- **Language Scope:** <Lead EN | Selected Target Locales from de-DE, nl-NL, sv-SE, pl-PL, cs-CZ, ro-RO, it-IT>
 - **Target Audience:** <Segment>
 - **Traces to Objectives:** <BO-1, BO-2>
 - **Target Seat Time / Length:** <Length>
@@ -60,5 +62,5 @@
 - [ ] Terms and UI strings match Confluence Glossary & DNT Registry
 - [ ] Localization headroom respected (+30% char buffer; <=135 WPM spoken script)
 - [ ] Passed fresh-context `@qa-review` audit in Agent 4
-- [ ] SME factual sign-off recorded (`Master Locked` before localization starts)
+- [ ] SME factual sign-off recorded (`Lead Locked` before any selected localization starts)
 ```

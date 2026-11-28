@@ -53,7 +53,7 @@ Consult `references/walkme-builder-blueprint-guide.md` and enforce:
 
 ### Deliverable B: WalkMe Editor Build Sheet & Multi-Language Prep Table
 1. **WalkMe Editor Pre-Flight & QA Checklist** (Element Precision/jQuery notes, SPA dynamic wait rules, Z-index/modal checks, Resolution 1366×768 balloon overlap check).
-2. **Multi-Language Text Export Prep Table:** Every user-visible string (`Text ID`, `Component`, `Master en-US Copy`, `Char Count`, `Referenced UI Literal [DNT vs. Localized]`) ready for `@localize-pack` once `Master Locked`.
+2. **Multi-Language Text Export Prep Table:** Every user-visible string (`Text ID`, `Component`, `Lead en Copy`, `Char Count`, `Referenced UI Literal [DNT vs. Localized]`) ready for `@localize-pack` once `Lead Locked` (if target languages were selected for the project).
 
 ---
 

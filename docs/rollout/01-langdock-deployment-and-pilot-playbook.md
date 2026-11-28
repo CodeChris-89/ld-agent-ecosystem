@@ -15,7 +15,7 @@ Step-by-step setup guide to stand up the entire L&D Agent & Skill Ecosystem acro
 
 ### Step 2: Configure the Jira `LND` Board (15 mins)
 1. Create (or align) Jira project `LND` with `Epic`, `Story`, and `Sub-task` issue types (`docs/jira-setup/jira-project-blueprint.md`).
-2. Add the 8 workflow columns/statuses: `Intake` → `Discovery & Spec` → `Ready for Build` → `In Authoring` → `QA & SME Review` → `Master Locked` → `Localizing` → `Published`.
+2. Add the 8 workflow columns/statuses: `Intake` → `Discovery & Spec` → `Ready for Build` → `In Authoring` → `QA & SME Review` → `Lead Locked` → `Localizing` → `Published`.
 3. Verify issue linking (`blocks` / `is blocked by`) is enabled.
 
 ### Step 3: Upload the 14 Modular Skills into Langdock (15 mins)
@@ -37,17 +37,17 @@ Create Agents 1–4 using the exact specs in `agents/01-*.md` through `agents/04
 
 ## Part 2: Running a High-Signal 2-Week Pilot
 
-Do **not** roll out all 4 modalities across 10 projects on Day 1. Pick **one real upcoming blended initiative** (ideally involving 2 modalities + 1–2 target languages, e.g., *Rise 360 + Synthesia + `de-DE` localization*) and walk it end-to-end:
+Do **not** roll out all 4 modalities across 10 projects on Day 1. Pick **one real upcoming blended initiative** (English Lead + 1–2 selected project languages from `{German, Dutch, Swedish, Polish, Czech, Romanian, Italian}`, e.g., *Rise 360 + Synthesia in English Lead + `de-DE` & `pl-PL`*) and walk it end-to-end:
 
 ### Day-by-Day Flow on Your Pilot Module
-1. **Discovery (`Agent 1`):** Drop raw stakeholder notes + SharePoint SME decks into Agent 1 → complete 2–3 rounds of `@grill-discovery` → export `@to-sme-questionnaire` for async SME validation → publish `[LND-101] Learning Design Spec` and Glossary/DNT rows to Confluence.
-2. **Backlog (`Agent 2`):** Point Agent 2 at the approved Confluence LDS → inspect preview table → confirm `@to-jira-tickets` creation (verifying `Master Locked` blocks the `Localization` tickets).
+1. **Discovery (`Agent 1`):** Drop raw stakeholder notes + SharePoint SME decks into Agent 1 → complete 2–3 rounds of `@grill-discovery` (confirming English Lead + selected project languages) → export `@to-sme-questionnaire` for async SME validation → publish `[LND-101] Learning Design Spec` and Glossary/DNT rows to Confluence.
+2. **Backlog (`Agent 2`):** Point Agent 2 at the approved Confluence LDS → inspect preview table → confirm `@to-jira-tickets` creation (verifying `Lead Locked` blocks the project’s selected `Localization` tickets).
 3. **Authoring (`Agent 3` — Fresh Chat per Ticket):**
-   - Open a fresh chat in Agent 3 for `DEL-01` (Synthesia) → publish Confluence Script + paste into Synthesia Studio.
-   - Open a fresh chat in Agent 3 for `DEL-02` (Rise 360) → publish Confluence Storyboard + upload exported `.docx` into Rise **Magic Import** + run inline Rise AI Scenario prompt.
+   - Open a fresh chat in Agent 3 for `DEL-01` (Synthesia, Lead EN) → publish Confluence Script + paste into Synthesia Studio.
+   - Open a fresh chat in Agent 3 for `DEL-02` (Rise 360, Lead EN) → publish Confluence Storyboard + upload exported `.docx` into Rise **Magic Import** + run inline Rise AI Scenario prompt.
 4. **Fresh-Session QA & Localization (`Agent 4`):**
-   - Audit each Confluence Storyboard via `@qa-review` *before* sending to the SME.
-   - Once SME signs off (`Master Locked` in Jira), run `@localize-pack` in Agent 4.
+   - Audit each English Lead Confluence Storyboard via `@qa-review` *before* sending to the SME.
+   - Once SME signs off (`6. Lead Locked` in Jira), run `@localize-pack` in Agent 4 for the project’s selected languages.
 5. **Retro (`Agent 4`):** Run `@retro-improve-ecosystem`, apply approved diffs to this Git repository, re-run `validate_and_package.py`, and update only the changed Skills in Langdock.
 
 ### 4 Metrics That Prove Real Value (Track During Pilot)

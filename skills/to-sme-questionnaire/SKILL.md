@@ -37,7 +37,7 @@ Ask tailored versions of these behavioral questions (adapted to the specific top
 ### Section 3: Targeted Domain, UI & Localization Gaps (5 Mins)
 Numbered, concrete questions closing exact gaps found in source docs—for example:
 - Exact decision thresholds, exception routing, or approval rules.
-- Regional/locale variations (*"Does this process or UI label differ in DACH/France/LATAM, or is the software UI English-only globally?"*).
+- Regional/locale variations across the project’s selected target markets (*"Does this process or UI label differ across our selected markets [Germany, Netherlands, Sweden, Poland, Czechia, Romania, Italy], or is the software UI English-only?"*).
 - Access to staging/sandbox environments or sample records for WalkMe element targeting and clean screen captures.
 
 ### Section 4: Realistic Scenario Seed (3 Mins)

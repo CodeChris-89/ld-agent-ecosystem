@@ -18,7 +18,7 @@ Because Langdock chats are stateless across sessions and teammates, **terminolog
    - `00 — L&D Ecosystem Config Index` (to confirm Space & Language settings)
    - `Global Corporate Glossary & DNT Registry`
    - Any domain- or initiative-specific Glossary & `Learning Design Decision Log` under `01 — Domain Glossaries & Decision Logs` or `02 — Training Initiatives/[JIRA-KEY]`.
-2. Enforce existing **Canonical Terms (`en`)** and **never** use listed *Deprecated / Forbidden Synonyms*.
+2. Enforce existing **Canonical Lead Terms (`en`)** and **never** use listed *Deprecated / Forbidden Synonyms*.
 
 ---
 
@@ -26,13 +26,13 @@ Because Langdock chats are stateless across sessions and teammates, **terminolog
 
 Whenever a discovery interview, SME document, or storyboard surfaces a new domain concept, role name, acronym, or literal software UI string, propose an entry with these exact fields:
 
-- **Canonical Term (`en`):** Exact spelling and capitalization.
+- **Canonical Lead Term (`en`):** Exact English spelling and capitalization (English is always the Lead Language).
 - **Plain-Language Definition:** Crisp 1-sentence learner-facing explanation.
 - **Deprecated Synonyms:** Confusing aliases that authors and SMEs must stop using.
 - **Term Type:** `Concept` | `UI-Label` | `Role` | `Brand/Product`.
 - **DNT / UI Localization Rule:**
-  - If the software UI is **English-only** in target regions: mark UI strings as **`DNT`** (keep bold English `"UI String"` + bracketed local meaning on first mention in localized courses).
-  - If the software UI **is localized**: record or request the exact localized UI string per target locale (`de-DE`, `fr-FR`, `es-ES`, etc.) so WalkMe and Rise match the live screen verbatim.
+  - If the software UI is **English-only** in the project’s selected regions: mark UI strings as **`DNT`** (keep bold English `"UI String"` + bracketed local meaning on first mention in localized courses).
+  - If the software UI **is localized**: record or request the exact localized UI string for the project’s selected languages from the supported catalog (`de-DE` German, `nl-NL` Dutch, `sv-SE` Swedish, `pl-PL` Polish, `cs-CZ` Czech, `ro-RO` Romanian, `it-IT` Italian) so WalkMe and Rise match the live screen verbatim.
 - **Synthesia Phonetic Cue (when non-obvious):** Add spoken phonetic guidance for acronyms, codenames, or brand terms (e.g., `SOX 404` → `Socks four-oh-four`).
 
 ---

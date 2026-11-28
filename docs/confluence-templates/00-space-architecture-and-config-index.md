@@ -61,23 +61,25 @@ Copy the Markdown below into your root Confluence page titled **`00 — L&D Ecos
 For each new Jira Epic (`[LND-XXX]`), store binary and Office files in SharePoint under:
 - `/01-SME-Inputs/` — Raw SME slide decks, SOP PDFs, Teams SME interview transcripts (`.docx`/`.vtt`)
 - `/02-Authoring-Packs/` — Magic Import `.docx`/`.md` files for Articulate Rise 360, M365 Copilot `.pptx`/`.docx` source packs
-- `/03-Master-Exports/` — Signed-off Master `.pptx`, `.docx`, SCORM packages, Synthesia MP4s, Rise XLIFF exports
-- `/04-Localized-Packages/` — Per-language localized exports (`/de-DE/`, `/fr-FR/`, `/es-ES/`, etc.)
+- `/03-Lead-Exports/` — Signed-off English Lead `.pptx`, `.docx`, SCORM packages, Synthesia MP4s, Rise XLIFF exports
+- `/04-Localized-Packages/` — Per-project localized exports (`/de-DE/`, `/nl-NL/`, `/sv-SE/`, `/pl-PL/`, `/cs-CZ/`, `/ro-RO/`, `/it-IT/`)
 
-## 3. Language & Localization Defaults
+## 3. Language & Localization Governance
 
-- **Master Authoring Language:** `en-US` (or `en-GB` — specify corporate standard: `<en-US>`)
-- **Localization Gate:** Strictly **post–Master Sign-Off** (`Jira Status = Master Locked`). Never localize unapproved drafts.
-- **Standard Target Languages & Expansion Budgets:**
+- **Lead Authoring Language (Mandatory on All Projects):** **English (`en`)** is **always** the Lead Language. Every initiative is scoped, story-boarded, QA’d, and SME-approved in English first.
+- **Per-Project Target Language Selection:** Additional translation languages are selected **on a per-project basis** during Discovery (`@grill-discovery`) and locked in the project’s Confluence LDS (`None — English Only`, or any subset of the 7 supported languages below).
+- **Localization Gate:** Strictly **post–Lead Sign-Off** (`Jira Status = 6. Lead Locked`). Never translate unapproved drafts.
+- **Supported Target Language Catalog & Expansion Budgets:**
 
-| Locale | Language | Text Expansion vs. EN | Spoken Duration vs. EN | Key Modality Watchout |
+| Locale | Language | Text Expansion vs. EN | Spoken Duration vs. EN | Key Modality & Linguistic Watchouts |
 | :--- | :--- | :--- | :--- | :--- |
-| `de-DE` | German | +25% to +35% | +15% to +20% | WalkMe balloon width; compound nouns in Rise tabs/buttons; Synthesia scene overflow |
-| `fr-FR` | French | +20% to +30% | +15% | WalkMe microcopy & Rise Flashcards/Process headers |
-| `es-ES` / `es-419` | Spanish | +20% to +30% | +15% to +20% | Fast syllable cadence in Synthesia avatar voiceovers |
-| `pt-BR` | Portuguese (Brazil) | +20% to +25% | +15% | UI term divergence vs. `pt-PT` — enforce Glossary strictly |
-| `zh-CN` | Simplified Chinese | -10% to +5% (char width varies) | -5% to +5% | Line-break wrapping in WalkMe & PPTX; font glyph support |
-| `ja-JP` | Japanese | -5% to +15% | +10% to +15% | Honorific/formality register (`Desu/Masu`); UI katakana terms |
+| `de-DE` | **German** | +25% to +35% | +15% to +20% | WalkMe balloon width; long compound nouns in Rise tabs/buttons; Synthesia scene overflow |
+| `nl-NL` | **Dutch** | +15% to +25% | +10% to +15% | Compound nouns in headers/buttons; maintain consistent `je/jij` vs. `u` register |
+| `sv-SE` | **Swedish** | +5% to +15% | +5% to +10% | Compound words; verify `å/ä/ö` rendering and concise imperative microcopy in WalkMe |
+| `pl-PL` | **Polish** | +20% to +30% | +15% to +20% | Case inflection & gendered verb forms (keep `DNT` UI strings quoted); verify `ą/ć/ę/ł/ń/ó/ś/ź/ż` encoding |
+| `cs-CZ` | **Czech** | +15% to +25% | +10% to +15% | Case inflection & gendered participles; `Vy` (`vykání`) vs. `ty`; verify `č/ď/ě/ň/ř/š/ť/ů/ž` encoding |
+| `ro-RO` | **Romanian** | +20% to +30% | +15% to +20% | Enforce true UTF-8 comma-below `ș`/`ț` (never legacy cedilla `ş`/`ţ`) across PPTX/Rise/WalkMe |
+| `it-IT` | **Italian** | +20% to +30% | +15% to +20% | Fast spoken syllable cadence in Synthesia voiceovers; article/preposition expansion in UI headers |
 
 ## 4. Authoring Tool Landscape & Handoff Mode
 

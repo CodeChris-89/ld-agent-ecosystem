@@ -30,7 +30,7 @@ Consult `references/m365-copilot-workshop-prompts.md` and enforce:
    - Do **not** write word-for-word robotic lecture paragraphs for facilitators to read off slides.
    - **Do** write exact: (a) Activity setup instructions, (b) Debrief probing questions, (c) **"Listen For" Coaching Rubrics** (good responses vs. subtle misconceptions to challenge), and (d) Time-recovery flex notes (*"If behind by >5 mins, shorten Debrief #2 from 10m to 5m; never cut Breakout Practice #1"*).
 4. **Slide Minimalism (+30% Localization Safe):**
-   - Slides anchor visual attention and activity instructions—never act as teleprompters! Cap slide body text at **≤30 words per slide** so localized decks (`de-DE`, `fr-FR`, `es-ES`) never overflow corporate `.potx` placeholders.
+   - Slides anchor visual attention and activity instructions—never act as teleprompters! Cap English Lead slide body text at **≤30 words per slide** so localized decks (`de-DE`, `pl-PL`, `ro-RO`, `it-IT`, `nl-NL`, `cs-CZ`, `sv-SE`) never overflow corporate `.potx` placeholders.
 
 ---
 

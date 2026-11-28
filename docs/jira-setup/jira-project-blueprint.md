@@ -13,30 +13,30 @@ In Matt Pocock’s `/to-tickets` workflow, tickets are **self-contained, agent-r
 | Issue Type | L&D Scope | Example Summary |
 | :--- | :--- | :--- |
 | **Epic** | One Training Initiative / Blended Module Program (1:1 with a Confluence LDS) | `[CRM-2026] Opportunity & CPQ Rollout Enablement` |
-| **Story** | One distinct, reviewable deliverable (Discovery/Spec, Rise Module, Synthesia Video, WalkMe Flow, Workshop Kit, or Localization Pack) | `[DEL-02][Rise] Mastering CPQ Judgment & Exceptions (Master EN)` |
+| **Story** | One distinct, reviewable deliverable (Discovery/Spec, Rise Module, Synthesia Video, WalkMe Flow, Workshop Kit, or Localization Pack) | `[DEL-02][Rise] Mastering CPQ Judgment & Exceptions (Lead EN)` |
 | **Sub-task** | Atomic human or production step inside a Story (SME Sign-Off, Screen Capture, LMS SCORM Upload, WalkMe Staging QA) | `SME Review & Sign-Off in Review 360` |
 
 ---
 
 ## 2. Kanban Board Workflow & Status Gates
 
-Configure 8 clean columns/statuses so both Master production and Post-Lock Localization flow predictably across one board:
+Configure 8 clean columns/statuses so both English Lead production and per-project Post-Lock Localization flow predictably across one board:
 
 ```text
 [1. Intake] ──► [2. Discovery & Spec] ──► [3. Ready for Build] ──► [4. In Authoring]
                                                                           │
-[8. Published] ◄── [7. Localizing] ◄── [6. Master Locked] ◄── [5. QA & SME Review]
+[8. Published] ◄── [7. Localizing] ◄── [6. Lead Locked] ◄── [5. QA & SME Review]
 ```
 
 | Status | Entry Criteria | Exit Criteria (Definition of Ready / Done) |
 | :--- | :--- | :--- |
 | **1. Intake** | Raw stakeholder request logged. | Assigned to an ID to run `@grill-discovery` in Agent 1. |
-| **2. Discovery & Spec** | `@grill-discovery` / `@to-sme-questionnaire` active. | Confluence **LDS** approved by Sponsor + Lead SME; `@to-jira-tickets` executed. |
+| **2. Discovery & Spec** | `@grill-discovery` / `@to-sme-questionnaire` active. | Confluence **LDS** approved by Sponsor + Lead SME (with per-project target languages selected); `@to-jira-tickets` executed. |
 | **3. Ready for Build** | Story links to approved Confluence LDS + Glossary; all upstream `is blocked by` issues resolved. | Picked up in **Agent 3 (Multimodal Content Studio)**. |
 | **4. In Authoring** | Storyboard + Tool Execution Pack drafted in Confluence/SharePoint; authoring inside Rise/Synthesia/WalkMe/M365 underway. | Draft complete and ready for fresh-context `@qa-review`. |
 | **5. QA & SME Review** | `@qa-review` passed (`Verdict: Ready for SME Review`); SME/Stakeholder reviewing in Confluence / Review 360 / Staging. | Zero open factual or pedagogical blockers; SME sign-off recorded on ticket. |
-| **6. Master Locked** | **Hard Gate:** Master (`en`) asset signed off and exported. | Unblocks linked `Localization` Stories (`lang:*`); if `i18n:none`, moves straight to `Published`. |
-| **7. Localizing** | `@localize-pack` executed; XLIFF / dubbing / WalkMe multi-language build & native linguistic check in progress. | All target locales verified against Confluence Glossary & DNT rules. |
+| **6. Lead Locked** | **Hard Gate:** English Lead (`en`) asset signed off and exported. | Unblocks project-selected `Localization` Stories (`lang:*`); if English-only (`i18n:none`), moves straight to `Published`. |
+| **7. Localizing** | `@localize-pack` executed for the project’s selected languages; XLIFF / dubbing / WalkMe multi-language build & native check in progress. | All project-selected locales verified against Confluence Glossary & DNT rules. |
 | **8. Published** | Deployed to LMS / Synthesia embed / Production WalkMe / Facilitator SharePoint kit; `@retro-improve-ecosystem` logged if applicable. | Initiative complete. |
 
 ---
@@ -46,8 +46,10 @@ Configure 8 clean columns/statuses so both Master production and Post-Lock Local
 Because Team-Managed Jira projects vary in custom fields, all Agents and Skills rely on **standardized Jira Labels** (zero admin plugin overhead, 100% compatible with Langdock’s standard Jira integration actions):
 
 - **Modality Labels:** `modality:spec`, `modality:rise`, `modality:synthesia`, `modality:walkme`, `modality:workshop`, `modality:localization`
-- **Stage / Readiness Labels:** `needs-sme-input`, `ready-for-agent`, `qa-passed`, `master-locked`
-- **Language Labels:** `lang:master-en`, `lang:de-DE`, `lang:fr-FR`, `lang:es-ES`, `lang:pt-BR`, `lang:zh-CN`, `lang:ja-JP` (or `i18n:none` when English-only)
+- **Stage / Readiness Labels:** `needs-sme-input`, `ready-for-agent`, `qa-passed`, `lead-locked`
+- **Language Labels (English Always Lead + Per-Project Target Options):**
+  - **Mandatory Lead:** `lang:lead-en` (plus `i18n:none` when no translations are selected for the project)
+  - **Selectable Target Options (per project):** `lang:de-DE` (German), `lang:nl-NL` (Dutch), `lang:sv-SE` (Swedish), `lang:pl-PL` (Polish), `lang:cs-CZ` (Czech), `lang:ro-RO` (Romanian), `lang:it-IT` (Italian)
 
 ---
 
@@ -55,12 +57,12 @@ Because Team-Managed Jira projects vary in custom fields, all Agents and Skills 
 
 `@to-jira-tickets` enforces deterministic dependency chains so downstream assets never start against shifting inputs:
 
-1. **Discovery & Spec Story (`modality:spec`)** `blocks` **All Master Modality Stories** (`DEL-01`..`DEL-0N`).
+1. **Discovery & Spec Story (`modality:spec`)** `blocks` **All English Lead Modality Stories** (`DEL-01`..`DEL-0N`).
 2. **Embedded Media Rule:** If a **Synthesia Video (`DEL-01`)** is embedded inside an **Articulate Rise Course (`DEL-02`)**:
    - *Storyboard drafting* for `DEL-01` and `DEL-02` can run **in parallel** once the LDS is locked!
    - However, `DEL-01` final MP4/embed sub-task `blocks` `DEL-02` final SCORM publish sub-task.
 3. **Staging UI Rule (WalkMe):** Staging environment stability / UI freeze `blocks` WalkMe DOM element capture, though `@implement-walkme` UX/microcopy blueprinting can run as soon as UI screens/wireframes are known.
-4. **Master-Lock Localization Rule (Strict):** Every **Master Modality Story (`lang:master-en`)** `blocks` its corresponding **Localization Story (`modality:localization`)**. Localization tickets stay blocked until the Master ticket reaches **`6. Master Locked`**.
+4. **Lead-Lock Localization Rule (Strict & Per-Project):** Only create Localization Stories for the specific languages selected in the project’s LDS (from `{German, Dutch, Swedish, Polish, Czech, Romanian, Italian}`). Every **English Lead Modality Story (`lang:lead-en`)** `blocks` its corresponding **Localization Story (`modality:localization`)** until the Lead ticket reaches **`6. Lead Locked`**.
 
 ---
 

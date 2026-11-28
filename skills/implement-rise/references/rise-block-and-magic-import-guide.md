@@ -2,9 +2,9 @@
 
 ## 1. Character & Localization Headroom Limits per Rise Block
 
-Keep English (`en`) Master copy within the **Master Safe Target** column so German (`de-DE`), French (`fr-FR`), and Spanish (`es-ES`) XLIFF / Articulate Localization exports (+25–35% expansion) never clip or wrap awkwardly:
+Keep **English (`en`) Lead** copy within the **Lead (`en`) Safe Target** column so XLIFF / Articulate Localization exports into our per-project target languages (**German, Dutch, Swedish, Polish, Czech, Romanian, Italian** — up to +35% expansion) never clip or wrap awkwardly:
 
-| Rise 360 Element | Hard UI / Readability Ceiling | Master (`en`) Safe Target | Authoring Note |
+| Rise 360 Element | Hard UI / Readability Ceiling | Lead (`en`) Safe Target | Authoring Note |
 | :--- | :--- | :--- | :--- |
 | **Lesson Title** | ~75 chars | **≤ 52 chars** | Start with action verb; keep sidebar navigation scannable |
 | **Continue Button Label** | ~40 chars | **≤ 22 chars** | E.g., `"Try the scenario"` (avoid generic `"Continue"` everywhere) |

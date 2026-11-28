@@ -48,7 +48,7 @@ We reviewed `<list SharePoint decks / SOPs / Teams call transcripts>` and summar
 
 1. **`<Specific Question 1 — e.g., When discount exceeds 15%, does approval route automatically or must the rep manually tag Deal Desk?>`**
    - *SME Response:*
-2. **`<Specific Question 2 — e.g., Does this exact workflow differ in EMEA vs. North America (regulatory/currency/UI labels)?>`**
+2. **`<Specific Question 2 — e.g., Does this workflow or software UI differ across our selected rollout markets (e.g., Germany, Netherlands, Sweden, Poland, Czechia, Romania, Italy), or is the UI English-only globally?>`**
    - *SME Response:*
 3. **`<Specific Question 3 — e.g., Which test/staging account or sample record can we use for clean screen captures / WalkMe element targeting?>`**
    - *SME Response:*

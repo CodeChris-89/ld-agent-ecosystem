@@ -47,15 +47,16 @@ Write all learner-facing copy (Rise blocks, Synthesia spoken narration, WalkMe m
 
 ---
 
-## 4. Localization-First & Accessibility Guardrails (Mandatory on Master Drafts)
+## 4. Localization-First & Accessibility Guardrails (Mandatory on English Lead Drafts)
 
-Because Master (`en`) modules localize downstream into high-expansion languages (e.g., `de-DE`, `fr-FR`, `es-ES`) and East Asian scripts (`zh-CN`, `ja-JP`):
+**English (`en`)** is always our **Lead Language**, and projects selectively localize downstream into **German (`de-DE`), Dutch (`nl-NL`), Swedish (`sv-SE`), Polish (`pl-PL`), Czech (`cs-CZ`), Romanian (`ro-RO`), and/or Italian (`it-IT`)**:
 
-1. **+30% Text Expansion Headroom:** Keep button labels, Rise Tab/Accordion titles, Process step headers, and WalkMe balloons **at least 30% shorter** than hard character limits so German/French/Spanish translations never clip or wrap awkwardly.
-2. **135 WPM Voiceover Ceiling:** Write English Synthesia narration at **130–140 words per minute** (not 165+ WPM) so localized voiceovers with higher syllable counts fit existing scene animations without rushing.
-3. **Ban Untranslatable Idioms & Local Metaphors:** Avoid sports metaphors (*"slam dunk"*, *"ballpark"*, *"move the goalposts"*), pop-culture jokes, puns, or region-locked currency/date formats (`MM/DD/YY` → use unambiguous `28 Nov 2026` or ISO context).
-4. **Zero Text Baked into Raster Graphics:** Never design diagrams or callouts that flatten sentences inside `.png`/`.jpg` images. Put callout text in native Rise blocks, Synthesia text layers, or editable PowerPoint shapes so XLIFF and translators can localize them cleanly.
-5. **Accessibility (WCAG 2.1 AA):**
+1. **+30% Text Expansion Headroom:** Keep button labels, Rise Tab/Accordion titles, Process step headers, and WalkMe balloons **at least 30% shorter** than hard character limits so high-expansion European targets (**German, Polish, Romanian, and Italian** at +20–35%; **Dutch and Czech** at +15–25%) never clip or wrap awkwardly.
+2. **135 WPM Voiceover Ceiling:** Write English Lead Synthesia narration at **130–140 words per minute** (not 165+ WPM) so localized voiceovers with higher syllable counts (`de-DE`, `it-IT`, `pl-PL`, `ro-RO`) fit existing scene animations without rushing.
+3. **Inflection-Safe Quoted UI Strings:** Because **Polish, Czech, German, and Romanian** inflect nouns by grammatical case, always enclose literal software UI labels in **bold double quotes** (`"Submit for Approval"`) and avoid embedding bare UI strings inside case-dependent clauses.
+4. **Ban Untranslatable Idioms & Ambiguous Formats:** Avoid sports metaphors (*"slam dunk"*, *"ballpark"*, *"move the goalposts"*), pop-culture jokes, puns, or region-locked date formats (`MM/DD/YY` → use unambiguous `28 Nov 2026` or ISO context).
+5. **Zero Text Baked into Raster Graphics:** Never design diagrams or callouts that flatten sentences inside `.png`/`.jpg` images. Put callout text in native Rise blocks, Synthesia text layers, or editable PowerPoint shapes so XLIFF and translators can localize them cleanly (preserving UTF-8 diacritics across Polish, Czech, Romanian comma-below `ș/ț`, Swedish, and German).
+6. **Accessibility (WCAG 2.1 AA):**
    - Provide descriptive functional alt text for every instructional graphic (mark purely decorative visuals as `Alt: ""`).
    - Require closed captions/transcripts on every video/audio element.
    - Never rely solely on color (*"Click the green button"*) or unassisted drag-and-drop without a keyboard-accessible alternative.

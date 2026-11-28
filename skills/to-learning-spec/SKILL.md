@@ -23,13 +23,13 @@ Before drafting the LDS:
 ## 2. Required LDS Structure
 
 Follow the exact schema in `references/lds-schema.md`:
-1. **Metadata Table:** Spec Status (`Draft` | `In Review` | `Approved`), Jira Epic Key (`[LND-XXX]`), Sponsor, Lead SME, ID, Master Language (`en-US`), Target Locales, Launch Date, Glossary/ADR links, SharePoint Folder path.
+1. **Metadata Table:** Spec Status (`Draft` | `In Review` | `Approved`), Jira Epic Key (`[LND-XXX]`), Sponsor, Lead SME, ID, **Lead Language (`English (en)` — always fixed)**, **Project Target Languages** (`None — English Only` or per-project subset selected from `German`, `Dutch`, `Swedish`, `Polish`, `Czech`, `Romanian`, `Italian`), Launch Date, Glossary/ADR links, SharePoint Folder path.
 2. **Business Problem & Behavioral Outcome:** Change driver, target Kirkpatrick L4 KPI, and explicit **Non-Training Dependencies / Out of Scope**.
 3. **Audience Persona & Context:** Segments, headcount/regions, prior knowledge, device/time constraints.
 4. **Measurable Learning Objectives (`BO-1`, `BO-2`, ...):** Active Bloom's verb + condition + criterion, paired with the *Real-World Mistake Addressed* and *Verification Method*. (Zero "understand" or "know" verbs!)
 5. **Blended Modality Architecture Table (`DEL-01`, `DEL-02`, ...):** Deliverable ID, Title, Modality (`Rise` | `Synthesia` | `WalkMe` | `Workshop`), Target Segment, Seat Time/Length, `BO-*` trace, and Delivery/Embed target. Ensure zero redundant click-path tutorials across modalities.
 6. **Component-by-Component Content Outline:** Concise blueprint per `DEL-*` (scene count & WPM budget for Synthesia; lesson breakdown & interactive block strategy for Rise; URL, mechanism mix & Goal metric for WalkMe; timing arc & M365 kit list for Workshop).
-7. **Localization, Accessibility & Compliance Contract:** WCAG 2.1 AA requirements, UI language posture (`Localized UI` vs. `English-only DNT`), per-modality localization method, and compliance gates.
+7. **Localization, Accessibility & Compliance Contract:** WCAG 2.1 AA requirements, explicit list of target languages selected for *this* project (post–`Lead Locked` English sign-off), UI language posture (`Localized UI` vs. `English-only DNT`), per-modality localization method, and compliance gates.
 8. **Definition of Done & Approval Sign-Off Checklist.**
 
 ---

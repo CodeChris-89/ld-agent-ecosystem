@@ -4,7 +4,7 @@ A spec-driven Instructional Design and Training Operations ecosystem inspired by
 
 - **Control Plane:** Langdock Browser (4 Specialized Agents + Modular `SKILL.md` Bundles)
 - **Spec & Domain Memory:** Confluence (Learning Design Specs, Multilingual Glossaries, Decision Records, Storyboards)
-- **Backlog & Dependency Engine:** Jira (Epics → Modality Stories → Master Sign-Off Gate → Localization Fan-Out)
+- **Backlog & Dependency Engine:** Jira (Epics → Modality Stories → Lead-Language Sign-Off Gate → Per-Project Localization Fan-Out)
 - **Source & Office Assets:** SharePoint + Microsoft 365 Copilot (SME source docs, Teams transcripts, corporate `.pptx`/`.docx` last-mile generation)
 - **Target Authoring Modalities:** Articulate Rise 360 (with AI Assistant / Magic Import), Synthesia, WalkMe, and Live/Virtual Workshops (ILT/VILT)
 
@@ -15,7 +15,7 @@ A spec-driven Instructional Design and Training Operations ecosystem inspired by
 1. **Stateless Skills, Persistent Shared State:** Langdock Skills hold no cross-session memory and no version history. Every durable decision lives in **Confluence** and **Jira**, while this Git repository versions your `SKILL.md` files, Agent instructions, and templates.
 2. **Two-Step Chat Commit (No Workflows Required):** Until Langdock Workflows are enabled, write-capable Skills draft and preview Confluence pages or Jira ticket tables in chat first, executing integration write actions only after explicit L&D confirmation.
 3. **Paired Authoring Outputs (Storyboard + Tool Execution Pack):** Every `/implement-*` flow generates both a reviewable **Confluence Storyboard** (the localization and QA source of truth) and a **Tool-Native Prompt/Import Pack** (Rise Magic Import doc, Synthesia 135-WPM scene script + Studio prompts, WalkMe UI selector/balloon blueprint, or M365 Copilot PPT/Word prompt pack).
-4. **Master-Lock Localization:** Content is authored, QA’d, and signed off in the **Master Language (English)** first, governed by a Confluence **Multilingual Glossary & Do-Not-Translate (DNT) Registry**. Localization packs trigger strictly after `Master Locked` status in Jira.
+4. **English Lead + Per-Project Localization Gate:** **English (`en`)** is always the mandatory **Lead Language**—authored, QA’d, and signed off first (`Lead Locked` in Jira). Target translation languages are selected **per project** in the Learning Design Spec from the supported catalog (**German, Dutch, Swedish, Polish, Czech, Romanian, Italian**) and governed by the Confluence **Multilingual Glossary & Do-Not-Translate (DNT) Registry**.
 
 ---
 

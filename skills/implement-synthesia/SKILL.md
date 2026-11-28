@@ -26,8 +26,8 @@ When given a Jira Story (`modality:synthesia`) or a `DEL-*` Synthesia component 
 
 Consult `references/synthesia-studio-playbook.md` and enforce:
 1. **135 WPM Spoken Pacing Budget:**
-   - Write Master (`en`) narration at **130–140 words per minute** (~200 words for 90s; ~400 words for 3m).
-   - *Why:* German, Spanish, and French localized voiceovers expand syllable count and duration by **+15–20%**. Pacing English at 135 WPM ensures localized audio fits scene animations without rushed speech.
+   - Write **English (`en`) Lead** narration at **130–140 words per minute** (~200 words for 90s; ~400 words for 3m).
+   - *Why:* Selected project target languages—especially **German, Polish, Romanian, and Italian** (plus **Dutch and Czech**)—expand spoken syllable count and duration by **+10–20%**. Pacing English at 135 WPM ensures localized audio fits scene animations without rushed speech.
 2. **15–25 Second Scene Rhythm:**
    - Break the script into **25–60 word scenes** (~12–25 seconds per scene). Never leave an AI avatar standing in the exact same framing for 90 seconds straight!
    - Alternate avatar framing intentionally across scenes (`Full Avatar + Title` → `Split Screen: Avatar + Visual` → `Circle Avatar Overlay on Screen Recording` → `Full-Screen Diagram / B-Roll [Voiceover Only]`).

@@ -35,23 +35,23 @@ Terms in this table must remain **verbatim** across all target languages (or fol
 ## 2. Canonical Domain & UI Terminology Matrix
 
 > **Rule for Agents (`@grill-discovery`, `@to-learning-spec`, `@implement-*`, `@qa-review`, `@localize-pack`):**
-> Always use the **Canonical Master Term (`en`)** and **never** use entries listed under *Deprecated / Forbidden Synonyms*. During `@localize-pack`, enforce exact target-locale equivalents below.
+> Always use the **Canonical Lead Term (`en`)** and **never** use entries listed under *Deprecated / Forbidden Synonyms*. In the **Global Glossary**, maintain all 7 supported target languages; in an **Initiative Glossary**, populate only the target languages selected for that project.
 
-| Canonical Term (`en`) | Plain-Language Definition (Learner-Facing) | Deprecated / Forbidden Synonyms | Term Type (`Concept` \| `UI-Label` \| `Role`) | `de-DE` | `fr-FR` | `es-ES` | Notes / Screenshot Impact |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `<Qualified Lead>` | A prospect verified by Inside Sales as meeting budget, authority, and timeline criteria. | *Warm prospect, vetted contact, MQL+* | `Concept` | `Qualifizierter Lead` | `Lead qualifié` | `Lead cualificado` | Keep English loanword "Lead" per Sales brand guide. |
-| `<Stage Gate>` | Mandatory checklist fields required before moving an opportunity to the next pipeline stage. | *Phase blocker, checkpoint* | `UI-Label` | `Phasen-Gate` | `Jalon d'étape` | `Control de etapa` | Matches localized CRM UI v2026.4 exactly. |
-| `<Deal Owner>` | The Account Executive accountable for forecasting and closing the opportunity. | *Sales rep, opportunity lead* | `Role` | `Deal-Verantwortliche:r` | `Responsable de l'opportunité` | `Propietario de la oportunidad` | Use gender-inclusive form in `de-DE` per HR style guide. |
+| Canonical Lead Term (`en`) | Plain-Language Definition | Deprecated Synonyms | Type (`Concept` \| `UI-Label` \| `Role`) | `de-DE` (German) | `nl-NL` (Dutch) | `sv-SE` (Swedish) | `pl-PL` (Polish) | `cs-CZ` (Czech) | `ro-RO` (Romanian) | `it-IT` (Italian) | Notes / UI Rule |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `<Qualified Lead>` | Prospect verified on budget, authority, and timeline. | *Warm prospect, MQL+* | `Concept` | `Qualifizierter Lead` | `Gekwalificeerde lead` | `Kvalificerad lead` | `Zakwalifikowany lead` | `Kvalifikovaný lead` | `Lead calificat` | `Lead qualificato` | Keep loanword "lead" per Sales style guide. |
+| `<Stage Gate>` | Mandatory checklist required before advancing pipeline stage. | *Phase blocker, checkpoint* | `UI-Label` | `Phasen-Gate` | `Fasepoort` | `Fasgrind` | `Bramka etapu` | `Brána fáze` | `Poartă de etapă` | `Varco di fase` | Matches localized CRM UI; use `DNT` if app UI is EN-only. |
+| `<Deal Owner>` | Account Executive accountable for forecasting and closing. | *Sales rep, opp lead* | `Role` | `Deal-Verantwortliche:r` | `Deal-eigenaar` | `Affärsansvarig` | `Właściciel szansy` | `Vlastník příležitosti` | `Responsabil oportunitate` | `Titolare trattativa` | Use gender-neutral phrasing in `de-DE`/`pl-PL`/`cs-CZ`. |
 
 ---
 
 ## 3. Phonetics & Avatar Pronunciation Dictionary (Synthesia)
 
-Record acronyms, product codenames, or executive names that AI voiceovers mispronounce so `@implement-synthesia` injects accurate phonetic spellings automatically:
+Record acronyms, product codenames, or executive names that AI voiceovers mispronounce so `@implement-synthesia` and `@localize-pack` inject accurate phonetic spellings automatically:
 
-| Written On-Screen Text | Spoken Script Spelling / Phonetic Override | Locale(s) Affected |
+| Written On-Screen Text | Spoken Script Spelling / Phonetic Override | Language(s) Affected |
 | :--- | :--- | :--- |
-| `<QBR>` | `Q-B-R` (or spell out `Quarterly Business Review` on first mention) | All |
-| `<SOX 404>` | `Socks four-oh-four` | `en-US`, `en-GB` |
-| `<S/4HANA>` | `S-four HAH-nah` | All |
+| `<QBR>` | `Q-B-R` (or spell out `Quarterly Business Review` on first mention) | Lead `en` + selected target locales |
+| `<SOX 404>` | `Socks four-oh-four` | Lead `en` |
+| `<S/4HANA>` | `S-four HAH-nah` | All (`en`, `de-DE`, `nl-NL`, `sv-SE`, `pl-PL`, `cs-CZ`, `ro-RO`, `it-IT`) |
 ```

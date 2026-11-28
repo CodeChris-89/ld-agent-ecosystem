@@ -20,8 +20,8 @@ The **Learning Design Specification (LDS)** is the **single contract** connectin
 | **Business Sponsor / Approver** | `<Name, Role>` |
 | **Lead SME(s)** | `<Name(s)>` |
 | **Instructional Designer** | `<Name>` |
-| **Master Language** | `en-US` |
-| **Target Localization Locales** | `<None \| de-DE, fr-FR, es-ES, ...>` |
+| **Lead Language** | `English (en) — Mandatory Lead` |
+| **Project Target Languages** | `<None (English Only) \| Select per project from: German (de-DE), Dutch (nl-NL), Swedish (sv-SE), Polish (pl-PL), Czech (cs-CZ), Romanian (ro-RO), Italian (it-IT)>` |
 | **Target Launch Date** | `<YYYY-MM-DD>` |
 | **Linked Glossary & ADRs** | `<Link to Domain Glossary>` \| `<LD-ADR IDs if any>` |
 | **SharePoint Source Folder** | `</Sites/LD-Production/Initiatives/LND-XXX/>` |
@@ -40,8 +40,8 @@ The **Learning Design Specification (LDS)** is the **single contract** connectin
 
 | Segment | Headcount & Regions | Prior Knowledge / Tech Comfort | Work Environment & Constraints |
 | :--- | :--- | :--- | :--- |
-| `<Primary: e.g., Account Executives>` | `<320 across NA, DACH, France>` | `<Experienced in legacy CRM; new to CPQ bundling>` | `<Time-poor; completes eLearning between client calls (15-min max blocks); desktop Chrome>` |
-| `<Secondary: e.g., Sales Managers>` | `<45 globally>` | `<Approves exceptions; rarely builds quotes>` | `<Needs coaching & approval lens, not step-by-step data entry>` |
+| `<Primary: e.g., Account Executives>` | `<320 across UK, DACH, Benelux, Nordics, CEE & Italy>` | `<Experienced in legacy CRM; new to CPQ bundling>` | `<Time-poor; completes eLearning between client calls (15-min max blocks); desktop Chrome>` |
+| `<Secondary: e.g., Sales Managers>` | `<45 across regions>` | `<Approves exceptions; rarely builds quotes>` | `<Needs coaching & approval lens, not step-by-step data entry>` |
 
 ---
 
@@ -75,7 +75,7 @@ Every module component and assessment item must trace to at least one numbered B
 - **Core Message & Hook:**
 - **Scene Breakdown (Target Scene Count & Flow):**
 - **Visual / Screen Capture Needs:**
-- **Localization Notes:** `<e.g., No text baked into background slides; use localized on-screen callouts; 135 WPM master cap so de-DE/es-ES dubs fit timing.>`
+- **Localization Notes:** `<e.g., No text baked into background slides; use localized on-screen callouts; 135 WPM English Lead cap so German/Polish/Romanian/Italian voiceovers fit timing.>`
 
 ### `DEL-02`: `<Title>` (`Articulate Rise 360`)
 - **Lesson 1:** `<Title, key concept, planned Rise interactive block types>`
@@ -99,8 +99,9 @@ Every module component and assessment item must trace to at least one numbered B
 ## 6. Localization, Accessibility & Compliance Contract
 
 - **Accessibility Bar:** WCAG 2.1 AA — alt text on non-decorative visuals, closed captions/transcripts on all Synthesia media, keyboard-accessible Rise blocks (avoid drag-and-drop-only gates without accessible alternatives), color-contrast compliance.
-- **Localization Strategy (Post–Master Lock):**
-  - **UI Language Handling:** `<e.g., CRM UI is localized in DE/FR/ES -> map exact UI labels from Glossary; or UI is EN-only -> apply bold DNT + bracketed translation on first use.>`
+- **Per-Project Localization Strategy (Strictly Post–`Lead Locked` English Sign-Off):**
+  - **Selected Target Languages for This Project:** `<None (English Only) | List subset from: German, Dutch, Swedish, Polish, Czech, Romanian, Italian>`
+  - **UI Language Handling:** `<e.g., CRM UI is localized in DE/NL/PL/IT -> map exact UI labels from Glossary; or UI is English-only -> apply bold DNT + bracketed translation on first use.>`
   - **Media Localization:** `<e.g., Rise via XLIFF/Articulate Localization; Synthesia via script translation + localized avatar voice; WalkMe via Multi-Language export table; Workshop via M365 Copilot localized PPTX/DOCX.>`
 - **Compliance / Legal Sign-Off Required?** `<No | Yes — Reviewer Name & Gate>`
 

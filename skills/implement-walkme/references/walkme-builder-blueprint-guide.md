@@ -10,9 +10,9 @@
 
 ---
 
-## 2. Microcopy Character Budgets (With +30% `de-DE`/`fr-FR`/`es-ES` Headroom)
+## 2. Microcopy Character Budgets (With +30% `de/pl/ro/it/nl/cs/sv` Headroom)
 
-| WalkMe Element | Hard Readability / Layout Limit | Master (`en`) Safe Target | Good Example (`en`) | Anti-Pattern (`en`) |
+| WalkMe Element | Hard Readability / Layout Limit | Lead (`en`) Safe Target | Good Example (`en`) | Anti-Pattern (`en`) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Balloon Title** | 48 chars | **≤ 35 chars** | `Select Ramp Pricing Schedule` (28c) | `Welcome to Step 2: How to Configure Ramp Pricing` (48c) |
 | **Balloon Body** | 150 chars | **≤ 110 chars** | `Choose "Multi-Year Ramp" so annual Uplift % calculates automatically without Deal Desk holds.` (93c) | `In this field, please click the dropdown menu and select Multi-Year Ramp because otherwise your quote will fail.` (112c, wordy) |

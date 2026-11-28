@@ -12,8 +12,8 @@ Use this checklist and Markdown skeleton when generating `[LND-XXX] Learning Des
 | **Business Sponsor / Approver** | `<Name, Role>` |
 | **Lead SME(s)** | `<Name(s)>` |
 | **Instructional Designer** | `<Name>` |
-| **Master Language** | `en-US` |
-| **Target Localization Locales** | `<None \| de-DE, fr-FR, es-ES, ...>` |
+| **Lead Language** | `English (en) — Mandatory Lead` |
+| **Project Target Languages** | `<None (English Only) \| Subset from: German (de-DE), Dutch (nl-NL), Swedish (sv-SE), Polish (pl-PL), Czech (cs-CZ), Romanian (ro-RO), Italian (it-IT)>` |
 | **Target Launch Date** | `<YYYY-MM-DD>` |
 | **Linked Glossary & ADRs** | `<Confluence URL>` \| `<LD-ADR IDs>` |
 | **SharePoint Source Folder** | `</Sites/LD-Production/Initiatives/LND-XXX/>` |
@@ -44,8 +44,9 @@ Use this checklist and Markdown skeleton when generating `[LND-XXX] Learning Des
 
 ## 6. Localization, Accessibility & Compliance Contract
 - **Accessibility Bar (WCAG 2.1 AA):**
+- **Selected Project Target Languages (Post–`Lead Locked` Gate):**
 - **UI Language Handling (`Localized UI` vs. `English-Only DNT`):**
-- **Per-Modality Localization Plan (Post–Master Lock):**
+- **Per-Modality Localization Plan:**
 - **Compliance / Legal Sign-Off Gate:**
 
 ## 7. Definition of Done & Approval Sign-Off

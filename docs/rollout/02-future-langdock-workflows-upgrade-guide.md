@@ -13,17 +13,17 @@ Right now, your ecosystem operates with **zero Langdock Workflows** using our **
 - **Trigger:** Agent-callable Workflow attached to **Agent 2 (`L&D Delivery & Backlog Lead`)** configured to **`Needs approval`**.
 - **Steps:**
   1. Receive structured JSON array of approved tickets & links from `to-jira-tickets`.
-  2. Create Parent Epic (if new) and batch-create Master + Localization Stories in Jira `LND`.
+  2. Create Parent Epic (if new) and batch-create English Lead + selected per-project Localization Stories in Jira `LND`.
   3. Create `blocks / is blocked by` links deterministically.
   4. Append the live Jira Deliverable Table back onto the Confluence LDS page and create `/Sites/LD-Production/Initiatives/[LND-XXX]/` subfolders (`01-SME-Inputs` .. `04-Localized-Packages`) in SharePoint.
 
-### Workflow 2: `Master-Lock Localization Unblocker` (Jira Integration Trigger)
-- **Problem Solved:** Automatically prepares localization drafts the moment an SME signs off a Master deliverable.
-- **Trigger:** **Jira Integration Trigger** — Story with label `lang:master-en` transitions to status **`6. Master Locked`**.
+### Workflow 2: `Lead-Lock Localization Unblocker` (Jira Integration Trigger)
+- **Problem Solved:** Automatically prepares localization drafts for the project’s selected target languages the moment an SME signs off an English Lead deliverable.
+- **Trigger:** **Jira Integration Trigger** — Story with label `lang:lead-en` transitions to status **`6. Lead Locked`**.
 - **Steps:**
-  1. Find linked downstream Jira Stories (`modality:localization`) blocked by this Story.
-  2. Fetch the signed-off Confluence Master Storyboard + linked Confluence Glossary & DNT Registry.
-  3. Run an AI Node loaded with `localize-pack` instructions to generate draft localization tables in Confluence (`[Draft — Ready for ID Review]`).
+  1. Find linked downstream Jira Stories (`modality:localization`) blocked by this Story (if none—i.e., `i18n:none` English-only project—exit cleanly).
+  2. Fetch the signed-off Confluence English Lead Storyboard + linked Confluence Glossary & DNT Registry.
+  3. Run an AI Node loaded with `localize-pack` instructions to generate draft localization tables in Confluence for the ticket’s `lang:*` target locales (`[Draft — Ready for ID Review]`).
   4. Transition the Jira Localization Story to `Ready for Build` and notify the assigned ID in Teams/Outlook.
 
 ### Workflow 3: `Stakeholder Training Intake Triage` (Forms / Jira Trigger — Zero Copilot Studio Cost!)

@@ -27,7 +27,7 @@ Before asking your first question:
    - Each round asks **only** the open questions whose prerequisites are already settled.
    - **Round 1 Frontier (Problem, Behavior & Audience):** What is broken in the business today? Who actually performs the work? What must they *do* differently on the job vs. what is a tooling/process/incentive issue that training cannot solve?
    - **Round 2 Frontier (Modality Architecture & Practice):** Given the behavior and work environment, which format—or lean blend of **WalkMe**, **Articulate Rise 360**, **Synthesia**, or **Workshop**—fits best? Where do learners make expensive mistakes today?
-   - **Round 3 Frontier (Constraints, SMEs, Assessment & Localization):** Who is the factual SME (and what gaps remain for `@to-sme-questionnaire`)? Does compliance require gated pass marks? Which target languages apply after Master (`en`) sign-off, and is the target software UI localized or English-only?
+   - **Round 3 Frontier (Constraints, SMEs, Assessment & Per-Project Languages):** Who is the factual SME (and what gaps remain for `@to-sme-questionnaire`)? Does compliance require gated pass marks? Beyond **English** (always our Lead Language), which—if any—of the **7 selectable target languages** (*German, Dutch, Swedish, Polish, Czech, Romanian, Italian*) apply to **this specific project**, and is the target software UI localized in those markets or English-only?
 2. **Push Back Constructively (Do Not Be a Yes-Bot):**
    - If the request asks for a course to fix bad UI labels or a once-a-quarter form, challenge it: propose **WalkMe SmartTips / Smart Walk-Thrus** or a quick reference instead.
    - If the request duplicates click-by-click walkthroughs across Rise, Synthesia, and WalkMe, propose a clean division of labor (*Synthesia = mental model/why*, *Rise = judgment scenarios*, *WalkMe = live execution*).
@@ -39,9 +39,9 @@ Before asking your first question:
 
 ## 3. Stopping Criteria & Exit Summary
 
-Stop grilling as soon as the scope, measurable behavioral objectives (`BO-*`), modality mix, and localization posture are clear enough to defend to a stakeholder (typically **2 to 4 rounds**). Output a structured **Discovery Settlement Ledger**:
+Stop grilling as soon as the scope, measurable behavioral objectives (`BO-*`), modality mix, and per-project language selection are clear enough to defend to a stakeholder (typically **2 to 4 rounds**). Output a structured **Discovery Settlement Ledger**:
 
-1. **Settled Architecture Summary:** Business KPI, Target Audience(s), Observable Behavioral Objectives (`BO-1`..`BO-N`), and Chosen Modality Mix (with brief rationale).
+1. **Settled Architecture Summary:** Business KPI, Target Audience(s), Observable Behavioral Objectives (`BO-1`..`BO-N`), Chosen Modality Mix (with brief rationale), and **Language Scope** (`Lead: English` + selected project target languages or `English-Only`).
 2. **Candidate Glossary & DNT Terms:** New domain terms, deprecated synonyms, or UI literals spotted (ready for `@domain-glossary-adr`).
 3. **Candidate Decision Records (`LD-ADRs`):** Non-obvious modality pushbacks or scope exclusions worth recording.
 4. **Open SME / Sponsor Questions:** Unresolved items ready to hand straight to `@to-sme-questionnaire` (if gaps block the spec) or `@to-learning-spec` (if ready to draft the Confluence LDS).
