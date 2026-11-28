@@ -1,0 +1,115 @@
+# Confluence Template: Learning Design Specification (LDS)
+
+Adapted from Matt Pocock’s `/to-spec` skill.
+
+The **Learning Design Specification (LDS)** is the **single contract** connecting stakeholders, SMEs, Jira tickets (`@to-jira-tickets`), modality implementation (`@implement-*`), quality assurance (`@qa-review`), and localization (`@localize-pack`).
+
+> **Spec Discipline Rule:** Someone reading this page with **zero memory of prior chat sessions** must be able to build every deliverable, review whether a storyboard is right or wrong, and localize it accurately without guessing.
+
+---
+
+## Copy-Ready Confluence Page Template
+
+```markdown
+# [LND-XXX] Learning Design Specification (LDS) — `<Initiative / Program Title>`
+
+| Metadata Field | Value |
+| :--- | :--- |
+| **Spec Status** | `Draft` \| `In Stakeholder/SME Review` \| `Approved (Locked for Ticket Breakdown)` |
+| **Jira Epic** | `<LND-XXX>` |
+| **Business Sponsor / Approver** | `<Name, Role>` |
+| **Lead SME(s)** | `<Name(s)>` |
+| **Instructional Designer** | `<Name>` |
+| **Master Language** | `en-US` |
+| **Target Localization Locales** | `<None \| de-DE, fr-FR, es-ES, ...>` |
+| **Target Launch Date** | `<YYYY-MM-DD>` |
+| **Linked Glossary & ADRs** | `<Link to Domain Glossary>` \| `<LD-ADR IDs if any>` |
+| **SharePoint Source Folder** | `</Sites/LD-Production/Initiatives/LND-XXX/>` |
+
+---
+
+## 1. Business Problem & Behavioral Outcome (Why Training Exists)
+
+- **Current Operational Pain / Change Driver:** `<What measurable problem, tool rollout, or process change triggered this request?>`
+- **Target Business KPI (Kirkpatrick L4):** `<e.g., Reduce rejected CPQ quotes from 28% to <10% within 60 days of rollout.>`
+- **Non-Training Dependencies / Out of Scope:** `<What training CANNOT fix — e.g., system permissions, manager coaching, SOP updates, and topics explicitly excluded from this initiative.>`
+
+---
+
+## 2. Audience Persona & Learning Context
+
+| Segment | Headcount & Regions | Prior Knowledge / Tech Comfort | Work Environment & Constraints |
+| :--- | :--- | :--- | :--- |
+| `<Primary: e.g., Account Executives>` | `<320 across NA, DACH, France>` | `<Experienced in legacy CRM; new to CPQ bundling>` | `<Time-poor; completes eLearning between client calls (15-min max blocks); desktop Chrome>` |
+| `<Secondary: e.g., Sales Managers>` | `<45 globally>` | `<Approves exceptions; rarely builds quotes>` | `<Needs coaching & approval lens, not step-by-step data entry>` |
+
+---
+
+## 3. Measurable Learning Objectives & Action Map
+
+Every module component and assessment item must trace to at least one numbered Behavioral Objective (`BO-1`, `BO-2`, ...). **Never use non-observable verbs like "understand," "know," or "appreciate."**
+
+| ID | Behavioral Objective (Bloom’s Active Verb + Condition + Criterion) | Common Real-World Mistake Addressed | Assessment / Verification Method |
+| :--- | :--- | :--- | :--- |
+| `BO-1` | Given a multi-year enterprise renewal scenario, **configure** tiered ramp pricing in CPQ without triggering margin-hold errors. | Reps manually override line-item discounts instead of using Ramp Schedules. | Branching scenario in Rise + WalkMe validation tip on Override field. |
+| `BO-2` | When customer terms deviate from standard SLA clauses, **route** the quote to Legal & Deal Desk with required justification fields complete on first submission. | Submitting blank justification notes, causing 3-day approval bounce-backs. | Scenario decision check in Rise + WalkMe Smart Walk-Thru Goal tracking. |
+
+---
+
+## 4. Blended Modality Architecture
+
+> Justify each selected deliverable against the Modality Decision Matrix. Do not duplicate step-by-step click paths across Rise, Synthesia, and WalkMe.
+
+| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop`) | Target Segment | Est. Seat Time / Length | Traces to Objectives | Embed / Delivery Target |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `DEL-01` | Executive Why & Process Overview | `Synthesia` | All | 2m 30s (~340 words) | Context + `BO-1` framing | Embedded inside `DEL-02` Lesson 1 |
+| `DEL-02` | Mastering CPQ Judgment & Exceptions | `Rise` | Account Executives | 15 mins (4 lessons) | `BO-1`, `BO-2` | LMS (SCORM 1.2 / xAPI) |
+| `DEL-03` | First-Time Quote & Approval Guide | `WalkMe` | Account Executives | 6-step Smart Walk-Thru + 3 SmartTips | `BO-1`, `BO-2` | Production CRM (Chrome extension) |
+| `DEL-04` | Deal Coaching & Approval Clinic | `Workshop` (60m VILT) | Sales Managers | 60 mins live Teams | `BO-1`, `BO-2` (Manager lens) | Live Microsoft Teams + SharePoint workbook |
+
+---
+
+## 5. Component-by-Component Content Outline
+
+### `DEL-01`: `<Title>` (`Synthesia`)
+- **Core Message & Hook:**
+- **Scene Breakdown (Target Scene Count & Flow):**
+- **Visual / Screen Capture Needs:**
+- **Localization Notes:** `<e.g., No text baked into background slides; use localized on-screen callouts; 135 WPM master cap so de-DE/es-ES dubs fit timing.>`
+
+### `DEL-02`: `<Title>` (`Articulate Rise 360`)
+- **Lesson 1:** `<Title, key concept, planned Rise interactive block types>`
+- **Lesson 2:** `<Title, scenario/practice structure>`
+- **Lesson 3:** `<Title, decision rules / reference bridge to WalkMe>`
+- **Lesson 4 (Assessment / Knowledge Check):** `<Pass mark, retry policy, question count mapped to BOs>`
+
+### `DEL-03`: `<Title>` (`WalkMe`)
+- **Target URL / Application Screen(s):**
+- **Mechanism Mix:** `<Smart Walk-Thru | Launcher | SmartTips | ShoutOut>`
+- **Trigger & Segmentation Rule:** `<Who sees it and when?>`
+- **Completion Goal Metric:** `<Exact event proving behavioral completion>`
+
+### `DEL-04`: `<Title>` (`Workshop — ILT/VILT`)
+- **Format & Group Size:** `<e.g., Virtual Teams, max 20 participants, 2 breakout rooms>`
+- **High-Level Arc:** `<Hook (5m) -> Case Walkthrough (15m) -> Breakout Practice (25m) -> Debrief & Action Commitment (15m)>`
+- **M365 Deliverables Needed:** `<Slide deck (.pptx), Facilitator Guide (.docx), Participant Case Pack (.docx)>`
+
+---
+
+## 6. Localization, Accessibility & Compliance Contract
+
+- **Accessibility Bar:** WCAG 2.1 AA — alt text on non-decorative visuals, closed captions/transcripts on all Synthesia media, keyboard-accessible Rise blocks (avoid drag-and-drop-only gates without accessible alternatives), color-contrast compliance.
+- **Localization Strategy (Post–Master Lock):**
+  - **UI Language Handling:** `<e.g., CRM UI is localized in DE/FR/ES -> map exact UI labels from Glossary; or UI is EN-only -> apply bold DNT + bracketed translation on first use.>`
+  - **Media Localization:** `<e.g., Rise via XLIFF/Articulate Localization; Synthesia via script translation + localized avatar voice; WalkMe via Multi-Language export table; Workshop via M365 Copilot localized PPTX/DOCX.>`
+- **Compliance / Legal Sign-Off Required?** `<No | Yes — Reviewer Name & Gate>`
+
+---
+
+## 7. Definition of Done & Approval Sign-Off
+
+- [ ] Learning Objectives (`BO-*`) verified as observable behaviors, not passive topics
+- [ ] Domain terms & DNT rules added to Confluence Glossary
+- [ ] Stakeholder Sponsor approved scope & modality architecture (`<Name / Date>`)
+- [ ] Lead SME approved factual outline & assessment criteria (`<Name / Date>`)
+```

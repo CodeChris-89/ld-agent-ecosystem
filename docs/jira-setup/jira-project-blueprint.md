@@ -1,0 +1,100 @@
+# Jira Project & Dependency Blueprint (`LND`)
+
+In Matt Pocock’s `/to-tickets` workflow, tickets are **self-contained, agent-ready work items** with explicit blocking dependencies—so an implementer (or a fresh Langdock Agent session) can pick up a single ticket, follow its Confluence Spec link, and build without reconstructing past chats.
+
+---
+
+## 1. Recommended Jira Project Configuration
+
+- **Project Type:** Jira Software (Company-Managed or Team-Managed Kanban / Scrum)
+- **Recommended Project Key:** `LND`
+- **Issue Type Hierarchy:**
+
+| Issue Type | L&D Scope | Example Summary |
+| :--- | :--- | :--- |
+| **Epic** | One Training Initiative / Blended Module Program (1:1 with a Confluence LDS) | `[CRM-2026] Opportunity & CPQ Rollout Enablement` |
+| **Story** | One distinct, reviewable deliverable (Discovery/Spec, Rise Module, Synthesia Video, WalkMe Flow, Workshop Kit, or Localization Pack) | `[DEL-02][Rise] Mastering CPQ Judgment & Exceptions (Master EN)` |
+| **Sub-task** | Atomic human or production step inside a Story (SME Sign-Off, Screen Capture, LMS SCORM Upload, WalkMe Staging QA) | `SME Review & Sign-Off in Review 360` |
+
+---
+
+## 2. Kanban Board Workflow & Status Gates
+
+Configure 8 clean columns/statuses so both Master production and Post-Lock Localization flow predictably across one board:
+
+```text
+[1. Intake] ──► [2. Discovery & Spec] ──► [3. Ready for Build] ──► [4. In Authoring]
+                                                                          │
+[8. Published] ◄── [7. Localizing] ◄── [6. Master Locked] ◄── [5. QA & SME Review]
+```
+
+| Status | Entry Criteria | Exit Criteria (Definition of Ready / Done) |
+| :--- | :--- | :--- |
+| **1. Intake** | Raw stakeholder request logged. | Assigned to an ID to run `@grill-discovery` in Agent 1. |
+| **2. Discovery & Spec** | `@grill-discovery` / `@to-sme-questionnaire` active. | Confluence **LDS** approved by Sponsor + Lead SME; `@to-jira-tickets` executed. |
+| **3. Ready for Build** | Story links to approved Confluence LDS + Glossary; all upstream `is blocked by` issues resolved. | Picked up in **Agent 3 (Multimodal Content Studio)**. |
+| **4. In Authoring** | Storyboard + Tool Execution Pack drafted in Confluence/SharePoint; authoring inside Rise/Synthesia/WalkMe/M365 underway. | Draft complete and ready for fresh-context `@qa-review`. |
+| **5. QA & SME Review** | `@qa-review` passed (`Verdict: Ready for SME Review`); SME/Stakeholder reviewing in Confluence / Review 360 / Staging. | Zero open factual or pedagogical blockers; SME sign-off recorded on ticket. |
+| **6. Master Locked** | **Hard Gate:** Master (`en`) asset signed off and exported. | Unblocks linked `Localization` Stories (`lang:*`); if `i18n:none`, moves straight to `Published`. |
+| **7. Localizing** | `@localize-pack` executed; XLIFF / dubbing / WalkMe multi-language build & native linguistic check in progress. | All target locales verified against Confluence Glossary & DNT rules. |
+| **8. Published** | Deployed to LMS / Synthesia embed / Production WalkMe / Facilitator SharePoint kit; `@retro-improve-ecosystem` logged if applicable. | Initiative complete. |
+
+---
+
+## 3. Standardized Jira Labels
+
+Because Team-Managed Jira projects vary in custom fields, all Agents and Skills rely on **standardized Jira Labels** (zero admin plugin overhead, 100% compatible with Langdock’s standard Jira integration actions):
+
+- **Modality Labels:** `modality:spec`, `modality:rise`, `modality:synthesia`, `modality:walkme`, `modality:workshop`, `modality:localization`
+- **Stage / Readiness Labels:** `needs-sme-input`, `ready-for-agent`, `qa-passed`, `master-locked`
+- **Language Labels:** `lang:master-en`, `lang:de-DE`, `lang:fr-FR`, `lang:es-ES`, `lang:pt-BR`, `lang:zh-CN`, `lang:ja-JP` (or `i18n:none` when English-only)
+
+---
+
+## 4. Standard Dependency Graph (`blocks` / `is blocked by`)
+
+`@to-jira-tickets` enforces deterministic dependency chains so downstream assets never start against shifting inputs:
+
+1. **Discovery & Spec Story (`modality:spec`)** `blocks` **All Master Modality Stories** (`DEL-01`..`DEL-0N`).
+2. **Embedded Media Rule:** If a **Synthesia Video (`DEL-01`)** is embedded inside an **Articulate Rise Course (`DEL-02`)**:
+   - *Storyboard drafting* for `DEL-01` and `DEL-02` can run **in parallel** once the LDS is locked!
+   - However, `DEL-01` final MP4/embed sub-task `blocks` `DEL-02` final SCORM publish sub-task.
+3. **Staging UI Rule (WalkMe):** Staging environment stability / UI freeze `blocks` WalkMe DOM element capture, though `@implement-walkme` UX/microcopy blueprinting can run as soon as UI screens/wireframes are known.
+4. **Master-Lock Localization Rule (Strict):** Every **Master Modality Story (`lang:master-en`)** `blocks` its corresponding **Localization Story (`modality:localization`)**. Localization tickets stay blocked until the Master ticket reaches **`6. Master Locked`**.
+
+---
+
+## 5. Agent-Ready Jira Story Description Template
+
+Every Story generated by `@to-jira-tickets` uses this exact Markdown structure so **Agent 3** or **Agent 4** can execute from the Jira Ticket Key alone:
+
+```markdown
+## Context & Canonical Pointers
+- **Parent Epic:** [LND-XXX] <Initiative Title>
+- **Confluence LDS URL:** <Link to Approved Learning Design Spec>
+- **Deliverable ID in LDS:** <e.g., DEL-02>
+- **Domain Glossary & DNT URL:** <Link to Confluence Glossary>
+- **SharePoint Source Folder:** </Sites/LD-Production/Initiatives/LND-XXX/>
+
+## Scope & Behavioral Alignment
+- **Modality:** <Articulate Rise 360 | Synthesia | WalkMe | Workshop | Localization Pack>
+- **Target Audience:** <Segment from LDS>
+- **Traces to Objectives:** <BO-1, BO-2>
+- **Target Seat Time / Length:** <e.g., 15 mins / 4 lessons>
+
+## Deliverable Contract (What Agent + ID Produce)
+1. **Confluence Storyboard / Blueprint Page:** `[LND-YYY] <Deliverable Title> — Storyboard`
+2. **Tool-Native Execution Pack:** <e.g., Magic-Import .md/.docx + Rise AI Prompt Pack saved to SharePoint /02-Authoring-Packs/>
+3. **Built Asset:** <e.g., Articulate Rise 360 course + Review 360 link>
+
+## Dependencies
+- **Blocked By:** <Issue Keys, if any>
+- **Blocks:** <Downstream Issue Keys, e.g., Localization Pack LND-ZZZ>
+
+## Acceptance Criteria & QA Gate
+- [ ] All `BO-*` objectives mapped in LDS are practiced (not merely stated as passive text)
+- [ ] Terminology & UI strings match Confluence Glossary & DNT Registry
+- [ ] Localization headroom respected (+30% char buffer on UI/buttons/balloons; <=135 WPM for voiceover)
+- [ ] Passed fresh-context `@qa-review` audit in Agent 4
+- [ ] SME factual sign-off recorded
+```
