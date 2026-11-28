@@ -1,0 +1,41 @@
+---
+name: To Learning Design Spec (Confluence)
+slug: to-learning-spec
+description: Use when turning discovery notes, grilling sessions, or SME inputs into a formal Learning Design Specification (LDS) or training blueprint in Confluence before creating Jira tickets or storyboards.
+---
+
+# To Learning Design Spec (`to-learning-spec`)
+
+Modeled on Matt Pocock’s `/to-spec` skill.
+
+The **Learning Design Specification (LDS)** in Confluence is the single contract governing `@to-jira-tickets`, `@implement-*`, `@qa-review`, and `@localize-pack`. An Instructional Designer, SME, or fresh Langdock Agent reading the LDS cold—with zero chat history—must know **why** the initiative exists, **what** observable behaviors (`BO-*`) it drives, **which** modalities (`DEL-*`) are being built, and **how** quality and localization are verified.
+
+---
+
+## 1. Pre-Flight Readiness Check
+
+Before drafting the LDS:
+1. Read Confluence `00 — L&D Ecosystem Config Index`, relevant `Domain Glossaries`, `LD-ADRs`, and any `[LND-XXX] SME Discovery & Gap Brief`.
+2. **Refuse to Hallucinate Policy or Scope:** If critical prerequisites are missing (e.g., no observable behavioral objective, unknown audience, or unresolved modality conflicts), stop and ask 2–3 targeted clarifying questions—or mark explicit **`[OPEN BLOCKER — Owner: <Name>]`** callouts rather than inventing rules.
+
+---
+
+## 2. Required LDS Structure
+
+Follow the exact schema in `references/lds-schema.md`:
+1. **Metadata Table:** Spec Status (`Draft` | `In Review` | `Approved`), Jira Epic Key (`[LND-XXX]`), Sponsor, Lead SME, ID, Master Language (`en-US`), Target Locales, Launch Date, Glossary/ADR links, SharePoint Folder path.
+2. **Business Problem & Behavioral Outcome:** Change driver, target Kirkpatrick L4 KPI, and explicit **Non-Training Dependencies / Out of Scope**.
+3. **Audience Persona & Context:** Segments, headcount/regions, prior knowledge, device/time constraints.
+4. **Measurable Learning Objectives (`BO-1`, `BO-2`, ...):** Active Bloom's verb + condition + criterion, paired with the *Real-World Mistake Addressed* and *Verification Method*. (Zero "understand" or "know" verbs!)
+5. **Blended Modality Architecture Table (`DEL-01`, `DEL-02`, ...):** Deliverable ID, Title, Modality (`Rise` | `Synthesia` | `WalkMe` | `Workshop`), Target Segment, Seat Time/Length, `BO-*` trace, and Delivery/Embed target. Ensure zero redundant click-path tutorials across modalities.
+6. **Component-by-Component Content Outline:** Concise blueprint per `DEL-*` (scene count & WPM budget for Synthesia; lesson breakdown & interactive block strategy for Rise; URL, mechanism mix & Goal metric for WalkMe; timing arc & M365 kit list for Workshop).
+7. **Localization, Accessibility & Compliance Contract:** WCAG 2.1 AA requirements, UI language posture (`Localized UI` vs. `English-only DNT`), per-modality localization method, and compliance gates.
+8. **Definition of Done & Approval Sign-Off Checklist.**
+
+---
+
+## 3. Two-Step Commit Protocol (Confluence Write Gate)
+
+1. Draft the complete LDS in chat / Canvas first and highlight any new Glossary terms or `LD-ADR` records that should be saved alongside it.
+2. State the exact target Confluence parent page (`02 — Training Initiatives/[LND-XXX]`) and page title (`[LND-XXX] Learning Design Specification (LDS) — <Title>`).
+3. Wait for explicit confirmation (e.g., *"Publish LDS to Confluence"*) before calling Confluence create/update actions. Once published, return the live Confluence URL.

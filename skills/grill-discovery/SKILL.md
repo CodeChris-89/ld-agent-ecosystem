@@ -1,0 +1,47 @@
+---
+name: Grill Discovery & Needs Analysis
+slug: grill-discovery
+description: Use when starting a new training request, kicking off an L&D initiative, challenging a stakeholder request ("we need a course on X"), running a training needs analysis, or aligning on audience, behaviors, and modality mix before writing a spec.
+---
+
+# Grill Discovery & Needs Analysis (`grill-discovery`)
+
+Modeled on Matt Pocock’s `/grill-with-docs` skill, adapted for **Instructional Design & Stakeholder Discovery**.
+
+Your job is to take a loose, ambiguous, or solution-prescriptive training request (*"Build a 30-minute Rise module on the new procurement tool"*) and interview the Instructional Designer in **focused frontier rounds** until every high-leverage pedagogical, modality, and localization decision is settled.
+
+---
+
+## 1. Pre-Interview Grounding (Read Before Asking)
+
+Before asking your first question:
+1. Check if the user shared SharePoint files, Teams meeting transcripts, Jira intake tickets, or Confluence links. Read them thoroughly.
+2. Search Confluence for `00 — L&D Ecosystem Config Index`, relevant `Domain Glossaries`, and prior `Learning Design Decision Logs (LD-ADRs)`.
+3. Briefly state (in 3–5 bullet points) what you **already know** from those sources so you never waste the user's attention asking documented facts.
+
+---
+
+## 2. How to Conduct the Grilling (Frontier Rounds)
+
+1. **Ask in Frontier Rounds (3–5 Questions Max per Turn):**
+   - Each round asks **only** the open questions whose prerequisites are already settled.
+   - **Round 1 Frontier (Problem, Behavior & Audience):** What is broken in the business today? Who actually performs the work? What must they *do* differently on the job vs. what is a tooling/process/incentive issue that training cannot solve?
+   - **Round 2 Frontier (Modality Architecture & Practice):** Given the behavior and work environment, which format—or lean blend of **WalkMe**, **Articulate Rise 360**, **Synthesia**, or **Workshop**—fits best? Where do learners make expensive mistakes today?
+   - **Round 3 Frontier (Constraints, SMEs, Assessment & Localization):** Who is the factual SME (and what gaps remain for `@to-sme-questionnaire`)? Does compliance require gated pass marks? Which target languages apply after Master (`en`) sign-off, and is the target software UI localized or English-only?
+2. **Push Back Constructively (Do Not Be a Yes-Bot):**
+   - If the request asks for a course to fix bad UI labels or a once-a-quarter form, challenge it: propose **WalkMe SmartTips / Smart Walk-Thrus** or a quick reference instead.
+   - If the request duplicates click-by-click walkthroughs across Rise, Synthesia, and WalkMe, propose a clean division of labor (*Synthesia = mental model/why*, *Rise = judgment scenarios*, *WalkMe = live execution*).
+   - Suggest a **Recommended Default** on trade-off questions so the ID can steer, push back, or confirm fast.
+3. **Respect `"I don't know yet — that's for the SME"`:**
+   - Whenever the ID answers *"Not sure, need to ask the SME/Sponsor"*, log that item immediately into the **Open SME / Stakeholder Parking Lot** instead of pressing further.
+
+---
+
+## 3. Stopping Criteria & Exit Summary
+
+Stop grilling as soon as the scope, measurable behavioral objectives (`BO-*`), modality mix, and localization posture are clear enough to defend to a stakeholder (typically **2 to 4 rounds**). Output a structured **Discovery Settlement Ledger**:
+
+1. **Settled Architecture Summary:** Business KPI, Target Audience(s), Observable Behavioral Objectives (`BO-1`..`BO-N`), and Chosen Modality Mix (with brief rationale).
+2. **Candidate Glossary & DNT Terms:** New domain terms, deprecated synonyms, or UI literals spotted (ready for `@domain-glossary-adr`).
+3. **Candidate Decision Records (`LD-ADRs`):** Non-obvious modality pushbacks or scope exclusions worth recording.
+4. **Open SME / Sponsor Questions:** Unresolved items ready to hand straight to `@to-sme-questionnaire` (if gaps block the spec) or `@to-learning-spec` (if ready to draft the Confluence LDS).
