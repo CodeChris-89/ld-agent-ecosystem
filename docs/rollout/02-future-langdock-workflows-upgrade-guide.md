@@ -1,0 +1,44 @@
+# Future Upgrade Guide: Adding Langdock Workflows (Phase 2 Automation)
+
+Right now, your ecosystem operates with **zero Langdock Workflows** using our **Two-Step Chat Commit Protocol**. Because every Skill already uses deterministic Confluence titles, standardized Jira labels (`modality:*`, `lang:*`), and structured Markdown schemas, upgrading when Langdock Workflows become available requires **zero redesign of your Skills or Confluence templates**.
+
+> **Golden Rule:** Keep creative, pedagogical, and judgment-heavy tasks (`grill-discovery`, `to-learning-spec`, `implement-*`, `qa-review`) inside **interactive Agent + Skill chats**. Promote **only** repetitive multi-system plumbing into **Langdock Workflows**!
+
+---
+
+## Top 3 High-ROI Workflows to Build When Unlocked
+
+### Workflow 1: `Publish Jira Backlog from Approved LDS` (Attached to Agent 2 on `Needs approval`)
+- **Problem Solved:** Eliminates slow sequential chat tool calls when creating an Epic + 6 Stories + 12 Sub-tasks + 8 `blocks` issue links.
+- **Trigger:** Agent-callable Workflow attached to **Agent 2 (`L&D Delivery & Backlog Lead`)** configured to **`Needs approval`**.
+- **Steps:**
+  1. Receive structured JSON array of approved tickets & links from `to-jira-tickets`.
+  2. Create Parent Epic (if new) and batch-create Master + Localization Stories in Jira `LND`.
+  3. Create `blocks / is blocked by` links deterministically.
+  4. Append the live Jira Deliverable Table back onto the Confluence LDS page and create `/Sites/LD-Production/Initiatives/[LND-XXX]/` subfolders (`01-SME-Inputs` .. `04-Localized-Packages`) in SharePoint.
+
+### Workflow 2: `Master-Lock Localization Unblocker` (Jira Integration Trigger)
+- **Problem Solved:** Automatically prepares localization drafts the moment an SME signs off a Master deliverable.
+- **Trigger:** **Jira Integration Trigger** — Story with label `lang:master-en` transitions to status **`6. Master Locked`**.
+- **Steps:**
+  1. Find linked downstream Jira Stories (`modality:localization`) blocked by this Story.
+  2. Fetch the signed-off Confluence Master Storyboard + linked Confluence Glossary & DNT Registry.
+  3. Run an AI Node loaded with `localize-pack` instructions to generate draft localization tables in Confluence (`[Draft — Ready for ID Review]`).
+  4. Transition the Jira Localization Story to `Ready for Build` and notify the assigned ID in Teams/Outlook.
+
+### Workflow 3: `Stakeholder Training Intake Triage` (Forms / Jira Trigger — Zero Copilot Studio Cost!)
+- **Problem Solved:** Gives business stakeholders a frictionless intake channel in Microsoft Forms or Jira Service Management without buying **Copilot Studio**.
+- **Trigger:** New intake form submission or Jira `Intake` issue created.
+- **Steps:**
+  1. Create child folder under Confluence `02 — Training Initiatives/[LND-XXX]` and SharePoint `/Initiatives/[LND-XXX]/01-SME-Inputs/`.
+  2. Search Confluence for existing training modules on overlapping topics (catching duplicate training requests automatically!).
+  3. Post an initial Triage Brief comment on the Jira `Intake` ticket for the assigned ID to open in **Agent 1**.
+
+---
+
+## Re-Evaluating Paid Microsoft Add-Ons Later
+
+| Paid Add-On | Keep Skipping Unless... |
+| :--- | :--- |
+| **Copilot Cowork** | Workshop volume exceeds ~20 new decks/month **and** manual 5-minute M365 Copilot `Create presentation from file` runs become a measurable bottleneck. |
+| **Copilot Studio** | You decide to ship **learner-facing AI Role-Play / Performance Support Coaches inside Microsoft Teams** for thousands of employees (a learner product, separate from your L&D authoring spine). |

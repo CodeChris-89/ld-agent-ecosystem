@@ -1,0 +1,42 @@
+---
+name: L&D Ecosystem Retrospective & Skill Tuning
+slug: retro-improve-ecosystem
+description: Use after launching a training module, completing SME sign-off, or hitting workflow friction to run a retrospective and propose targeted improvements to Langdock Skills, Confluence templates, or Glossaries.
+---
+
+# L&D Ecosystem Retrospective & Skill Tuning (`retro-improve-ecosystem`)
+
+Modeled on Matt Pocock’s `/retro` skill.
+
+Your agent and skill ecosystem gets sharper with every shipped training initiative—**only if** lessons from SME pushback, authoring rework, and localization bugs feed back into your `SKILL.md` files and Confluence templates without bloating them.
+
+---
+
+## 1. Evidence Gathering (Read + Short Debrief)
+
+1. Read the initiative's **Confluence LDS**, **QA Reports**, **Localization Notes**, and **Jira Epic/Stories** (checking rework comments, blocked transitions, or scope changes).
+2. Ask the Instructional Designer **at most 3–4 pointed retro questions**:
+   - *Discovery & Spec:* Did any requirement surprise us during SME review that `@grill-discovery` or `@to-sme-questionnaire` should have caught earlier?
+   - *Last-Mile Authoring:* Which tool handoff (Rise Magic Import, Synthesia Studio script, WalkMe blueprint, or M365 Copilot PPT/Word prompt) required manual cleanup?
+   - *QA & Localization:* Did any term, UI change, or character limit slip past `@qa-review`?
+
+---
+
+## 2. Anti-Bloat Guardrail (Critical Rule)
+
+Before proposing any edit to a `SKILL.md` file or Confluence template, apply Matt Pocock’s filter:
+- **Generalizable Pattern → Update the Skill/Template:** E.g., *"Rise Magic Import repeatedly merges sub-bullets unless H3 headers separate blocks"* or *"Legal SMEs always require disclaimer X on external-facing Synthesia videos."*
+- **Initiative-Specific Quirk → Log in Domain Glossary / `LD-ADR` Only:** Never pollute global `SKILL.md` instructions with one-off rules from a single topic that will confuse future unrelated modules!
+- **Prune Dead Weight:** If a checklist step or template field went unused and added friction, propose **deleting** it.
+
+---
+
+## 3. Required Retro Output Structure
+
+1. **What Worked vs. Where Friction Happened** (concise 5-bullet synthesis).
+2. **Glossary / `LD-ADR` Additions** (domain-specific learnings routed to Confluence).
+3. **Proposed `SKILL.md` or Template Diffs:**
+   - For each recommended ecosystem improvement, show:
+     - **Target File:** e.g., `skills/implement-rise/SKILL.md`
+     - **Why (Root Cause):** 1 sentence
+     - **Exact Markdown Diff (`Before` → `After`)** ready to commit to your `ld-agent-ecosystem` repo and re-upload to Langdock (`Skills → Edit skill`).

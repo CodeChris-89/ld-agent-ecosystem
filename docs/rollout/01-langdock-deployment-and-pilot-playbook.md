@@ -1,0 +1,57 @@
+# Admin Deployment & 2-Week Pilot Playbook
+
+Step-by-step setup guide to stand up the entire L&D Agent & Skill Ecosystem across **Confluence**, **Jira**, **SharePoint**, and **Langdock** in ~60–90 minutes, followed by a structured pilot modeled on Matt Pocock’s team adoption methodology.
+
+---
+
+## Part 1: One-Time Ecosystem Bootstrap ("The Setup Step")
+
+### Step 1: Stand Up the Confluence `LND` Space (15 mins)
+1. Create (or designate) your Confluence Space (`LND`) with three top-level parent pages:
+   - `00 — L&D Ecosystem Config Index` *(paste from `docs/confluence-templates/00-space-architecture-and-config-index.md` and fill in your live URLs/Space IDs)*
+   - `01 — Domain Glossaries & Decision Logs` *(create `Global Corporate Glossary & DNT Registry` and `Learning Design Decision Log` from templates `01` and `02`)*
+   - `02 — Training Initiatives`
+2. Save templates `03` (*SME Discovery Brief*) and `04` (*Learning Design Spec*) as native **Confluence Space Templates** for human inspection alongside agent creation.
+
+### Step 2: Configure the Jira `LND` Board (15 mins)
+1. Create (or align) Jira project `LND` with `Epic`, `Story`, and `Sub-task` issue types (`docs/jira-setup/jira-project-blueprint.md`).
+2. Add the 8 workflow columns/statuses: `Intake` → `Discovery & Spec` → `Ready for Build` → `In Authoring` → `QA & SME Review` → `Master Locked` → `Localizing` → `Published`.
+3. Verify issue linking (`blocks` / `is blocked by`) is enabled.
+
+### Step 3: Upload the 14 Modular Skills into Langdock (15 mins)
+1. Run `python3 scripts/validate_and_package.py` to generate `.zip` archives in `dist/skills/`.
+2. In **Langdock → Skills → Add Skill → Upload a skill**, drag in each `.zip` bundle from `dist/skills/`:
+   - **Single-file skills** (`grill-discovery`, `to-sme-questionnaire`, `ld-status-and-handoff`, `domain-glossary-adr`, `retro-improve-ecosystem`) import their `SKILL.md` metadata and instructions directly.
+   - **Reference-bundled skills** (`pedagogy-and-brand-voice`, `to-learning-spec`, `to-jira-tickets`, `implement-rise`, `implement-synthesia`, `implement-walkme`, `implement-workshop`, `qa-review`, `localize-pack`) import `SKILL.md` **plus** their `references/*.md` rubrics and prompt playbooks automatically!
+3. Share all 14 Skills with your **Core L&D Group** (`Viewer` for team members, `Editor` for designated Skill Stewards).
+   - *Optional Power-User Boost:* Enable `pedagogy-and-brand-voice` and `grill-discovery` in regular chat for L&D team members so `@grill-discovery` is also reachable outside Agents.
+
+### Step 4: Configure the 4 Langdock Agents (20 mins)
+Create Agents 1–4 using the exact specs in `agents/01-*.md` through `agents/04-*.md`:
+1. Paste Name, Description, and System Instructions.
+2. Attach each Agent's listed **Skills** in the `Skills` row (remember: workspace chat skills do *not* auto-carry into Agent chats unless explicitly attached on the Agent!).
+3. Attach Confluence `00 — L&D Ecosystem Config Index` and `01 — Domain Glossaries & Decision Logs` as **Knowledge Bases**.
+4. Toggle exact **Confluence**, **Jira**, and **SharePoint** integration actions and built-in tools (`Canvas`, `Create & work with files`, `Search meetings`).
+
+---
+
+## Part 2: Running a High-Signal 2-Week Pilot
+
+Do **not** roll out all 4 modalities across 10 projects on Day 1. Pick **one real upcoming blended initiative** (ideally involving 2 modalities + 1–2 target languages, e.g., *Rise 360 + Synthesia + `de-DE` localization*) and walk it end-to-end:
+
+### Day-by-Day Flow on Your Pilot Module
+1. **Discovery (`Agent 1`):** Drop raw stakeholder notes + SharePoint SME decks into Agent 1 → complete 2–3 rounds of `@grill-discovery` → export `@to-sme-questionnaire` for async SME validation → publish `[LND-101] Learning Design Spec` and Glossary/DNT rows to Confluence.
+2. **Backlog (`Agent 2`):** Point Agent 2 at the approved Confluence LDS → inspect preview table → confirm `@to-jira-tickets` creation (verifying `Master Locked` blocks the `Localization` tickets).
+3. **Authoring (`Agent 3` — Fresh Chat per Ticket):**
+   - Open a fresh chat in Agent 3 for `DEL-01` (Synthesia) → publish Confluence Script + paste into Synthesia Studio.
+   - Open a fresh chat in Agent 3 for `DEL-02` (Rise 360) → publish Confluence Storyboard + upload exported `.docx` into Rise **Magic Import** + run inline Rise AI Scenario prompt.
+4. **Fresh-Session QA & Localization (`Agent 4`):**
+   - Audit each Confluence Storyboard via `@qa-review` *before* sending to the SME.
+   - Once SME signs off (`Master Locked` in Jira), run `@localize-pack` in Agent 4.
+5. **Retro (`Agent 4`):** Run `@retro-improve-ecosystem`, apply approved diffs to this Git repository, re-run `validate_and_package.py`, and update only the changed Skills in Langdock.
+
+### 4 Metrics That Prove Real Value (Track During Pilot)
+1. **SME Rework Cycles:** Did settling `BO-*` and Glossary/DNT in the LDS cut late-stage Review 360 / SME rewrite rounds?
+2. **Handoff Continuity:** Could a second ID (or fresh Agent 3/4 session) execute a Jira Story from its links alone without a 30-minute verbal briefing?
+3. **Last-Mile Build Time:** Minutes spent converting Agent 3's Execution Pack into a working Rise draft, Synthesia video, WalkMe flow, or M365 PowerPoint deck.
+4. **Localization Cleanliness:** Zero clipped buttons/balloons or mistranslated `DNT` UI strings in target locales.
