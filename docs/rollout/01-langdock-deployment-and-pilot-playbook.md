@@ -18,12 +18,12 @@ Step-by-step setup guide to stand up the entire L&D Agent & Skill Ecosystem acro
 2. Add the 8 workflow columns/statuses: `Intake` → `Discovery & Spec` → `Ready for Build` → `In Authoring` → `QA & SME Review` → `Lead Locked` → `Localizing` → `Published`.
 3. Verify issue linking (`blocks` / `is blocked by`) is enabled.
 
-### Step 3: Upload the 15 Modular Skills into Langdock (15 mins)
+### Step 3: Upload the 16 Modular Skills into Langdock (15 mins)
 1. Run `python3 scripts/validate_and_package.py` to generate `.zip` archives in `dist/skills/`.
 2. In **Langdock → Skills → Add Skill → Upload a skill**, drag in each `.zip` bundle from `dist/skills/`:
    - **Single-file skills** (`grill-discovery`, `to-sme-questionnaire`, `ld-status-and-handoff`, `domain-glossary-adr`, `retro-improve-ecosystem`) import their `SKILL.md` metadata and instructions directly.
-   - **Reference-bundled skills** (`pedagogy-and-brand-voice`, `to-learning-spec`, `to-jira-tickets`, `implement-rise`, `interactive-code-and-visuals`, `implement-synthesia`, `implement-walkme`, `implement-workshop`, `qa-review`, `localize-pack`) import `SKILL.md` **plus** their `references/*.md` rubrics, HTML/SVG starter templates, and prompt playbooks automatically!
-3. Share all 15 Skills with your **Core L&D Group** (`Viewer` for team members, `Editor` for designated Skill Stewards).
+   - **Reference-bundled skills** (`init-project`, `pedagogy-and-brand-voice`, `to-learning-spec`, `to-jira-tickets`, `implement-rise`, `interactive-code-and-visuals`, `implement-synthesia`, `implement-walkme`, `implement-workshop`, `qa-review`, `localize-pack`) import `SKILL.md` **plus** their `references/*.md` rubrics, project hub templates, HTML/SVG starter templates, and prompt playbooks automatically!
+3. Share all 16 Skills with your **Core L&D Group** (`Viewer` for team members, `Editor` for designated Skill Stewards).
    - *Optional Power-User Boost:* Enable `pedagogy-and-brand-voice` and `grill-discovery` in regular chat for L&D team members so `@grill-discovery` is also reachable outside Agents.
 
 ### Step 4: Configure the 4 Langdock Agents (20 mins)
@@ -31,7 +31,7 @@ Create Agents 1–4 using the exact specs in `agents/01-*.md` through `agents/04
 1. Paste Name, Description, and System Instructions.
 2. Attach each Agent's listed **Skills** in the `Skills` row (remember: workspace chat skills do *not* auto-carry into Agent chats unless explicitly attached on the Agent!).
 3. Attach Confluence `00 — L&D Ecosystem Config Index` and `01 — Domain Glossaries & Decision Logs` as **Knowledge Bases**.
-4. Toggle exact **Confluence**, **Jira**, and **SharePoint** integration actions and built-in tools (`Canvas`, `Create & work with files`, `Search meetings`).
+4. Toggle exact **Confluence**, **Jira** (including `Create issue` + `Update issue` on **Agent 1** so `@init-project` can mint and cross-link the Parent Epic `[LND-XXX]`, and full `Create/Update/Link issue` on **Agent 2** for backlog fan-out), and **SharePoint** integration actions, plus built-in tools (`Canvas`, `Create & work with files`, `Search meetings`).
 
 ---
 
@@ -40,7 +40,7 @@ Create Agents 1–4 using the exact specs in `agents/01-*.md` through `agents/04
 Do **not** roll out all 5 modalities across 10 projects on Day 1. Pick **one real upcoming blended initiative** (English Lead + 1–2 selected project languages from `{German, Dutch, Swedish, Polish, Czech, Romanian, Italian}`, e.g., *Rise 360 with 1–2 Signature HTML Code Blocks + Synthesia + Takeaway Interactive Job Aid in English Lead + `de-DE` & `pl-PL`*) and walk it end-to-end:
 
 ### Day-by-Day Flow on Your Pilot Module
-1. **Discovery (`Agent 1`):** Drop raw stakeholder notes + SharePoint SME decks into Agent 1 → complete 2–3 rounds of `@grill-discovery` (confirming English Lead, selected project languages, Pedagogical Lesson Blueprints, and Signature Interaction opportunities) → export `@to-sme-questionnaire` for async SME validation → publish `[LND-101] Learning Design Spec` and Glossary/DNT rows to Confluence. *(Optional: test a quick interactive concept in Agent 3's Sandbox Prototype Mode in Canvas anytime!)*
+1. **Project Init & Discovery (`Agent 1`):** Drop raw stakeholder notes + SharePoint SME decks into Agent 1 → run `@init-project` to check Confluence/Jira for overlapping training, mint Jira Parent Epic `[LND-101]`, and scaffold the cross-linked Confluence Initiative Hub under `02 — Training Initiatives` → continue straight into 2–3 rounds of `@grill-discovery` (confirming English Lead, selected project languages, Pedagogical Lesson Blueprints, and Signature Interaction opportunities) → export `@to-sme-questionnaire` for async SME validation → publish `[LND-101] Learning Design Spec` and Glossary/DNT rows to Confluence. *(Optional: test a quick interactive concept in Agent 3's Sandbox Prototype Mode in Canvas anytime!)*
 2. **Backlog (`Agent 2`):** Point Agent 2 at the approved Confluence LDS → inspect preview table → confirm `@to-jira-tickets` creation (verifying `Lead Locked` blocks the project’s selected `Localization` tickets).
 3. **Authoring (`Agent 3` — Fresh Chat per Ticket):**
    - Open a fresh chat in Agent 3 for `DEL-01` (Synthesia, Lead EN) → publish Confluence Script + paste into Synthesia Studio.

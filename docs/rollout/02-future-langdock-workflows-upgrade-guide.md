@@ -26,13 +26,13 @@ Right now, your ecosystem operates with **zero Langdock Workflows** using our **
   3. Run an AI Node loaded with `localize-pack` instructions to generate draft localization tables in Confluence for the ticket’s `lang:*` target locales (`[Draft — Ready for ID Review]`).
   4. Transition the Jira Localization Story to `Ready for Build` and notify the assigned ID in Teams/Outlook.
 
-### Workflow 3: `Stakeholder Training Intake Triage` (Forms / Jira Trigger — Zero Copilot Studio Cost!)
-- **Problem Solved:** Gives business stakeholders a frictionless intake channel in Microsoft Forms or Jira Service Management without buying **Copilot Studio**.
-- **Trigger:** New intake form submission or Jira `Intake` issue created.
+### Workflow 3: `Self-Service Stakeholder Training Intake` (Forms / Jira Trigger — Zero Copilot Studio Cost!)
+- **Problem Solved:** While Instructional Designers already initialize projects interactively in **Agent 1 (`@init-project`)**, this workflow gives external business stakeholders a zero-touch intake form in Microsoft Forms or Jira Service Management—plus automatic SharePoint folder provisioning—without buying **Copilot Studio**.
+- **Trigger:** New Microsoft Forms submission or external stakeholder Jira `Intake` Epic created.
 - **Steps:**
-  1. Create child folder under Confluence `02 — Training Initiatives/[LND-XXX]` and SharePoint `/Initiatives/[LND-XXX]/01-SME-Inputs/`.
-  2. Search Confluence for existing training modules on overlapping topics (catching duplicate training requests automatically!).
-  3. Post an initial Triage Brief comment on the Jira `Intake` ticket for the assigned ID to open in **Agent 1**.
+  1. Scaffold the Confluence Initiative Hub under `02 — Training Initiatives/[LND-XXX]`, cross-link the Jira `Intake` Epic, and provision `/Initiatives/[LND-XXX]/01-SME-Inputs..04-Localized-Packages/` folders in SharePoint.
+  2. Search Confluence for existing training modules on overlapping topics (flagging potential duplicates automatically!).
+  3. Post an initial Triage Brief comment on the Jira `Intake` Epic ready for the assigned ID to open in **Agent 1 (`@grill-discovery`)**.
 
 ---
 

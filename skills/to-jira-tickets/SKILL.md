@@ -25,7 +25,7 @@ Your job is to convert an approved **Confluence Learning Design Specification (L
 
 Consult `references/ticket-dependency-rules.md` and construct the hierarchy as follows:
 
-1. **Parent Epic** (tracks `1. Intake` → `2. Discovery & Spec`; create if not already created at intake): `[Initiative Shortcode] <Initiative Title>`, linking directly to the Confluence LDS and SharePoint root folder. Do **not** create a separate `modality:spec` Story; the Parent Epic itself holds the LDS approval gate before `DEL-01..0N` Stories fan out into `3. Ready for Build`.
+1. **Parent Epic** (tracks `1. Intake` → `2. Discovery & Spec`; typically minted at intake in Agent 1 via `@init-project`—fetch and update the existing `[LND-XXX]` Epic with the approved Confluence LDS URL, or create it only if missing): `[Initiative Title]`, linking directly to the Confluence Initiative Hub, Confluence LDS, and SharePoint root folder. Do **not** create a separate `modality:spec` Story; the Parent Epic itself holds the LDS approval gate before `DEL-01..0N` Stories fan out into `3. Ready for Build`.
 2. **One English Lead Deliverable Story per `DEL-*` in the LDS (`lang:lead-en`):**
    - Summary format: `[DEL-XX][Rise|Synthesia|WalkMe|Workshop|JobAid] <Deliverable Title> (Lead EN)`
    - Modality label: `modality:rise`, `modality:synthesia`, `modality:walkme`, `modality:workshop`, or `modality:job-aid`.

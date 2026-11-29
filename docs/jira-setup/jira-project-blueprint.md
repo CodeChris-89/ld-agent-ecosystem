@@ -12,7 +12,7 @@ In Matt Pocock’s `/to-tickets` workflow, tickets are **self-contained, agent-r
 
 | Issue Type | L&D Scope | Example Summary |
 | :--- | :--- | :--- |
-| **Epic** | One Training Initiative / Blended Module Program (1:1 with a Confluence LDS; tracks `1. Intake` → `2. Discovery & Spec`) | `[CRM-2026] Opportunity & CPQ Rollout Enablement` |
+| **Epic** | One Training Initiative / Blended Module Program (minted at intake via `@init-project` in Agent 1, 1:1 with a Confluence Initiative Hub & LDS; tracks `1. Intake` → `2. Discovery & Spec`) | `Opportunity & CPQ Rollout Enablement` |
 | **Story** | One distinct, reviewable deliverable created once the LDS is approved (Rise Module, Synthesia Video, WalkMe Flow, Workshop Kit, or Localization Pack) | `[DEL-02][Rise] Mastering CPQ Judgment & Exceptions (Lead EN)` |
 | **Sub-task** | Atomic human or production step inside a Story (SME Sign-Off, Screen Capture, LMS SCORM Upload, WalkMe Staging QA) | `SME Review & Sign-Off in Review 360` |
 
@@ -30,8 +30,8 @@ Configure 8 clean columns/statuses so both English Lead production and per-proje
 
 | Status | Entry Criteria | Exit Criteria (Definition of Ready / Done) |
 | :--- | :--- | :--- |
-| **1. Intake** | Raw stakeholder request logged on the **Parent Epic (`[LND-XXX]`)**. | Assigned to an ID to run `@grill-discovery` in Agent 1. |
-| **2. Discovery & Spec** | `@grill-discovery` / `@to-sme-questionnaire` active on the Parent Epic. | Confluence **LDS** approved by Sponsor + Lead SME (with per-project target languages, UI posture, and formality registers locked); `@to-jira-tickets` executed in Agent 2 to fan out `DEL-01..0N` Stories into `3. Ready for Build`. |
+| **1. Intake** | Raw stakeholder request initialized via `@init-project` in **Agent 1** (checking Confluence/Jira for overlapping modules, minting the **Parent Epic (`[LND-XXX]`)**, and scaffolding the Confluence `[LND-XXX] <Initiative Title>` hub page)—or logged directly in Jira and backfilled via `@init-project`. | Assigned to an ID to run `@grill-discovery` in Agent 1 (or moved immediately to `2. Discovery & Spec` when kicking off discovery in the same Agent 1 chat). |
+| **2. Discovery & Spec** | `@grill-discovery` / `@to-sme-questionnaire` active on the Parent Epic (`[LND-XXX]`). | Confluence **LDS** approved by Sponsor + Lead SME (with per-project target languages, UI posture, and formality registers locked); `@to-jira-tickets` executed in Agent 2 to fan out `DEL-01..0N` Stories into `3. Ready for Build`. |
 | **3. Ready for Build** | Deliverable Story links to approved Confluence LDS + Glossary; all upstream `is blocked by` issues resolved. | Picked up in **Agent 3 (Multimodal Content Studio)** (1 fresh chat per Story). |
 | **4. In Authoring** | Storyboard + Tool Execution Pack drafted in Confluence (and downloaded for SharePoint `/02-Authoring-Packs/`); fresh-context `@qa-review` run in **Agent 4**. If `@qa-review` flags `Blockers`, remediate them in Agent 3/Canvas first before building in Rise/Synthesia/WalkMe/M365 or sending to SMEs. | `@qa-review` passed (`Verdict: Ready for SME Review`, zero Blockers, label `qa-passed` added) and built asset ready for SME inspection. |
 | **5. QA & SME Review** | `@qa-review` passed (`qa-passed`); SME/Stakeholder reviewing in Confluence / Review 360 / Staging. | Zero open factual or pedagogical blockers; SME sign-off recorded on ticket. |

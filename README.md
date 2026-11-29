@@ -2,7 +2,7 @@
 
 A spec-driven Instructional Design and Training Operations ecosystem inspired by Matt Pocock’s `mattpocock/skills` spine (`setup` → `grill` → `to-spec` → `to-tickets` → `implement` → `review` → `retro`), engineered specifically for:
 
-- **Control Plane:** Langdock Browser (4 Specialized Agents + 15 Modular `SKILL.md` Bundles + Live Canvas Interactive Prototyping)
+- **Control Plane:** Langdock Browser (4 Specialized Agents + 16 Modular `SKILL.md` Bundles + Live Canvas Interactive Prototyping)
 - **Spec & Domain Memory:** Confluence (Learning Design Specs, Multilingual Glossaries, Decision Records, Storyboards + Appendix Canonical HTML Assets)
 - **Backlog & Dependency Engine:** Jira (Epics → Modality Stories → Lead-Language Sign-Off Gate → Per-Project Localization Fan-Out)
 - **Source & Office Assets:** SharePoint + Microsoft 365 Copilot (SME source docs, Teams transcripts, corporate `.pptx`/`.docx` last-mile generation, hosted `.html` Job Aids)
@@ -44,6 +44,7 @@ ld-agent-ecosystem/
 ├── skills/                           # Modular Langdock Skills (SKILL.md + supporting references/)
 │   ├── pedagogy-and-brand-voice/
 │   ├── domain-glossary-adr/
+│   ├── init-project/
 │   ├── grill-discovery/
 │   ├── to-sme-questionnaire/
 │   ├── to-learning-spec/

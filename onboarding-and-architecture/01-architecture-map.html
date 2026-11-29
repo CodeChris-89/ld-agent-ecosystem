@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>L&amp;D Agent Ecosystem — Visual Architecture Map</title>
-  <meta name="description" content="Visual interactive architecture overview of the spec-driven L&D ecosystem: 4 Langdock Agents, Confluence & Jira shared memory, 4 authoring modalities, English Lead-Lock gate, and 14 modular skills." />
+  <meta name="description" content="Visual interactive architecture overview of the spec-driven L&D ecosystem: 4 Langdock Agents, Confluence & Jira shared memory, 5 authoring modalities, English Lead-Lock gate, and 16 modular skills." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -1215,7 +1215,7 @@
           8-Stage Flow <span class="count-pill">8</span>
         </button>
         <button id="tab-skills" class="view-tab" data-view="skills" type="button">
-          Skill Directory <span class="count-pill">14</span>
+          Skill Directory <span class="count-pill">16</span>
         </button>
       </nav>
 
@@ -1400,9 +1400,10 @@
                     </div>
                     <div>
                       <h3 class="node-title">Strategist &amp; Spec</h3>
-                      <p class="node-essence">Grills the ask, distills SME gaps &amp; locks the LDS</p>
+                      <p class="node-essence">Inits project, grills ask, distills SME gaps &amp; locks LDS</p>
                     </div>
                     <div class="node-foot">
+                      <span class="micro-tag">@init</span>
                       <span class="micro-tag">@grill</span>
                       <span class="micro-tag">@to-spec</span>
                       <span class="micro-tag">+4</span>
@@ -1552,15 +1553,15 @@
         </div>
       </section>
 
-      <!-- VIEW 3: 14 MODULAR SKILLS DIRECTORY -->
-      <section id="view-skills" class="view-pane" aria-label="14 Modular Langdock Skills">
+      <!-- VIEW 3: 16 MODULAR SKILLS DIRECTORY -->
+      <section id="view-skills" class="view-pane" aria-label="16 Modular Langdock Skills">
         <div class="skills-board">
           <div class="skills-toolbar">
             <div>
-              <strong style="font-size:15px;">14 Uploadable Langdock Skill Bundles</strong>
+              <strong style="font-size:15px;">16 Uploadable Langdock Skill Bundles</strong>
               <span style="font-size:12.5px;color:var(--ink-muted);margin-left:8px;">Packaged in <code>dist/skills/*.zip</code> with bundled <code>references/</code> rubrics</span>
             </div>
-            <input id="skill-search-input" class="search-box" type="search" placeholder="Search @skill, modality, or trigger..." aria-label="Filter 14 skills" />
+            <input id="skill-search-input" class="search-box" type="search" placeholder="Search @skill, modality, or trigger..." aria-label="Filter 16 skills" />
           </div>
           <div class="skill-groups" id="skill-groups"></div>
         </div>
@@ -1575,16 +1576,16 @@
     const DATA = {
       stages: [
         {
-          id: "stage-1", step: "01", phase: "discovery", title: "Intake & SME Docs", owner: "Agent 01",
-          io: "SME files → Pre-read baseline",
-          summary: "Stakeholder ask lands on a Jira Parent Epic (`[LND-XXX]`) while raw SME decks, SOPs, or Teams transcripts drop into SharePoint `/01-SME-Inputs/`.",
-          agents: ["agent-1"], skills: ["grill-discovery", "pedagogy-and-brand-voice"], systems: ["sys-sharepoint", "sys-jira", "sys-confluence"],
+          id: "stage-1", step: "01", phase: "discovery", title: "Project Init & SME Docs", owner: "Agent 01",
+          io: "Intake → [LND-XXX] Epic + Hub",
+          summary: "Agent 01 runs `@init-project` to check Confluence/Jira for overlapping training, mints the canonical Jira Parent Epic (`[LND-XXX]`), scaffolds the Confluence Initiative Hub, and pre-reads SME files.",
+          agents: ["agent-1"], skills: ["init-project", "grill-discovery", "pedagogy-and-brand-voice"], systems: ["sys-sharepoint", "sys-jira", "sys-confluence"],
           rules: [
-            "Never jump straight from raw SME slides into storyboarding.",
-            "Check Confluence first for overlapping existing modules.",
-            "Pre-read SharePoint or uploaded files before asking questions."
+            "Check Confluence & Jira first for overlapping existing initiatives.",
+            "Mint `[LND-XXX]` Parent Epic + Confluence Hub (`02 — Training Initiatives`) via Two-Step Commit.",
+            "Pre-read SharePoint or uploaded files before asking discovery questions."
           ],
-          prompt: "Grill me on a new stakeholder training request — read the SME files in SharePoint /Initiatives/[LND-101]/01-SME-Inputs/ (or attached here) first."
+          prompt: "Initialize a new training project (@init-project) from this stakeholder ask — check overlaps, mint [LND-XXX] + Confluence hub, then kick off @grill-discovery."
         },
         {
           id: "stage-2", step: "02", phase: "discovery", title: "Grill & SME Gap Brief", owner: "Agent 01",
@@ -1670,16 +1671,16 @@
         {
           id: "agent-1", badge: "Agent 01", tone: "tone-teal", phase: "discovery",
           name: "L&D Strategist & Spec Architect",
-          summary: "Runs frontier needs-analysis grilling, distills SME docs into 15-minute gap briefs, settles modality + language scope, and publishes Confluence LDS blueprints.",
-          skills: ["grill-discovery", "to-sme-questionnaire", "to-learning-spec", "domain-glossary-adr", "pedagogy-and-brand-voice", "ld-status-and-handoff"],
+          summary: "Initializes new initiatives across Jira & Confluence (`@init-project`), runs frontier needs-analysis grilling, distills SME docs into 15-minute gap briefs, and publishes Confluence LDS blueprints.",
+          skills: ["init-project", "grill-discovery", "to-sme-questionnaire", "to-learning-spec", "domain-glossary-adr", "pedagogy-and-brand-voice", "ld-status-and-handoff"],
           systems: ["sys-confluence", "sys-sharepoint", "sys-jira"],
           rules: [
-            "Confluence: Read & Write Pages (Two-Step Canvas Preview)",
-            "SharePoint / M365: Read raw SME slides, SOPs & transcripts",
-            "Jira: Read intake Epic + post handoff comments"
+            "Confluence: Read & Write Initiative Hub, Briefs & LDS Pages (Two-Step Preview)",
+            "Jira: Mint/Update Parent Epic `[LND-XXX]` (`@init-project`) + handoff comments",
+            "SharePoint / M365: Read raw SME slides, SOPs & transcripts"
           ],
           file: "agents/01-learning-strategist-and-spec-architect.md",
-          prompt: "Grill me on a new stakeholder training request — here is what they asked for and where the SME slides live:"
+          prompt: "Initialize a new training project (@init-project) from this stakeholder request — check overlaps, mint our [LND-XXX] Epic & Confluence hub, then grill me:"
         },
         {
           id: "agent-2", badge: "Agent 02", tone: "tone-slate", phase: "backlog",
@@ -1699,7 +1700,7 @@
           id: "agent-3", badge: "Agent 03", tone: "tone-clay", phase: "build",
           name: "L&D Multimodal Content Studio",
           summary: "Executes one Jira Story per fresh chat to produce paired outputs: a reviewable Confluence Storyboard plus a downloadable Tool-Native Execution Pack.",
-          skills: ["implement-rise", "implement-synthesia", "implement-walkme", "implement-workshop", "pedagogy-and-brand-voice", "ld-status-and-handoff"],
+          skills: ["implement-rise", "interactive-code-and-visuals", "implement-synthesia", "implement-walkme", "implement-workshop", "pedagogy-and-brand-voice", "ld-status-and-handoff"],
           systems: ["sys-confluence", "sys-jira", "sys-sharepoint", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
           rules: [
             "Run 1 Jira Story per fresh chat to keep context razor-sharp",
@@ -1726,6 +1727,14 @@
       ],
 
       skills: [
+        {
+          id: "init-project", phase: "discovery", group: "1. Discovery & Spec (Agent 01)", name: "Initialize Training Project",
+          pocock: "/setup (Project)", agents: ["agent-1"],
+          summary: "Checks Confluence & Jira for overlapping modules, mints the canonical `[LND-XXX]` Jira Parent Epic, and scaffolds the cross-linked Confluence Initiative Hub.",
+          rules: ["Catches duplicate training asks before discovery", "Mints only Parent Epic; Story fan-out stays in Agent 02"],
+          file: "skills/init-project/SKILL.md (+ references/initiative-hub-and-epic-templates.md)",
+          prompt: "Initialize a new training project (@init-project) from this stakeholder ask and kick off @grill-discovery:"
+        },
         {
           id: "grill-discovery", phase: "discovery", group: "1. Discovery & Spec (Agent 01)", name: "Grill Discovery & Needs Analysis",
           pocock: "/grill-with-docs", agents: ["agent-1"],
@@ -1785,10 +1794,18 @@
         {
           id: "implement-rise", phase: "build", group: "3. Multimodal Studio (Agent 03)", name: "Implement Articulate Rise 360",
           pocock: "/implement (Rise)", agents: ["agent-3"],
-          summary: "Drafts the Confluence Block Storyboard and exports a stripped `[JIRA]-Rise-Magic-Import.docx` + inline Rise AI prompts.",
+          summary: "Drafts the Confluence Block Storyboard and exports a stripped `[JIRA]-Rise-Magic-Import.docx` + custom `.html` Code Blocks + inline Rise AI prompts.",
           rules: ["Strips `[BO-*]` and reviewer tags from Magic-Import `.docx`", "Enforces interactive block variety & tab char caps (`<=28c`)"],
           file: "skills/implement-rise/SKILL.md (+ references/rise-block-and-magic-import-guide.md)",
           prompt: "Execute Jira Story [LND-103] (Rise 360 Lead EN): build the Confluence Storyboard and stripped Magic-Import .docx."
+        },
+        {
+          id: "interactive-code-and-visuals", phase: "build", group: "3. Multimodal Studio (Agent 03)", name: "Interactive Code Blocks & Job Aids",
+          pocock: "/implement (HTML/SVG)", agents: ["agent-3"],
+          summary: "Builds zero-CDN playable HTML simulations, SVG visual explainers, Rise `Code` Blocks, and `@media print` Interactive Job Aids (`COPY`-isolated for i18n).",
+          rules: ["100% of learner/ARIA strings isolated in top-of-file `COPY` JSON", "Supports ad-hoc Sandbox Prototype Mode in Canvas"],
+          file: "skills/interactive-code-and-visuals/SKILL.md (+ references/)",
+          prompt: "Sandbox Prototype: build a playable Spot-the-Risk HTML Code Block in Canvas from these SME rules."
         },
         {
           id: "implement-synthesia", phase: "build", group: "3. Multimodal Studio (Agent 03)", name: "Implement Synthesia Video Pack",
@@ -1929,7 +1946,8 @@
         { id: "w-a3-conf", from: "node-agent-3", to: "node-sys-confluence", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.78 },
         { id: "w-a4-conf", from: "node-agent-4", to: "node-sys-confluence", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.92 },
 
-        { id: "w-a2-jira", from: "node-agent-2", to: "node-sys-jira", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.22 },
+        { id: "w-a1-jira", from: "node-agent-1", to: "node-sys-jira", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.1 },
+        { id: "w-a2-jira", from: "node-agent-2", to: "node-sys-jira", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.28 },
         { id: "w-a3-jira", from: "node-agent-3", to: "node-sys-jira", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.48 },
         { id: "w-a4-jira", from: "node-agent-4", to: "node-sys-jira", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.72 },
         { id: "w-gate-jira", from: "node-stage-7", to: "node-sys-jira", fromSide: "bottom", toSide: "top", style: "gate", toRatio: 0.9 }
@@ -1938,11 +1956,11 @@
       /* 6-Beat Guided Flow Simulation */
       simBeats: [
         {
-          tag: "BEAT 1 / 6 · INTAKE & GRILL",
-          text: "SME decks in SharePoint feed Agent 01, which grills the request in short rounds before any slides are written.",
+          tag: "BEAT 1 / 6 · PROJECT INIT & GRILL",
+          text: "Agent 01 runs @init-project to mint the [LND-XXX] Jira Epic + Confluence Hub, then grills SME inputs in short rounds.",
           focus: { type: "agent", id: "agent-1" },
-          nodes: ["node-sys-sharepoint", "node-agent-1"],
-          wires: ["w-sp-a1"]
+          nodes: ["node-sys-sharepoint", "node-agent-1", "node-sys-jira", "node-sys-confluence"],
+          wires: ["w-sp-a1", "w-a1-jira", "w-a1-conf"]
         },
         {
           tag: "BEAT 2 / 6 · LOCK SHARED SPEC",

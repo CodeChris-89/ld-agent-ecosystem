@@ -22,7 +22,7 @@ LND (Learning & Development Hub)
 │   └── Learning Design Decision Log (LD-ADRs)   <-- Cross-initiative architectural trade-offs
 │
 └── 02 — Training Initiatives
-    └── [INIT-KEY] Initiative Name (e.g., "[LND-101] CRM Opportunity Pipeline Rollout")
+    └── [INIT-KEY] Initiative Name (e.g., "[LND-101] CRM Opportunity Pipeline Rollout") <-- Scaffolded by @init-project
         ├── [LND-101] Learning Design Specification (LDS) — CRM Opportunity Pipeline <-- Produced by @to-learning-spec
         ├── [LND-101] SME Discovery & Gap Brief — CRM Opportunity Pipeline           <-- Produced by @to-sme-questionnaire
         ├── [LND-102] Executive Why & Process Overview — Synthesia Script            <-- Produced by @implement-synthesia
@@ -33,7 +33,7 @@ LND (Learning & Development Hub)
         └── [LND-106] Mastering CPQ Judgment — Localization Pack (de-DE)             <-- Produced by @localize-pack
 ```
 
-> **Page Naming & Auto-Parent Rule:** Prefix every initiative parent page, spec, storyboard, QA report, and localization pack title with its **Jira Key in brackets** (e.g., `[LND-101] Learning Design Specification (LDS) — <Title>`). Always search and resolve Confluence pages by their **exact `[JIRA-KEY]` title prefix**. When publishing the first Confluence artifact for a new initiative (`[LND-XXX]`), if the initiative parent page (`[LND-XXX] <Initiative Name>`) does not exist yet under `02 — Training Initiatives`, the Agent creates that parent page first before publishing the child page.
+> **Page Naming & Auto-Parent Rule:** Prefix every initiative parent page, spec, storyboard, QA report, and localization pack title with its **Jira Key in brackets** (e.g., `[LND-101] Learning Design Specification (LDS) — <Title>`). Always search and resolve Confluence pages by their **exact `[JIRA-KEY]` title prefix**. At project kickoff, **`@init-project` in Agent 1** mints the Jira Parent Epic (`[LND-XXX]`) and scaffolds the `[LND-XXX] <Initiative Name>` parent page under `02 — Training Initiatives` (cross-linking both). As a safety fallback, if an Agent ever publishes a child artifact when `[LND-XXX] <Initiative Name>` does not exist yet, the Agent creates that parent page first before publishing the child page.
 
 ---
 
