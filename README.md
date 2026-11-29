@@ -27,7 +27,7 @@ ld-agent-ecosystem/
 ├── README.md
 ├── onboarding-and-architecture/      # Team Onboarding & Visual Architecture Suite
 │   ├── 01-architecture-map.html      # Visual 3-plane system map of Agents, Memory, Tools & Skills
-│   └── 03-ecosystem-intro-animation.html # 38-second visual motion explainer for new teammates
+│   └── 03-ecosystem-intro-animation.html # 50-second plain-language overview for non-technical viewers
 ├── scripts/
 │   └── validate_and_package.py       # Validates Langdock SKILL.md limits & builds .zip bundles
 ├── docs/

@@ -3,52 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spec-Driven L&amp;D — 38-Second Visual Explainer</title>
-  <meta name="description" content="Engaging 38-second visual motion explainer showing how our spec-driven L&D Agent Ecosystem eliminates rework across Langdock, Confluence, Jira, and 4 authoring modalities." />
+  <title>Training, Built Smarter</title>
+  <meta name="description" content="A 50-second plain-language overview of how four AI assistants help learning content designers plan, build, check and translate training with less rework." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-canvas: hsl(40, 27%, 95%);
-      --bg-warmth: radial-gradient(ellipse 85% 55% at 20% 10%, hsla(38, 42%, 89%, 0.75), transparent 65%),
-                   radial-gradient(ellipse 70% 55% at 82% 90%, hsla(168, 28%, 88%, 0.5), transparent 60%);
       --bg-stage: hsl(42, 33%, 98.5%);
       --bg-card: #ffffff;
       --bg-recessed: hsl(38, 20%, 91%);
       --ink: hsl(198, 28%, 12%);
-      --ink-mid: hsl(198, 14%, 35%);
-      --ink-muted: hsl(198, 10%, 48%);
+      --ink-mid: hsl(198, 14%, 33%);
+      --ink-muted: hsl(198, 10%, 45%);
       --border: hsl(37, 18%, 83%);
       --border-strong: hsl(36, 16%, 70%);
-
       --teal: hsl(168, 63%, 25%);
       --teal-soft: hsl(168, 42%, 92%);
       --slate: hsl(205, 45%, 30%);
       --slate-soft: hsl(205, 44%, 92%);
-      --clay: hsl(17, 62%, 43%);
+      --clay: hsl(17, 62%, 40%);
       --clay-soft: hsl(17, 58%, 93%);
-      --amber: hsl(36, 78%, 34%);
+      --amber: hsl(36, 78%, 32%);
       --amber-soft: hsl(36, 68%, 91%);
-
-      --wire-muted: hsl(36, 16%, 75%);
+      --on-accent: #ffffff;
       --shadow-stage: 0 20px 50px hsla(198, 28%, 12%, 0.09), 0 2px 8px hsla(198, 28%, 12%, 0.04);
       --shadow-card: 0 6px 18px hsla(198, 28%, 12%, 0.06), 0 1px 3px hsla(198, 28%, 12%, 0.04);
     }
 
-    [data-theme="dark"] {
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-canvas: hsl(200, 22%, 8%);
+        --bg-stage: hsl(200, 19%, 11.5%);
+        --bg-card: hsl(200, 18%, 15%);
+        --bg-recessed: hsl(200, 20%, 9.5%);
+        --ink: hsl(195, 22%, 94%);
+        --ink-mid: hsl(197, 14%, 74%);
+        --ink-muted: hsl(198, 11%, 58%);
+        --border: hsl(200, 16%, 21%);
+        --border-strong: hsl(200, 15%, 32%);
+        --teal: hsl(166, 54%, 52%);
+        --teal-soft: hsla(166, 54%, 52%, 0.15);
+        --slate: hsl(204, 62%, 66%);
+        --slate-soft: hsla(204, 62%, 66%, 0.15);
+        --clay: hsl(17, 74%, 64%);
+        --clay-soft: hsla(17, 74%, 64%, 0.15);
+        --amber: hsl(38, 82%, 60%);
+        --amber-soft: hsla(38, 82%, 60%, 0.16);
+        --on-accent: hsl(200, 22%, 8%);
+        --shadow-stage: 0 24px 56px hsla(0, 0%, 0%, 0.48);
+        --shadow-card: 0 8px 22px hsla(0, 0%, 0%, 0.34);
+      }
+    }
+
+    :root[data-theme="dark"] {
       --bg-canvas: hsl(200, 22%, 8%);
-      --bg-warmth: radial-gradient(ellipse 85% 55% at 20% 10%, hsla(198, 26%, 14%, 0.8), transparent 65%),
-                   radial-gradient(ellipse 70% 55% at 82% 90%, hsla(168, 30%, 13%, 0.45), transparent 60%);
       --bg-stage: hsl(200, 19%, 11.5%);
       --bg-card: hsl(200, 18%, 15%);
       --bg-recessed: hsl(200, 20%, 9.5%);
       --ink: hsl(195, 22%, 94%);
-      --ink-mid: hsl(197, 14%, 72%);
-      --ink-muted: hsl(198, 11%, 54%);
+      --ink-mid: hsl(197, 14%, 74%);
+      --ink-muted: hsl(198, 11%, 58%);
       --border: hsl(200, 16%, 21%);
       --border-strong: hsl(200, 15%, 32%);
-
       --teal: hsl(166, 54%, 52%);
       --teal-soft: hsla(166, 54%, 52%, 0.15);
       --slate: hsl(204, 62%, 66%);
@@ -57,856 +75,275 @@
       --clay-soft: hsla(17, 74%, 64%, 0.15);
       --amber: hsl(38, 82%, 60%);
       --amber-soft: hsla(38, 82%, 60%, 0.16);
-
-      --wire-muted: hsl(200, 15%, 28%);
+      --on-accent: hsl(200, 22%, 8%);
       --shadow-stage: 0 24px 56px hsla(0, 0%, 0%, 0.48);
       --shadow-card: 0 8px 22px hsla(0, 0%, 0%, 0.34);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background-color: var(--bg-canvas);
-      background-image: var(--bg-warmth);
+      background: var(--bg-canvas);
       color: var(--ink);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      padding: 20px;
+      align-items: center;
+      padding: 20px 16px;
       -webkit-font-smoothing: antialiased;
     }
 
-    .mono {
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
+    .player-wrap { width: 100%; max-width: 1020px; }
 
-    .player-wrap {
-      width: 100%;
-      max-width: 1020px;
-    }
+    .ico { width: 20px; height: 20px; display: block; }
+    .ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* Minimal Top Bar */
+    /* Top bar */
     .top-chrome {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px;
     }
-
     .top-chrome h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 9px;
+      margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 9px;
     }
-
     .brand-dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: var(--teal-soft);
-      color: var(--teal);
-      display: grid;
-      place-items: center;
+      width: 28px; height: 28px; border-radius: 8px; background: var(--teal-soft); color: var(--teal);
+      display: grid; place-items: center;
     }
-
-    .chrome-btns {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .brand-dot .ico { width: 16px; height: 16px; }
+    .chrome-btns { display: flex; flex-wrap: wrap; gap: 8px; }
     .ui-btn {
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--ink);
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--ink); cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
+    .ui-btn:hover { border-color: var(--border-strong); }
 
-    .ui-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-stage);
-    }
-
-    /* Main Stage Frame */
+    /* Stage */
     .stage-card {
-      position: relative;
-      background: var(--bg-stage);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: var(--shadow-stage);
-      overflow: hidden;
-      min-height: 520px;
-      display: flex;
-      flex-direction: column;
+      background: var(--bg-stage); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow-stage); overflow: hidden; display: flex; flex-direction: column;
     }
 
-    /* Segmented Story-Reel Progress Header */
-    .reel-bars {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      padding: 16px 24px 10px;
-      z-index: 10;
-    }
-
-    .reel-seg {
-      background: transparent;
-      border: none;
-      padding: 0;
-      text-align: left;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .reel-track {
-      height: 4px;
-      width: 100%;
-      background: var(--bg-recessed);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 6px;
-    }
-
-    .reel-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--teal);
-      border-radius: 99px;
-      transition: width 0.08s linear;
-    }
-
-    .reel-seg[data-scene="0"] .reel-fill {
-      background: var(--clay);
-    }
-
+    .reel-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 16px 24px 6px; }
+    .reel-seg { background: none; border: 0; padding: 4px 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+    .reel-track { height: 4px; background: var(--bg-recessed); border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+    .reel-fill { height: 100%; width: 0; background: var(--teal); border-radius: 99px; }
+    .reel-seg[data-scene="0"] .reel-fill { background: var(--clay); }
     .reel-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: color 0.15s ease;
+      font-size: 11px; font-weight: 700; color: var(--ink-muted); display: block;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .reel-seg.active .reel-label { color: var(--ink); }
 
-    .reel-seg.active .reel-label {
-      color: var(--ink);
-    }
-
-    /* Viewport & Scenes */
-    .scenes-stage {
-      position: relative;
-      flex: 1;
-      min-height: 410px;
-    }
-
+    /* Scenes stack in one grid cell so the stage grows to the tallest scene */
+    .scenes-stage { display: grid; }
     .scene {
-      position: absolute;
-      inset: 0;
-      padding: 12px 28px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.985) translateY(8px);
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      grid-area: 1 / 1;
+      padding: 14px 28px 22px;
+      display: flex; flex-direction: column; gap: 14px;
+      min-height: 440px;
+      opacity: 0; visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.42s;
     }
-
     .scene.active {
-      opacity: 1;
-      pointer-events: auto;
-      transform: scale(1) translateY(0);
+      opacity: 1; visibility: visible; transform: none;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
     }
 
-    .scene-title-block {
-      text-align: center;
-      max-width: 680px;
-      margin: 4px auto 0;
+    .scene-head { text-align: center; max-width: 700px; margin: 0 auto; }
+    .step-kicker {
+      display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--teal); background: var(--teal-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
     }
-
+    .step-kicker.clay { color: var(--clay); background: var(--clay-soft); }
     .scene-headline {
-      margin: 0 0 5px;
-      font-size: clamp(23px, 3vw, 31px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--ink);
-    }
-
-    .scene-sub {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--ink-mid);
-      font-weight: 500;
-    }
-
-    .visual-canvas {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      padding: 8px 0;
-    }
-
-    /* Choreographed Primitives & SVG Bridges */
-    .cue-pop {
-      opacity: 0;
-      transform: translateY(10px) scale(0.94);
-      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .cue-pop.in {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .svg-bridge {
-      display: block;
-      overflow: visible;
-      flex-shrink: 0;
-    }
-
-    .bridge-stroke {
-      fill: none;
-      stroke: var(--wire-muted);
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-dasharray: 220;
-      stroke-dashoffset: 220;
-      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
-    }
-
-    .bridge-stroke.in {
-      stroke-dashoffset: 0;
-    }
-
-    .bridge-stroke.teal.in {
-      stroke: var(--teal);
-    }
-
-    .bridge-stroke.slate.in {
-      stroke: var(--slate);
-    }
-
-    .bridge-stroke.clay.in {
-      stroke: var(--clay);
-    }
-
-    .bridge-stroke.amber-dash.in {
-      stroke: var(--amber);
-      stroke-dasharray: 5 5;
-      animation: pulseDash 0.8s linear infinite;
-    }
-
-    .bridge-stroke.shockwave {
-      stroke: var(--clay) !important;
-      stroke-width: 2.4;
-      stroke-dasharray: 6 5;
-      animation: pulseDash 0.55s linear infinite;
-    }
-
-    @keyframes pulseDash {
-      to { stroke-dashoffset: -22; }
-    }
-
-    @media (max-width: 780px) {
-      .svg-bridge {
-        display: none;
-      }
-    }
-
-    /* ==========================================
-       SCENE 1: THE TRAP
-       ========================================== */
-    .trap-diagram {
-      width: 100%;
-      max-width: 860px;
-      display: grid;
-      grid-template-columns: 155px 46px 190px 58px 205px;
-      justify-content: center;
-      align-items: center;
-      gap: 4px;
-    }
-
-    @media (max-width: 780px) {
-      .trap-diagram {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-    }
-
-    .v-node {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 14px 14px;
-      box-shadow: var(--shadow-card);
-      text-align: center;
-      position: relative;
-    }
-
-    .v-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      margin: 0 auto 8px;
-      display: grid;
-      place-items: center;
-    }
-
-    .v-label {
-      font-size: 13.5px;
-      font-weight: 800;
-      display: block;
-      color: var(--ink);
-    }
-
-    .v-tag {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      display: block;
-      margin-top: 2px;
-    }
-
-    .draft-target-wrap {
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
-
-    .draft-stack {
-      width: 100%;
-      transition: border-color 0.25s ease, background 0.25s ease;
-    }
-
-    .draft-stack.broken {
-      border-color: var(--clay);
-      background: var(--clay-soft);
-      animation: cardShake 0.42s ease;
-    }
-
-    @keyframes cardShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px) rotate(-1.5deg); }
-      45% { transform: translateX(6px) rotate(1.5deg); }
-      70% { transform: translateX(-4px); }
-    }
-
-    .sme-stamp {
-      position: absolute;
-      top: -12px;
-      right: -10px;
-      background: var(--clay);
-      color: #ffffff;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 6px;
-      box-shadow: 0 6px 16px hsla(17, 62%, 35%, 0.35);
-      opacity: 0;
-      transform: scale(1.45) rotate(8deg);
-      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 3;
-    }
-
-    .sme-stamp.in {
-      opacity: 1;
-      transform: scale(1) rotate(-5deg);
-    }
-
-    .rework-locales {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .rework-pill {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      transition: all 0.28s ease;
-    }
-
-    .rework-pill.hit {
-      background: var(--clay-soft);
-      border-color: var(--clay);
-      color: var(--clay);
-      transform: translateX(4px);
-    }
-
-    .impact-pill {
-      margin-top: 18px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: var(--clay-soft);
-      color: var(--clay);
-      border: 1px solid color-mix(in srgb, var(--clay) 35%, var(--border));
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    /* ==========================================
-       SCENE 2: GRILL & LOCK ONE SPEC
-       ========================================== */
-    .grill-flow {
-      width: 100%;
-      max-width: 880px;
-      display: grid;
-      grid-template-columns: 160px 44px 1fr 44px 215px;
-      align-items: center;
-      gap: 4px;
-    }
-
-    @media (max-width: 780px) {
-      .grill-flow {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-    }
-
-    .agent-hub-center {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .checks-trio {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .check-row {
-      background: var(--bg-stage);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .check-row.in {
-      border-color: color-mix(in srgb, var(--teal) 42%, var(--border));
-    }
-
-    .check-tick {
-      color: var(--teal);
-      font-weight: 800;
-    }
-
-    .spec-blueprint {
-      background: var(--teal-soft);
-      border: 1.5px solid var(--teal);
-      border-radius: 14px;
-      padding: 15px;
-      text-align: left;
-      box-shadow: var(--shadow-card);
-    }
-
-    .spec-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 9px;
-    }
-
-    .spec-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 5px;
-      background: var(--bg-card);
-      color: var(--teal);
-    }
-
-    /* ==========================================
-       SCENE 3: SPEC -> GATED JIRA GRAPH
-       ========================================== */
-    .backlog-stage {
-      width: 100%;
-      max-width: 880px;
-      display: grid;
-      grid-template-columns: 155px 52px 215px 44px 1fr;
-      align-items: center;
-      gap: 4px;
-    }
-
-    @media (max-width: 780px) {
-      .backlog-stage {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-    }
-
-    .stories-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .story-pill {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 700;
-      box-shadow: var(--shadow-card);
-    }
-
-    .en-chip {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--slate-soft);
-      color: var(--slate);
-    }
-
-    .gate-shield-zone {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--amber-soft);
-      border: 1.5px dashed var(--amber);
-      border-radius: 14px;
-      padding: 15px;
-    }
-
-    /* ==========================================
-       SCENE 4: PAIRED STUDIO OUTPUTS
-       ========================================== */
-    .studio-stage {
-      width: 100%;
-      max-width: 880px;
-      display: grid;
-      grid-template-columns: 175px 54px 1fr;
-      align-items: center;
-      gap: 6px;
-    }
-
-    @media (max-width: 780px) {
-      .studio-stage {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-    }
-
-    .paired-outputs {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .storyboard-bar {
-      background: var(--teal-soft);
-      border: 1px solid color-mix(in srgb, var(--teal) 45%, var(--border));
-      border-radius: 11px;
-      padding: 11px 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .tool-packs-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 9px;
-    }
-
-    @media (max-width: 680px) {
-      .tool-packs-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .pack-tile {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 11px 9px;
-      text-align: center;
-      box-shadow: var(--shadow-card);
-    }
-
-    .pack-tile strong {
-      display: block;
-      font-size: 12.5px;
-      margin-top: 5px;
-    }
-
-    .pack-tile span {
-      display: block;
-      font-size: 10.5px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    /* ==========================================
-       SCENE 5: QA, UNLOCK & 7 LANGUAGES
-       ========================================== */
-    .unlock-stage {
-      width: 100%;
-      max-width: 880px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .unlock-row {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 40px 96px 48px 1.3fr;
-      align-items: center;
-      gap: 4px;
-    }
-
-    @media (max-width: 780px) {
-      .unlock-row {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-    }
-
-    .qa-scan-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 15px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      transition: border-color 0.3s ease, background 0.3s ease;
-    }
-
-    .qa-scan-card.verified {
-      border-color: var(--teal);
-      background: var(--teal-soft);
-    }
-
-    .scan-beam {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      left: -10%;
-      background: var(--teal);
-      box-shadow: 0 0 14px var(--teal);
-      opacity: 0;
-    }
-
-    .qa-scan-card.scanning .scan-beam {
-      opacity: 1;
-      animation: sweepScan 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    }
-
-    @keyframes sweepScan {
-      0% { left: 0%; opacity: 1; }
-      90% { left: 98%; opacity: 1; }
-      100% { left: 102%; opacity: 0; }
-    }
-
-    .padlock-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .padlock-circle {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: var(--amber-soft);
-      color: var(--amber);
-      border: 2px solid var(--amber);
-      display: grid;
-      place-items: center;
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .padlock-circle.open {
-      background: var(--teal-soft);
-      color: var(--teal);
-      border-color: var(--teal);
-      transform: scale(1.08);
-    }
-
-    #lock-shackle {
-      transform-origin: 17px 11px;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .padlock-circle.open #lock-shackle {
-      transform: translateY(-3px) rotate(26deg);
-    }
-
-    .locales-7-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-    }
-
-    .loc-badge {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 6px;
-      text-align: center;
-      opacity: 0.32;
-      transform: scale(0.92);
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .loc-badge.lit {
-      opacity: 1;
-      transform: scale(1);
-      border-color: var(--teal);
-      background: var(--teal-soft);
-    }
-
-    .loc-badge strong {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      color: var(--teal);
-      display: block;
-    }
-
-    .loc-badge span {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .end-cta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
+      margin: 0 0 6px; font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+    }
+    .scene-sub { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-mid); font-weight: 500; }
+
+    .visual { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+
+    .pop { opacity: 0; transform: translateY(10px) scale(0.96); transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pop.in { opacity: 1; transform: none; }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 14px; box-shadow: var(--shadow-card); position: relative;
+    }
+    .icon-tile {
+      width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 8px;
+      background: var(--bg-recessed); color: var(--ink-mid);
+    }
+    .icon-tile.teal { background: var(--teal-soft); color: var(--teal); }
+    .icon-tile.slate { background: var(--slate-soft); color: var(--slate); }
+    .icon-tile.clay { background: var(--clay-soft); color: var(--clay); }
+    .icon-tile.amber { background: var(--amber-soft); color: var(--amber); }
+    .card-title { display: block; font-size: 14px; font-weight: 800; line-height: 1.3; }
+    .card-note { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 3px; line-height: 1.4; }
+
+    .arrow { color: var(--border-strong); display: grid; place-items: center; }
+    .arrow .ico { width: 22px; height: 22px; }
+
+    .gain {
+      display: flex; align-items: center; gap: 10px; max-width: 640px; margin: 0 auto;
+      background: var(--teal-soft); color: var(--ink); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);
+      border-radius: 12px; padding: 10px 16px; font-size: 14px; font-weight: 600; line-height: 1.4;
+    }
+    .gain b { color: var(--teal); font-weight: 800; white-space: nowrap; }
+    .gain.clay { background: var(--clay-soft); border-color: color-mix(in srgb, var(--clay) 30%, transparent); }
+    .gain.clay b { color: var(--clay); }
+
+    /* Scene 1: the usual way */
+    .usual-flow { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1.15fr; align-items: center; gap: 4px; width: 100%; max-width: 900px; }
+    .usual-flow .card { text-align: center; min-height: 128px; }
+    .usual-flow .icon-tile { margin: 0 auto 8px; }
+    .expert-card.hit { border-color: var(--clay); background: var(--clay-soft); animation: shake 0.42s ease; }
+    @keyframes shake { 0%,100% { transform: none; } 25% { transform: translateX(-5px) rotate(-1deg); } 60% { transform: translateX(5px) rotate(1deg); } }
+    .stamp {
+      position: absolute; top: -12px; right: -8px; background: var(--clay); color: var(--on-accent);
+      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 6px;
+      opacity: 0; transform: scale(1.4) rotate(8deg); transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stamp.in { opacity: 1; transform: rotate(-4deg); }
+    .redo-langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 8px; }
+    .lang-chip {
+      font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 5px;
+      background: var(--bg-recessed); color: var(--ink-mid); transition: background 0.25s ease, color 0.25s ease;
+    }
+    .lang-chip.hit { background: var(--clay); color: var(--on-accent); }
+    .redo-counter { font-size: 14px; font-weight: 700; color: var(--ink-mid); display: flex; align-items: center; gap: 8px; }
+    .redo-counter strong { font-size: 26px; color: var(--clay); min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+
+    /* Scene 2: plan first */
+    .plan-stage { display: grid; grid-template-columns: 1.1fr 40px 1fr; align-items: center; gap: 8px; width: 100%; max-width: 860px; }
+    .chat-col { display: flex; flex-direction: column; gap: 8px; }
+    .who-label { font-size: 12px; font-weight: 800; color: var(--teal); display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .who-label .ico { width: 16px; height: 16px; }
+    .bubble {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px 12px 12px 4px;
+      padding: 9px 13px; font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow-card); max-width: 380px;
+    }
+    .plan-card { border: 1.5px solid var(--teal); }
+    .plan-line { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 7px 0; border-top: 1px dashed var(--border); }
+    .plan-line:first-of-type { border-top: 0; }
+    .plan-line span:first-child { color: var(--ink-muted); font-weight: 600; }
+    .plan-line span:last-child { font-weight: 700; text-align: right; }
+    .approved {
+      margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800;
+      color: var(--on-accent); background: var(--teal); padding: 5px 10px; border-radius: 999px;
+    }
+    .approved .ico { width: 14px; height: 14px; }
+
+    /* Scene 3: organize */
+    .org-stage { display: grid; grid-template-columns: 170px 36px 1fr 36px 210px; align-items: center; gap: 6px; width: 100%; max-width: 900px; }
+    .task-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .task { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+    .task .icon-tile { margin: 0; width: 32px; height: 32px; flex-shrink: 0; }
+    .task .ico { width: 17px; height: 17px; }
+    .task-text { min-width: 0; }
+    .en-chip { font-size: 10.5px; font-weight: 800; color: var(--slate); background: var(--slate-soft); padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 3px; }
+    .wait-card { background: var(--amber-soft); border: 1.5px dashed var(--amber); }
+    .wait-card .card-title { color: var(--ink); }
+
+    /* Scene 4: build */
+    .build-stage { display: grid; grid-template-columns: 180px 36px 1fr; align-items: center; gap: 8px; width: 100%; max-width: 860px; }
+    .outputs { display: flex; flex-direction: column; gap: 10px; }
+    .output-head { display: flex; align-items: center; gap: 10px; }
+    .output-head .icon-tile { margin: 0; flex-shrink: 0; }
+    .tool-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .tool {
+      background: var(--bg-stage); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px;
+      font-size: 12.5px; font-weight: 700; line-height: 1.3;
+    }
+    .tool span { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
+    .style-chip {
+      align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700;
+      color: var(--teal); background: var(--teal-soft); padding: 5px 10px; border-radius: 999px;
+    }
+    .style-chip .ico { width: 14px; height: 14px; }
+
+    /* Scene 5: check & translate */
+    .check-stage { display: grid; grid-template-columns: 1fr 36px 120px 36px 1fr; align-items: center; gap: 6px; width: 100%; max-width: 880px; }
+    .check-row { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700; padding: 7px 0; border-top: 1px dashed var(--border); }
+    .check-row:first-of-type { border-top: 0; }
+    .tick {
+      width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border-strong); flex-shrink: 0;
+      display: grid; place-items: center; color: transparent; transition: all 0.25s ease;
+    }
+    .tick .ico { width: 12px; height: 12px; }
+    .check-row.in .tick { background: var(--teal); border-color: var(--teal); color: var(--on-accent); }
+    .lock-box { text-align: center; }
+    .lock-circle {
+      width: 66px; height: 66px; border-radius: 50%; margin: 0 auto 8px; display: grid; place-items: center;
+      background: var(--amber-soft); color: var(--amber); border: 2px solid var(--amber); transition: all 0.35s ease;
+    }
+    .lock-circle .ico { width: 28px; height: 28px; }
+    .lock-circle.open { background: var(--teal-soft); color: var(--teal); border-color: var(--teal); transform: scale(1.06); }
+    .lock-caption { font-size: 12px; font-weight: 800; color: var(--amber); }
+    .lock-caption.open { color: var(--teal); }
+    .lang-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .lang {
+      display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-card); font-size: 12.5px; font-weight: 700; color: var(--ink-muted);
+      transition: all 0.3s ease;
+    }
+    .lang b { font-size: 11px; padding: 2px 5px; border-radius: 4px; background: var(--bg-recessed); }
+    .lang.lit { color: var(--ink); border-color: var(--teal); }
+    .lang.lit b { background: var(--teal); color: var(--on-accent); }
+
+    /* Scene 6: what you gain */
+    .gain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; max-width: 900px; }
+    .gain-grid .card-title { font-size: 15.5px; }
+    .gain-grid .card-note { font-size: 13px; color: var(--ink-mid); }
+    .promise-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 900px; }
+    .promise { display: flex; gap: 12px; align-items: flex-start; }
+    .promise .icon-tile { margin: 0; flex-shrink: 0; }
+    .end-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .cta-primary {
-      background: var(--teal);
-      color: #ffffff;
-      border: none;
-      border-radius: 9px;
-      padding: 10px 18px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: var(--shadow-card);
+      font-size: 14px; font-weight: 800; text-decoration: none; padding: 10px 18px; border-radius: 9px;
+      background: var(--teal); color: var(--on-accent);
     }
 
-    [data-theme="dark"] .cta-primary {
-      color: hsl(200, 25%, 9%);
-    }
-
-    /* Bottom Player Dock */
+    /* Footer transport */
     .player-footer {
-      padding: 12px 24px 16px;
-      border-top: 1px solid var(--border);
-      background: color-mix(in srgb, var(--bg-card) 75%, var(--bg-stage));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      display: flex; align-items: center; gap: 14px; padding: 12px 24px 16px; border-top: 1px solid var(--border);
     }
-
-    .transport-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .play-toggle {
-      background: var(--ink);
-      color: var(--bg-stage);
-      border: none;
-      border-radius: 8px;
-      padding: 7px 14px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      min-width: 88px;
+      font: inherit; font-size: 13px; font-weight: 800; padding: 7px 14px; border-radius: 8px; border: 0;
+      background: var(--ink); color: var(--bg-stage); cursor: pointer; min-width: 74px;
+    }
+    .time-pill { font-size: 12px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .scrubber-bar { flex: 1; height: 8px; border-radius: 99px; background: var(--bg-recessed); cursor: pointer; position: relative; }
+    .scrubber-prog { height: 100%; width: 0; border-radius: 99px; background: var(--teal); }
+
+    @media (max-width: 800px) {
+      .scene { padding: 12px 16px 18px; }
+      .reel-bars { padding: 14px 16px 4px; gap: 5px; }
+      .reel-label { display: none; }
+      .usual-flow, .plan-stage, .org-stage, .build-stage, .check-stage { grid-template-columns: 1fr; gap: 10px; }
+      .arrow .ico { transform: rotate(90deg); }
+      .usual-flow .card { min-height: 0; }
+      .tool-row { grid-template-columns: 1fr 1fr; }
+      .gain-grid { grid-template-columns: 1fr 1fr; }
+      .promise-row { grid-template-columns: 1fr; }
+      .bubble { max-width: none; }
+      .lock-box { display: flex; align-items: center; gap: 12px; justify-content: center; }
+      .lock-circle { margin: 0; width: 52px; height: 52px; }
+      .player-footer { padding: 12px 16px 14px; }
+    }
+    @media (max-width: 480px) {
+      .gain-grid, .task-grid { grid-template-columns: 1fr; }
+      .top-chrome h1 { font-size: 15px; }
     }
 
-    .time-pill {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    .scrubber-bar {
-      flex: 1;
-      height: 8px;
-      background: var(--bg-recessed);
-      border-radius: 99px;
-      cursor: pointer;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .scrubber-prog {
-      height: 100%;
-      width: 0%;
-      background: var(--teal);
-      border-radius: 99px;
+    @media (prefers-reduced-motion: reduce) {
+      .scene, .pop, .stamp, .lang, .lang-chip, .tick, .lock-circle { transition: none !important; }
+      .expert-card.hit { animation: none; }
     }
   </style>
 </head>
@@ -914,372 +351,252 @@
   <div class="player-wrap">
     <header class="top-chrome">
       <h1>
-        <span class="brand-dot" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-        </span>
-        Spec-Driven L&amp;D — In 38 Seconds
+        <span class="brand-dot" aria-hidden="true"><i class="ico" data-icon="spark"></i></span>
+        Training, built smarter: the 50-second version
       </h1>
       <div class="chrome-btns">
-        <button id="speed-btn" class="ui-btn" type="button">1x</button>
+        <button id="speed-btn" class="ui-btn" type="button" aria-label="Playback speed">1x</button>
         <button id="theme-btn" class="ui-btn" type="button" aria-label="Toggle color theme">Dark</button>
-        <a id="open-map-top" class="ui-btn" href="01-architecture-map.html">Visual Architecture Map &rarr;</a>
+        <a class="ui-btn" href="01-architecture-map.html">See the detailed map &rarr;</a>
       </div>
     </header>
 
-    <main class="stage-card" id="stage-card">
-      <!-- Segmented Story-Reel Chapter Bars -->
-      <nav class="reel-bars" id="reel-bars" aria-label="Explainer chapters">
-        <button class="reel-seg active" data-scene="0" data-jump="0" type="button">
-          <div class="reel-track"><div class="reel-fill"></div></div>
-          <span class="reel-label">01 &middot; The Trap</span>
-        </button>
-        <button class="reel-seg" data-scene="1" data-jump="7.5" type="button">
-          <div class="reel-track"><div class="reel-fill"></div></div>
-          <span class="reel-label">02 &middot; Grill &amp; Spec</span>
-        </button>
-        <button class="reel-seg" data-scene="2" data-jump="15.5" type="button">
-          <div class="reel-track"><div class="reel-fill"></div></div>
-          <span class="reel-label">03 &middot; Gated Backlog</span>
-        </button>
-        <button class="reel-seg" data-scene="3" data-jump="23" type="button">
-          <div class="reel-track"><div class="reel-fill"></div></div>
-          <span class="reel-label">04 &middot; Paired Build</span>
-        </button>
-        <button class="reel-seg" data-scene="4" data-jump="30.5" type="button">
-          <div class="reel-track"><div class="reel-fill"></div></div>
-          <span class="reel-label">05 &middot; Lock &amp; Scale</span>
-        </button>
+    <main class="stage-card">
+      <nav class="reel-bars" id="reel-bars" aria-label="Chapters">
+        <button class="reel-seg active" data-scene="0" type="button"><div class="reel-track"><div class="reel-fill"></div></div><span class="reel-label">The usual way</span></button>
+        <button class="reel-seg" data-scene="1" type="button"><div class="reel-track"><div class="reel-fill"></div></div><span class="reel-label">1 · Plan</span></button>
+        <button class="reel-seg" data-scene="2" type="button"><div class="reel-track"><div class="reel-fill"></div></div><span class="reel-label">2 · Organize</span></button>
+        <button class="reel-seg" data-scene="3" type="button"><div class="reel-track"><div class="reel-fill"></div></div><span class="reel-label">3 · Draft</span></button>
+        <button class="reel-seg" data-scene="4" type="button"><div class="reel-track"><div class="reel-fill"></div></div><span class="reel-label">4 · Check &amp; translate</span></button>
+        <button class="reel-seg" data-scene="5" type="button"><div class="reel-track"><div class="reel-fill"></div></div><span class="reel-label">What you gain</span></button>
       </nav>
 
       <div class="scenes-stage">
-        <!-- ==========================================
-             SCENE 1 (0.0s - 7.5s): THE TRAP
-             ========================================== -->
-        <section class="scene active" id="scene-0" aria-label="Scene 1: Prompting First Multiplies Rework">
-          <div class="scene-title-block">
-            <h2 class="scene-headline">Prompting First Multiplies Rework</h2>
-            <p class="scene-sub">Generating slides in seconds feels fast—until one SME fix breaks five translations.</p>
+
+        <!-- SCENE 0 (0–8s): The usual way -->
+        <section class="scene active" aria-label="The usual way">
+          <div class="scene-head">
+            <span class="step-kicker clay">The usual way</span>
+            <h2 class="scene-headline">Most rework comes from finding out too late</h2>
+            <p class="scene-sub">You build the course, the subject expert spots a problem, and the fix has to be made again in every language.</p>
           </div>
-
-          <div class="visual-canvas">
-            <div class="trap-diagram">
-              <!-- Vague Ask -->
-              <div class="v-node cue-pop" data-cue="0.2">
-                <div class="v-icon" style="background:var(--bg-recessed);color:var(--ink-mid);">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </div>
-                <span class="v-label">Cold Prompt</span>
-                <span class="v-tag">"Build a 30m course"</span>
+          <div class="visual">
+            <div class="usual-flow">
+              <div class="card pop" data-cue="0.3">
+                <div class="icon-tile"><i class="ico" data-icon="inbox"></i></div>
+                <span class="card-title">A training request arrives</span>
+                <span class="card-note">"We need a course on the new process"</span>
               </div>
-
-              <!-- SVG Bridge 1 -->
-              <svg class="svg-bridge" width="46" height="24" viewBox="0 0 46 24" aria-hidden="true">
-                <path class="bridge-stroke" data-cue="0.6" d="M 2 12 L 42 12" />
-              </svg>
-
-              <!-- Middle Draft -->
-              <div class="draft-target-wrap">
-                <div id="trap-draft-card" class="v-node draft-stack cue-pop" data-cue="0.9">
-                  <span id="sme-stamp" class="sme-stamp">&times; Wrong Workflow</span>
-                  <div class="v-icon" style="background:var(--slate-soft);color:var(--slate);">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg>
-                  </div>
-                  <span class="v-label">40 AI Slides</span>
-                  <span class="v-tag">Unverified assumptions</span>
-                </div>
+              <div class="arrow pop" data-cue="0.8" aria-hidden="true"><i class="ico" data-icon="arrow"></i></div>
+              <div class="card pop" data-cue="1.0">
+                <div class="icon-tile slate"><i class="ico" data-icon="pencil"></i></div>
+                <span class="card-title">You build it</span>
+                <span class="card-note">Weeks of work, based on best guesses</span>
               </div>
-
-              <!-- SVG 5-Way Shockwave Fan -->
-              <svg class="svg-bridge" width="58" height="190" viewBox="0 0 58 190" aria-hidden="true">
-                <path class="bridge-stroke trap-fan" data-cue="1.5" d="M 2 95 C 28 95, 28 18, 56 18" />
-                <path class="bridge-stroke trap-fan" data-cue="1.55" d="M 2 95 C 28 95, 28 56, 56 56" />
-                <path class="bridge-stroke trap-fan" data-cue="1.6" d="M 2 95 L 56 95" />
-                <path class="bridge-stroke trap-fan" data-cue="1.65" d="M 2 95 C 28 95, 28 134, 56 134" />
-                <path class="bridge-stroke trap-fan" data-cue="1.7" d="M 2 95 C 28 95, 28 172, 56 172" />
-              </svg>
-
-              <!-- 5 Broken Translations -->
-              <div class="rework-locales cue-pop" data-cue="1.6">
-                <div class="rework-pill" data-hit="3.1"><span class="mono">de-DE</span><span class="hit-label">Drafted</span></div>
-                <div class="rework-pill" data-hit="3.35"><span class="mono">nl-NL</span><span class="hit-label">Drafted</span></div>
-                <div class="rework-pill" data-hit="3.6"><span class="mono">pl-PL</span><span class="hit-label">Drafted</span></div>
-                <div class="rework-pill" data-hit="3.85"><span class="mono">ro-RO</span><span class="hit-label">Drafted</span></div>
-                <div class="rework-pill" data-hit="4.1"><span class="mono">it-IT</span><span class="hit-label">Drafted</span></div>
+              <div class="arrow pop" data-cue="1.6" aria-hidden="true"><i class="ico" data-icon="arrow"></i></div>
+              <div class="card expert-card pop" data-cue="1.8" id="expert-card">
+                <span class="stamp" id="expert-stamp">"That's not how we do it"</span>
+                <div class="icon-tile clay"><i class="ico" data-icon="user"></i></div>
+                <span class="card-title">The expert reviews it</span>
+                <span class="card-note">Key details were missed early on</span>
+              </div>
+              <div class="arrow pop" data-cue="3.0" aria-hidden="true"><i class="ico" data-icon="arrow"></i></div>
+              <div class="card pop" data-cue="3.2">
+                <div class="icon-tile clay"><i class="ico" data-icon="refresh"></i></div>
+                <span class="card-title">Redo it, and every translation</span>
+                <div class="redo-langs">
+                  <span class="lang-chip" data-hit="3.8">German</span>
+                  <span class="lang-chip" data-hit="4.1">Dutch</span>
+                  <span class="lang-chip" data-hit="4.4">Polish</span>
+                  <span class="lang-chip" data-hit="4.7">Romanian</span>
+                  <span class="lang-chip" data-hit="5.0">Italian</span>
+                </div>
               </div>
             </div>
-
-            <div class="impact-pill cue-pop" data-cue="4.8">
-              1 Late SME Change = 5&times; Rework &middot; Flip the Order
-            </div>
+            <div class="redo-counter pop" data-cue="3.6" aria-live="off">One late change, made <strong id="redo-count">1</strong> times over</div>
           </div>
+          <div class="gain clay pop" data-cue="5.8"><b>The fix:</b> agree on the details before anything is built. That is what the next four steps do.</div>
         </section>
 
-        <!-- ==========================================
-             SCENE 2 (7.5s - 15.5s): GRILL & SPEC
-             ========================================== -->
-        <section class="scene" id="scene-1" aria-label="Scene 2: Grill First. Lock One Spec.">
-          <div class="scene-title-block">
-            <h2 class="scene-headline">Grill First. Lock One Shared Spec.</h2>
-            <p class="scene-sub">Agent 01 pre-reads SME files, challenges the format, and locks truth in Confluence.</p>
+        <!-- SCENE 1 (8–16s): Plan -->
+        <section class="scene" aria-label="Step 1: Plan">
+          <div class="scene-head">
+            <span class="step-kicker">Step 1 · Plan</span>
+            <h2 class="scene-headline">Ask the right questions first</h2>
+            <p class="scene-sub">An AI assistant reads the expert's documents, asks the questions you'd otherwise discover late, and writes a short plan.</p>
           </div>
-
-          <div class="visual-canvas">
-            <div class="grill-flow">
-              <!-- Raw Input -->
-              <div class="v-node cue-pop" data-cue="7.7">
-                <div class="v-icon" style="background:var(--teal-soft);color:var(--teal);">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                </div>
-                <span class="v-label">Ask + SME Docs</span>
-                <span class="v-tag">SharePoint pre-read</span>
+          <div class="visual">
+            <div class="plan-stage">
+              <div class="chat-col">
+                <span class="who-label pop" data-cue="8.3"><i class="ico" data-icon="chat"></i>Planning assistant asks</span>
+                <div class="bubble pop" data-cue="8.7">Who is this training for?</div>
+                <div class="bubble pop" data-cue="9.5">What should people do differently afterwards?</div>
+                <div class="bubble pop" data-cue="10.3">Do they need a full course, or would a quick guide do?</div>
+                <div class="bubble pop" data-cue="11.1">Which languages are needed?</div>
               </div>
-
-              <!-- SVG Bridge In -->
-              <svg class="svg-bridge" width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">
-                <path class="bridge-stroke teal" data-cue="8.1" d="M 2 12 L 40 12" />
-              </svg>
-
-              <!-- Agent 01 Grill Hub -->
-              <div class="agent-hub-center cue-pop" data-cue="8.3">
-                <span class="mono" style="font-size:11.5px;font-weight:700;color:var(--teal);">AGENT 01 &middot; @grill-discovery</span>
-                <div class="checks-trio">
-                  <div class="check-row cue-pop" data-cue="9.0">
-                    <span>Real on-the-job behavior?</span>
-                    <span class="check-tick">&check;</span>
-                  </div>
-                  <div class="check-row cue-pop" data-cue="10.1">
-                    <span>WalkMe tip vs. 30m course?</span>
-                    <span class="check-tick">&check;</span>
-                  </div>
-                  <div class="check-row cue-pop" data-cue="11.2">
-                    <span>English Lead + project locales?</span>
-                    <span class="check-tick">&check;</span>
-                  </div>
+              <div class="arrow pop" data-cue="11.8" aria-hidden="true"><i class="ico" data-icon="arrow"></i></div>
+              <div class="card plan-card pop" data-cue="12.0">
+                <div class="icon-tile teal"><i class="ico" data-icon="file"></i></div>
+                <span class="card-title">One-page training plan</span>
+                <div style="margin-top:8px;">
+                  <div class="plan-line"><span>Audience</span><span>New support staff</span></div>
+                  <div class="plan-line"><span>Goal</span><span>Handle refunds correctly</span></div>
+                  <div class="plan-line"><span>Format</span><span>Short course + video</span></div>
+                  <div class="plan-line"><span>Languages</span><span>English, then German &amp; Polish</span></div>
                 </div>
-              </div>
-
-              <!-- SVG Bridge Out -->
-              <svg class="svg-bridge" width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">
-                <path class="bridge-stroke teal" data-cue="12.0" d="M 2 12 L 40 12" />
-              </svg>
-
-              <!-- Locked Confluence Spec -->
-              <div class="spec-blueprint cue-pop" data-cue="12.4">
-                <span class="mono" style="font-size:11px;font-weight:700;color:var(--teal);">CONFLUENCE MEMORY</span>
-                <strong style="display:block;font-size:15px;margin-top:4px;">Learning Design Spec</strong>
-                <span style="font-size:12px;color:var(--ink-mid);display:block;margin-top:3px;">Approved source of truth</span>
-                <div class="spec-tags">
-                  <span class="spec-tag">BO-* Goals</span>
-                  <span class="spec-tag">Glossary</span>
-                  <span class="spec-tag">DNT Terms</span>
-                </div>
+                <span class="approved pop" data-cue="13.2"><i class="ico" data-icon="check"></i>Approved by you and the expert</span>
               </div>
             </div>
           </div>
+          <div class="gain pop" data-cue="13.8"><b>You gain:</b> fewer surprises later, because everyone has agreed what "right" looks like.</div>
         </section>
 
-        <!-- ==========================================
-             SCENE 3 (15.5s - 23.0s): GATED BACKLOG
-             ========================================== -->
-        <section class="scene" id="scene-2" aria-label="Scene 3: One Spec Fans Out Into Gated Stories">
-          <div class="scene-title-block">
-            <h2 class="scene-headline">Stateless Chats. Gated Jira Graph.</h2>
-            <p class="scene-sub">Agent 02 maps self-contained English stories and holds translations behind a hard gate.</p>
+        <!-- SCENE 2 (16–24s): Organize -->
+        <section class="scene" aria-label="Step 2: Organize">
+          <div class="scene-head">
+            <span class="step-kicker">Step 2 · Organize</span>
+            <h2 class="scene-headline">Turn the plan into a clear to-do list</h2>
+            <p class="scene-sub">A second assistant splits the plan into separate pieces of work, each with everything needed to start it.</p>
           </div>
-
-          <div class="visual-canvas">
-            <div class="backlog-stage">
-              <!-- Agent 02 Node -->
-              <div class="v-node cue-pop" data-cue="15.8">
-                <div class="v-icon" style="background:var(--slate-soft);color:var(--slate);">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-                </div>
-                <span class="v-label">Agent 02</span>
-                <span class="v-tag">@to-jira-tickets</span>
+          <div class="visual">
+            <div class="org-stage">
+              <div class="card pop" data-cue="16.3">
+                <div class="icon-tile teal"><i class="ico" data-icon="file"></i></div>
+                <span class="card-title">Approved plan</span>
+                <span class="card-note">The one source everyone works from</span>
               </div>
-
-              <!-- 4-Way Jira Fan-Out SVG -->
-              <svg class="svg-bridge" width="52" height="164" viewBox="0 0 52 164" aria-hidden="true">
-                <path class="bridge-stroke slate" data-cue="16.4" d="M 2 82 C 26 82, 26 18, 50 18" />
-                <path class="bridge-stroke slate" data-cue="16.9" d="M 2 82 C 26 82, 26 60, 50 60" />
-                <path class="bridge-stroke slate" data-cue="17.4" d="M 2 82 C 26 82, 26 104, 50 104" />
-                <path class="bridge-stroke slate" data-cue="17.9" d="M 2 82 C 26 82, 26 146, 50 146" />
-              </svg>
-
-              <!-- 4 Parallel Lead EN Stories -->
-              <div class="stories-stack">
-                <div class="story-pill cue-pop" data-cue="16.7"><span>Rise 360 Story</span><span class="en-chip">Lead EN</span></div>
-                <div class="story-pill cue-pop" data-cue="17.2"><span>Synthesia Video</span><span class="en-chip">Lead EN</span></div>
-                <div class="story-pill cue-pop" data-cue="17.7"><span>WalkMe Guide</span><span class="en-chip">Lead EN</span></div>
-                <div class="story-pill cue-pop" data-cue="18.2"><span>Live Workshop</span><span class="en-chip">Lead EN</span></div>
+              <div class="arrow pop" data-cue="16.8" aria-hidden="true"><i class="ico" data-icon="arrow"></i></div>
+              <div class="task-grid">
+                <div class="card task pop" data-cue="17.2"><div class="icon-tile slate"><i class="ico" data-icon="monitor"></i></div><div class="task-text"><span class="card-title">Online course</span><span class="en-chip">English first</span></div></div>
+                <div class="card task pop" data-cue="17.7"><div class="icon-tile slate"><i class="ico" data-icon="video"></i></div><div class="task-text"><span class="card-title">Explainer video</span><span class="en-chip">English first</span></div></div>
+                <div class="card task pop" data-cue="18.2"><div class="icon-tile slate"><i class="ico" data-icon="pointer"></i></div><div class="task-text"><span class="card-title">In-app tips</span><span class="en-chip">English first</span></div></div>
+                <div class="card task pop" data-cue="18.7"><div class="icon-tile slate"><i class="ico" data-icon="users"></i></div><div class="task-text"><span class="card-title">Live workshop</span><span class="en-chip">English first</span></div></div>
               </div>
-
-              <!-- Blocking Link SVG -->
-              <svg class="svg-bridge" width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">
-                <path class="bridge-stroke amber-dash" data-cue="19.3" d="M 2 12 L 42 12" />
-              </svg>
-
-              <!-- Blocked Localization Shield -->
-              <div class="gate-shield-zone cue-pop" data-cue="19.8">
-                <div class="v-icon" style="margin:0;flex-shrink:0;background:var(--bg-card);color:var(--amber);">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                </div>
-                <div style="text-align:left;">
-                  <span class="mono" style="font-size:11px;font-weight:700;color:var(--amber);">JIRA GATE #6 &middot; LEAD LOCKED</span>
-                  <strong style="display:block;font-size:14px;margin-top:2px;">Locales Safely Paused</strong>
-                  <span style="font-size:12px;color:var(--ink-mid);">Zero translation until English signs off</span>
-                </div>
+              <div class="arrow pop" data-cue="19.4" aria-hidden="true"><i class="ico" data-icon="arrow"></i></div>
+              <div class="card wait-card pop" data-cue="19.6">
+                <div class="icon-tile amber"><i class="ico" data-icon="lock"></i></div>
+                <span class="card-title">Translations wait</span>
+                <span class="card-note">They start only once the English version is final</span>
               </div>
             </div>
           </div>
+          <div class="gain pop" data-cue="21.0"><b>You gain:</b> everyone sees what's next, nothing is forgotten, and nothing gets translated too early.</div>
         </section>
 
-        <!-- ==========================================
-             SCENE 4 (23.0s - 30.5s): PAIRED STUDIO BUILD
-             ========================================== -->
-        <section class="scene" id="scene-3" aria-label="Scene 4: One Ticket Ships Storyboard and Tool Pack">
-          <div class="scene-title-block">
-            <h2 class="scene-headline">Every Ticket Ships Twice</h2>
-            <p class="scene-sub">In a fresh chat, Agent 03 pairs a Confluence Storyboard with ready-to-import tool files.</p>
+        <!-- SCENE 3 (24–32s): Draft -->
+        <section class="scene" aria-label="Step 3: Draft">
+          <div class="scene-head">
+            <span class="step-kicker">Step 3 · Draft</span>
+            <h2 class="scene-headline">Start from a strong first draft</h2>
+            <p class="scene-sub">For each piece, a third assistant drafts the content in your team's style. You shape it and decide what stays.</p>
           </div>
-
-          <div class="visual-canvas">
-            <div class="studio-stage">
-              <!-- Agent 03 Hub -->
-              <div class="v-node cue-pop" data-cue="23.3">
-                <div class="v-icon" style="background:var(--clay-soft);color:var(--clay);">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                </div>
-                <span class="v-label">Agent 03 &middot; Studio</span>
-                <span class="v-tag">1 Fresh Chat / Story</span>
+          <div class="visual">
+            <div class="build-stage">
+              <div class="card pop" data-cue="24.3">
+                <div class="icon-tile clay"><i class="ico" data-icon="pencil"></i></div>
+                <span class="card-title">Drafting assistant</span>
+                <span class="card-note">Works from the plan, not from scratch</span>
               </div>
-
-              <!-- Dual Paired-Stream Fork SVG -->
-              <svg class="svg-bridge" width="54" height="150" viewBox="0 0 54 150" aria-hidden="true">
-                <path class="bridge-stroke teal" data-cue="24.2" d="M 2 75 C 26 75, 26 28, 52 28" />
-                <path class="bridge-stroke clay" data-cue="25.2" d="M 2 75 C 26 75, 26 116, 52 116" />
-              </svg>
-
-              <!-- Paired Outputs -->
-              <div class="paired-outputs">
-                <div class="storyboard-bar cue-pop" data-cue="24.5">
-                  <div>
-                    <span class="mono" style="font-size:11px;font-weight:700;color:var(--teal);">OUTPUT A &middot; CONFLUENCE</span>
-                    <strong style="display:block;font-size:14px;">Reviewable Storyboard (+30% i18n Headroom)</strong>
-                  </div>
-                  <span class="spec-tag">QA &amp; SME Truth</span>
-                </div>
-
-                <div class="tool-packs-grid">
-                  <div class="pack-tile cue-pop" data-cue="25.6">
-                    <div class="v-icon" style="width:32px;height:32px;margin-bottom:4px;background:var(--clay-soft);color:var(--clay);">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/></svg>
-                    </div>
-                    <strong>Rise 360</strong>
-                    <span>Magic-Import .docx</span>
-                  </div>
-
-                  <div class="pack-tile cue-pop" data-cue="26.3">
-                    <div class="v-icon" style="width:32px;height:32px;margin-bottom:4px;background:var(--clay-soft);color:var(--clay);">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10,9 15,12 10,15"/></svg>
-                    </div>
-                    <strong>Synthesia</strong>
-                    <span>135-WPM + .srt</span>
-                  </div>
-
-                  <div class="pack-tile cue-pop" data-cue="27.0">
-                    <div class="v-icon" style="width:32px;height:32px;margin-bottom:4px;background:var(--clay-soft);color:var(--clay);">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
-                    </div>
-                    <strong>WalkMe</strong>
-                    <span>&le;110c Balloons CSV</span>
-                  </div>
-
-                  <div class="pack-tile cue-pop" data-cue="27.7">
-                    <div class="v-icon" style="width:32px;height:32px;margin-bottom:4px;background:var(--clay-soft);color:var(--clay);">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/></svg>
-                    </div>
-                    <strong>Workshops</strong>
-                    <span>M365 Copilot Kit</span>
+              <div class="arrow pop" data-cue="24.9" aria-hidden="true"><i class="ico" data-icon="arrow"></i></div>
+              <div class="outputs">
+                <div class="card pop" data-cue="25.3">
+                  <div class="output-head">
+                    <div class="icon-tile teal"><i class="ico" data-icon="eye"></i></div>
+                    <div><span class="card-title">A version experts can review</span><span class="card-note">Easy to read and comment on, no special software needed</span></div>
                   </div>
                 </div>
+                <div class="card pop" data-cue="26.4">
+                  <div class="output-head">
+                    <div class="icon-tile clay"><i class="ico" data-icon="box"></i></div>
+                    <div><span class="card-title">Files ready for your usual tools</span><span class="card-note">Drop them in and refine, instead of rebuilding by hand</span></div>
+                  </div>
+                  <div class="tool-row">
+                    <div class="tool pop" data-cue="27.0">Course<span>Articulate Rise</span></div>
+                    <div class="tool pop" data-cue="27.4">Video script<span>Synthesia</span></div>
+                    <div class="tool pop" data-cue="27.8">In-app tips<span>WalkMe</span></div>
+                    <div class="tool pop" data-cue="28.2">Slides &amp; handouts<span>PowerPoint, Word</span></div>
+                  </div>
+                </div>
+                <span class="style-chip pop" data-cue="28.8"><i class="ico" data-icon="check"></i>Same tone, layout and approved wording every time</span>
               </div>
             </div>
           </div>
+          <div class="gain pop" data-cue="29.4"><b>You gain:</b> time back for the creative work, with consistent quality across every project.</div>
         </section>
 
-        <!-- ==========================================
-             SCENE 5 (30.5s - 38.0s): QA, UNLOCK & SCALE
-             ========================================== -->
-        <section class="scene" id="scene-4" aria-label="Scene 5: Verify Once. Scale Cleanly.">
-          <div class="scene-title-block">
-            <h2 class="scene-headline">Verify English Once. Scale Cleanly.</h2>
-            <p class="scene-sub">Fresh-eyes QA and SME sign-off unlock your chosen project languages—zero rework.</p>
+        <!-- SCENE 4 (32–40s): Check & translate -->
+        <section class="scene" aria-label="Step 4: Check and translate">
+          <div class="scene-head">
+            <span class="step-kicker">Step 4 · Check &amp; translate</span>
+            <h2 class="scene-headline">Get English right once, then translate once</h2>
+            <p class="scene-sub">A fourth assistant checks the work with fresh eyes. After the expert signs off, all languages are prepared together.</p>
           </div>
-
-          <div class="visual-canvas">
-            <div class="unlock-stage">
-              <div class="unlock-row">
-                <!-- Fresh QA Scan Card -->
-                <div id="qa-scan-card" class="qa-scan-card cue-pop" data-cue="30.8">
-                  <div class="scan-beam"></div>
-                  <span class="mono" style="font-size:11px;font-weight:700;color:var(--teal);">AGENT 04 &middot; FRESH QA</span>
-                  <strong id="qa-status-title" style="display:block;font-size:15px;margin-top:4px;">Auditing English Lead...</strong>
-                  <span id="qa-status-sub" style="font-size:12px;color:var(--ink-mid);display:block;margin-top:2px;">Checking goals, WCAG &amp; DNT</span>
-                </div>
-
-                <!-- Bridge QA -> Padlock -->
-                <svg class="svg-bridge" width="40" height="24" viewBox="0 0 40 24" aria-hidden="true">
-                  <path class="bridge-stroke teal" data-cue="32.5" d="M 2 12 L 38 12" />
-                </svg>
-
-                <!-- Animated Unlocking Padlock -->
-                <div class="padlock-box cue-pop" data-cue="31.2">
-                  <div id="padlock-circle" class="padlock-circle">
-                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path id="lock-shackle" d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                      <rect x="4" y="11" width="16" height="10" rx="2"/>
-                    </svg>
-                  </div>
-                  <span id="padlock-caption" class="mono" style="font-size:11px;font-weight:700;color:var(--amber);">GATE HELD</span>
-                </div>
-
-                <!-- Bridge Padlock -> 7 Locales -->
-                <svg class="svg-bridge" width="48" height="100" viewBox="0 0 48 100" aria-hidden="true">
-                  <path class="bridge-stroke teal" data-cue="33.2" d="M 2 50 C 24 50, 24 22, 46 22" />
-                  <path class="bridge-stroke teal" data-cue="33.3" d="M 2 50 L 46 50" />
-                  <path class="bridge-stroke teal" data-cue="33.4" d="M 2 50 C 24 50, 24 78, 46 78" />
-                </svg>
-
-                <!-- 7 Project Languages Cascade -->
-                <div class="locales-7-grid">
-                  <div class="loc-badge" data-loc-cue="33.5"><strong>DE</strong><span>German</span></div>
-                  <div class="loc-badge" data-loc-cue="33.8"><strong>NL</strong><span>Dutch</span></div>
-                  <div class="loc-badge" data-loc-cue="34.1"><strong>SV</strong><span>Swedish</span></div>
-                  <div class="loc-badge" data-loc-cue="34.4"><strong>PL</strong><span>Polish</span></div>
-                  <div class="loc-badge" data-loc-cue="34.7"><strong>CS</strong><span>Czech</span></div>
-                  <div class="loc-badge" data-loc-cue="35.0"><strong>RO</strong><span>Romanian</span></div>
-                  <div class="loc-badge" data-loc-cue="35.3"><strong>IT</strong><span>Italian</span></div>
-                  <div class="loc-badge" data-loc-cue="35.6"><strong>@retro</strong><span>Tune Skills</span></div>
-                </div>
+          <div class="visual">
+            <div class="check-stage">
+              <div class="card pop" data-cue="32.3">
+                <div class="icon-tile teal"><i class="ico" data-icon="shield"></i></div>
+                <span class="card-title" style="margin-bottom:6px;">Quality check</span>
+                <div class="check-row" data-cue="33.0"><span class="tick"><i class="ico" data-icon="check"></i></span>Matches the agreed plan</div>
+                <div class="check-row" data-cue="33.5"><span class="tick"><i class="ico" data-icon="check"></i></span>Accessible to everyone</div>
+                <div class="check-row" data-cue="34.0"><span class="tick"><i class="ico" data-icon="check"></i></span>Same terms used throughout</div>
+                <div class="check-row" data-cue="34.5"><span class="tick"><i class="ico" data-icon="check"></i></span>Expert has signed off</div>
               </div>
-
-              <div class="end-cta-bar cue-pop" data-cue="35.8">
-                <a class="cta-primary" href="01-architecture-map.html">Explore Interactive Architecture Map &rarr;</a>
-                <button id="replay-end-btn" class="ui-btn" type="button" style="padding:10px 15px;">&#8635; Replay</button>
+              <div class="arrow pop" data-cue="34.9" aria-hidden="true"><i class="ico" data-icon="arrow"></i></div>
+              <div class="lock-box pop" data-cue="35.0">
+                <div class="lock-circle" id="lock-circle"><i class="ico" id="lock-icon" data-icon="lock"></i></div>
+                <span class="lock-caption" id="lock-caption">Translations waiting</span>
               </div>
+              <div class="arrow pop" data-cue="35.6" aria-hidden="true"><i class="ico" data-icon="arrow"></i></div>
+              <div class="lang-grid">
+                <div class="lang" data-lit="36.0"><b>DE</b>German</div>
+                <div class="lang" data-lit="36.25"><b>NL</b>Dutch</div>
+                <div class="lang" data-lit="36.5"><b>SV</b>Swedish</div>
+                <div class="lang" data-lit="36.75"><b>PL</b>Polish</div>
+                <div class="lang" data-lit="37.0"><b>CS</b>Czech</div>
+                <div class="lang" data-lit="37.25"><b>RO</b>Romanian</div>
+                <div class="lang" data-lit="37.5"><b>IT</b>Italian</div>
+                <div class="lang" data-lit="37.75" style="font-weight:600;"><b>+</b>Pick per project</div>
+              </div>
+            </div>
+          </div>
+          <div class="gain pop" data-cue="37.6"><b>You gain:</b> smoother translation, because every language starts from a finished, approved version.</div>
+        </section>
+
+        <!-- SCENE 5 (40–50s): What you gain -->
+        <section class="scene" aria-label="What you gain">
+          <div class="scene-head">
+            <span class="step-kicker">What this means for you</span>
+            <h2 class="scene-headline">Less chasing, less redoing, more designing</h2>
+          </div>
+          <div class="visual">
+            <div class="gain-grid">
+              <div class="card pop" data-cue="40.4"><div class="icon-tile teal"><i class="ico" data-icon="clock"></i></div><span class="card-title">Time saved</span><span class="card-note">Questions, first drafts and file prep are handled for you.</span></div>
+              <div class="card pop" data-cue="40.9"><div class="icon-tile slate"><i class="ico" data-icon="layers"></i></div><span class="card-title">Consistency</span><span class="card-note">Every project follows the same steps, style and wording.</span></div>
+              <div class="card pop" data-cue="41.4"><div class="icon-tile clay"><i class="ico" data-icon="refresh"></i></div><span class="card-title">Less rework</span><span class="card-note">Details are agreed before building, not discovered after.</span></div>
+              <div class="card pop" data-cue="41.9"><div class="icon-tile amber"><i class="ico" data-icon="globe"></i></div><span class="card-title">Smoother translation</span><span class="card-note">Languages start from final English, so changes aren't repeated.</span></div>
+            </div>
+            <div class="promise-row">
+              <div class="card promise pop" data-cue="43.0">
+                <div class="icon-tile teal"><i class="ico" data-icon="user"></i></div>
+                <div><span class="card-title">You stay in charge</span><span class="card-note">The assistants suggest and draft. Nothing is saved or shared until you say so.</span></div>
+              </div>
+              <div class="card promise pop" data-cue="43.8">
+                <div class="icon-tile teal"><i class="ico" data-icon="spark"></i></div>
+                <div><span class="card-title">It gets better each project</span><span class="card-note">After each project, lessons learned are used to improve the assistants.</span></div>
+              </div>
+            </div>
+            <div class="end-cta pop" data-cue="45.0">
+              <a class="cta-primary" href="01-architecture-map.html">See how it all fits together &rarr;</a>
+              <button id="replay-end-btn" class="ui-btn" type="button" style="padding:10px 15px;">&#8635; Watch again</button>
             </div>
           </div>
         </section>
       </div>
 
-      <!-- Compact Transport Footer -->
       <footer class="player-footer" aria-label="Playback controls">
-        <div class="transport-left">
-          <button id="play-pause-btn" class="play-toggle" type="button">Pause</button>
-          <span id="time-readout" class="time-pill mono">00:00 / 00:38</span>
-        </div>
-        <div id="scrubber" class="scrubber-bar" role="slider" aria-label="Timeline scrubber" aria-valuemin="0" aria-valuemax="38" aria-valuenow="0" tabindex="0">
+        <button id="play-pause-btn" class="play-toggle" type="button">Pause</button>
+        <span id="time-readout" class="time-pill">0:00 / 0:50</span>
+        <div id="scrubber" class="scrubber-bar" role="slider" aria-label="Timeline" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" tabindex="0">
           <div id="scrubber-prog" class="scrubber-prog"></div>
         </div>
       </footer>
@@ -1287,187 +604,172 @@
   </div>
 
   <script>
-    const DURATION = 38.0;
-    const SCENES = [
-      { start: 0.0, end: 7.5 },
-      { start: 7.5, end: 15.5 },
-      { start: 15.5, end: 23.0 },
-      { start: 23.0, end: 30.5 },
-      { start: 30.5, end: 38.01 }
-    ];
+    const ICONS = {
+      spark: '<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
+      arrow: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+      inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
+      pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+      users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 4 6"/>',
+      refresh: '<path d="M21 4v6h-6"/><path d="M3 20v-6h6"/><path d="M5 9a8 8 0 0 1 13.5-3L21 10M3 14l2.5 4A8 8 0 0 0 19 15"/>',
+      chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/>',
+      check: '<path d="M20 6L9 17l-5-5"/>',
+      monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+      video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',
+      pointer: '<path d="M4 4l7 17 2.5-7.5L21 11z"/>',
+      lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      unlock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.7-1.5"/>',
+      eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+      box: '<path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+      clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+      layers: '<path d="M12 2L2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>',
+      globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/>'
+    };
+    function setIcon(el, name) {
+      el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + '</svg>';
+    }
+    document.querySelectorAll("[data-icon]").forEach(el => setIcon(el, el.dataset.icon));
 
-    let elapsed = 0;
-    let isPlaying = true;
-    let speed = 1;
-    let lastTs = null;
+    const SCENES = [
+      { start: 0, end: 8 },
+      { start: 8, end: 16 },
+      { start: 16, end: 24 },
+      { start: 24, end: 32 },
+      { start: 32, end: 40 },
+      { start: 40, end: 50.01 }
+    ];
+    const DURATION = 50;
+
+    let elapsed = 0, isPlaying = true, speed = 1, lastTs = null;
 
     const sceneEls = Array.from(document.querySelectorAll(".scene"));
     const reelSegs = Array.from(document.querySelectorAll(".reel-seg"));
     const reelFills = reelSegs.map(s => s.querySelector(".reel-fill"));
     const cueEls = Array.from(document.querySelectorAll("[data-cue]"));
-    const trapFans = Array.from(document.querySelectorAll(".trap-fan"));
-    const hitPills = Array.from(document.querySelectorAll("[data-hit]"));
-    const locBadges = Array.from(document.querySelectorAll("[data-loc-cue]"));
-
-    const trapDraftCard = document.getElementById("trap-draft-card");
-    const smeStamp = document.getElementById("sme-stamp");
-    const qaScanCard = document.getElementById("qa-scan-card");
-    const qaStatusTitle = document.getElementById("qa-status-title");
-    const qaStatusSub = document.getElementById("qa-status-sub");
-    const padlockCircle = document.getElementById("padlock-circle");
-    const padlockCaption = document.getElementById("padlock-caption");
-
-    const playPauseBtn = document.getElementById("play-pause-btn");
+    const hitChips = Array.from(document.querySelectorAll("[data-hit]"));
+    const litLangs = Array.from(document.querySelectorAll("[data-lit]"));
+    const expertCard = document.getElementById("expert-card");
+    const expertStamp = document.getElementById("expert-stamp");
+    const redoCount = document.getElementById("redo-count");
+    const lockCircle = document.getElementById("lock-circle");
+    const lockIcon = document.getElementById("lock-icon");
+    const lockCaption = document.getElementById("lock-caption");
+    const playBtn = document.getElementById("play-pause-btn");
     const timeReadout = document.getElementById("time-readout");
     const scrubber = document.getElementById("scrubber");
     const scrubberProg = document.getElementById("scrubber-prog");
+    let lockOpen = null;
 
-    function fmt(sec) {
-      const s = Math.min(38, Math.floor(sec));
-      return "00:" + String(s).padStart(2, "0");
-    }
+    const fmt = s => { s = Math.min(DURATION, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 
     function renderAt(t) {
-      const activeIdx = Math.max(0, SCENES.findIndex(s => t >= s.start && t < s.end));
-      sceneEls.forEach((el, i) => el.classList.toggle("active", i === activeIdx));
-
+      const idx = Math.max(0, SCENES.findIndex(s => t >= s.start && t < s.end));
+      sceneEls.forEach((el, i) => el.classList.toggle("active", i === idx));
       SCENES.forEach((sc, i) => {
-        reelSegs[i].classList.toggle("active", i === activeIdx);
-        let pct = 0;
-        if (t >= sc.end) pct = 100;
-        else if (t > sc.start) pct = ((t - sc.start) / (sc.end - sc.start)) * 100;
-        reelFills[i].style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        reelSegs[i].classList.toggle("active", i === idx);
+        let pct = t >= sc.end ? 100 : t > sc.start ? ((t - sc.start) / (sc.end - sc.start)) * 100 : 0;
+        reelFills[i].style.width = Math.min(100, pct) + "%";
       });
-
-      timeReadout.textContent = `${fmt(t)} / 00:38`;
-      scrubberProg.style.width = `${Math.min(100, (t / DURATION) * 100)}%`;
+      timeReadout.textContent = fmt(t) + " / " + fmt(DURATION);
+      scrubberProg.style.width = Math.min(100, (t / DURATION) * 100) + "%";
       scrubber.setAttribute("aria-valuenow", Math.floor(t));
 
-      // Pop-in elements & SVG bridge line draws
-      cueEls.forEach(el => {
-        el.classList.toggle("in", t >= parseFloat(el.dataset.cue));
+      cueEls.forEach(el => el.classList.toggle("in", t >= parseFloat(el.dataset.cue)));
+
+      // Scene 0: expert flags a problem, every language gets redone
+      const struck = t >= 2.4 && t < 8;
+      expertCard.classList.toggle("hit", struck);
+      expertStamp.classList.toggle("in", struck);
+      let hits = 0;
+      hitChips.forEach(c => {
+        const on = t >= parseFloat(c.dataset.hit) && t < 8;
+        c.classList.toggle("hit", on);
+        if (on) hits++;
       });
+      redoCount.textContent = String(1 + hits);
 
-      // Scene 1: SME Strike & Rework shockwave along SVG wires
-      const struck = t >= 2.2 && t < 7.5;
-      smeStamp.classList.toggle("in", struck);
-      trapDraftCard.classList.toggle("broken", struck);
-      trapFans.forEach(fan => fan.classList.toggle("shockwave", t >= 2.7 && t < 7.5));
+      // Scene 4: checks pass, lock opens, languages light up
+      const open = t >= 35.4;
+      if (open !== lockOpen) {
+        lockOpen = open;
+        lockCircle.classList.toggle("open", open);
+        lockCaption.classList.toggle("open", open);
+        lockCaption.textContent = open ? "English approved" : "Translations waiting";
+        setIcon(lockIcon, open ? "unlock" : "lock");
+      }
+      litLangs.forEach(l => l.classList.toggle("lit", t >= parseFloat(l.dataset.lit)));
+    }
 
-      hitPills.forEach(pill => {
-        const isHit = t >= parseFloat(pill.dataset.hit) && t < 7.5;
-        pill.classList.toggle("hit", isHit);
-        pill.querySelector(".hit-label").textContent = isHit ? "↻ Rework!" : "Drafted";
-      });
+    function setPlaying(p) {
+      isPlaying = p;
+      playBtn.textContent = elapsed >= DURATION ? "Replay" : (p ? "Pause" : "Play");
+    }
 
-      // Scene 5: QA Scan -> Unlock Padlock -> Light up 7 Locales
-      const scanning = t >= 31.1 && t < 32.5;
-      const verified = t >= 32.5;
-      qaScanCard.classList.toggle("scanning", scanning);
-      qaScanCard.classList.toggle("verified", verified);
-      qaStatusTitle.textContent = verified ? "✓ English Lead Approved" : "Auditing English Lead...";
-      qaStatusSub.textContent = verified ? "QA passed + SME signed off" : "Checking goals, WCAG & DNT";
-
-      const unlocked = t >= 33.0;
-      padlockCircle.classList.toggle("open", unlocked);
-      padlockCaption.textContent = unlocked ? "LEAD LOCKED ✓" : "GATE HELD";
-      padlockCaption.style.color = unlocked ? "var(--teal)" : "var(--amber)";
-
-      locBadges.forEach(b => {
-        b.classList.toggle("lit", t >= parseFloat(b.dataset.locCue));
-      });
+    function seek(t) {
+      elapsed = Math.max(0, Math.min(DURATION, t));
+      renderAt(elapsed);
+      if (elapsed < DURATION && playBtn.textContent === "Replay") setPlaying(isPlaying);
     }
 
     function loop(ts) {
       if (lastTs === null) lastTs = ts;
-      const dt = (ts - lastTs) / 1000;
+      const dt = Math.min(0.1, (ts - lastTs) / 1000);
       lastTs = ts;
-
       if (isPlaying) {
         elapsed += dt * speed;
-        if (elapsed >= DURATION) {
-          elapsed = DURATION;
-          isPlaying = false;
-          playPauseBtn.textContent = "Replay";
-        }
+        if (elapsed >= DURATION) { elapsed = DURATION; setPlaying(false); }
         renderAt(elapsed);
       }
       requestAnimationFrame(loop);
     }
 
-    playPauseBtn.addEventListener("click", () => {
-      if (elapsed >= DURATION) {
-        elapsed = 0;
-        isPlaying = true;
-        playPauseBtn.textContent = "Pause";
-        renderAt(0);
-        return;
-      }
-      isPlaying = !isPlaying;
-      playPauseBtn.textContent = isPlaying ? "Pause" : "Play";
-    });
+    function restart() { elapsed = 0; renderAt(0); setPlaying(true); }
 
-    document.getElementById("replay-end-btn").addEventListener("click", () => {
-      elapsed = 0;
-      isPlaying = true;
-      playPauseBtn.textContent = "Pause";
-      renderAt(0);
+    playBtn.addEventListener("click", () => {
+      if (elapsed >= DURATION) return restart();
+      setPlaying(!isPlaying);
     });
+    document.getElementById("replay-end-btn").addEventListener("click", restart);
 
-    document.getElementById("reel-bars").addEventListener("click", e => {
-      const seg = e.target.closest("[data-jump]");
-      if (!seg) return;
-      elapsed = parseFloat(seg.dataset.jump);
-      isPlaying = true;
-      playPauseBtn.textContent = "Pause";
-      renderAt(elapsed);
-    });
+    reelSegs.forEach((seg, i) => seg.addEventListener("click", () => { seek(SCENES[i].start); setPlaying(true); }));
 
     scrubber.addEventListener("click", e => {
-      const rect = scrubber.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      elapsed = ratio * DURATION;
-      if (elapsed < DURATION && playPauseBtn.textContent === "Replay") {
-        playPauseBtn.textContent = isPlaying ? "Pause" : "Play";
-      }
-      renderAt(elapsed);
+      const r = scrubber.getBoundingClientRect();
+      seek(((e.clientX - r.left) / r.width) * DURATION);
+    });
+    scrubber.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); seek(elapsed + 4); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); seek(elapsed - 4); }
     });
 
     document.getElementById("speed-btn").addEventListener("click", e => {
-      speed = speed === 1 ? 1.25 : 1;
-      e.currentTarget.textContent = `${speed}x`;
+      speed = speed === 1 ? 0.75 : speed === 0.75 ? 1.25 : 1;
+      e.currentTarget.textContent = speed + "x";
     });
 
     const themeBtn = document.getElementById("theme-btn");
-    function applyTheme(theme) {
+    const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    function currentTheme() {
+      return document.documentElement.getAttribute("data-theme") || (sysDark ? "dark" : "light");
+    }
+    function applyTheme(theme, save) {
       document.documentElement.setAttribute("data-theme", theme);
       themeBtn.textContent = theme === "dark" ? "Light" : "Dark";
-      try { localStorage.setItem("ld-ecosystem-theme", theme); } catch (_) {}
+      if (save) { try { localStorage.setItem("ld-ecosystem-theme", theme); } catch (_) {} }
     }
-
-    const savedTheme = (() => {
-      try { return localStorage.getItem("ld-ecosystem-theme"); } catch (_) { return null; }
-    })();
-    if (savedTheme === "dark" || savedTheme === "light") {
-      applyTheme(savedTheme);
-    }
-
-    themeBtn.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-    });
+    let saved = null;
+    try { saved = localStorage.getItem("ld-ecosystem-theme"); } catch (_) {}
+    if (saved === "dark" || saved === "light") applyTheme(saved, false);
+    else themeBtn.textContent = currentTheme() === "dark" ? "Light" : "Dark";
+    themeBtn.addEventListener("click", () => applyTheme(currentTheme() === "dark" ? "light" : "dark", true));
 
     document.addEventListener("keydown", e => {
-      if (e.code === "Space" && e.target.tagName !== "BUTTON" && e.target.tagName !== "A") {
-        e.preventDefault();
-        playPauseBtn.click();
-      } else if (e.code === "ArrowRight") {
-        elapsed = Math.min(DURATION, elapsed + 3.5);
-        renderAt(elapsed);
-      } else if (e.code === "ArrowLeft") {
-        elapsed = Math.max(0, elapsed - 3.5);
-        renderAt(elapsed);
-      }
+      if (e.target === scrubber) return;
+      if (e.code === "Space" && !["BUTTON", "A"].includes(e.target.tagName)) { e.preventDefault(); playBtn.click(); }
+      else if (e.code === "ArrowRight") seek(elapsed + 4);
+      else if (e.code === "ArrowLeft") seek(elapsed - 4);
     });
 
     renderAt(0);
