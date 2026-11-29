@@ -60,12 +60,13 @@ Every module component and assessment item must trace to at least one numbered B
 
 > Justify each selected deliverable against the Modality Decision Matrix. Do not duplicate step-by-step click paths across Rise, Synthesia, and WalkMe.
 
-| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop`) | Target Segment | Est. Seat Time / Length | Traces to Objectives | Embed / Delivery Target |
+| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop` \| `Job Aid`) | Target Segment | Est. Seat Time / Length | Traces to Objectives | Embed / Delivery Target |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `DEL-01` | Executive Why & Process Overview | `Synthesia` | All | 2m 30s (~340 words) | Context + `BO-1` framing | Embedded inside `DEL-02` Lesson 1 |
-| `DEL-02` | Mastering CPQ Judgment & Exceptions | `Rise` | Account Executives | 15 mins (4 lessons) | `BO-1`, `BO-2` | LMS (SCORM 1.2 / xAPI) |
+| `DEL-02` | Mastering CPQ Judgment & Exceptions | `Rise` | Account Executives | 15 mins (4 lessons + 2 HTML Code Blocks) | `BO-1`, `BO-2` | LMS (SCORM 1.2 / xAPI) |
 | `DEL-03` | First-Time Quote & Approval Guide | `WalkMe` | Account Executives | 6-step Smart Walk-Thru + 3 SmartTips | `BO-1`, `BO-2` | Production CRM (Chrome extension) |
 | `DEL-04` | Deal Coaching & Approval Clinic | `Workshop` (60m VILT) | Sales Managers | 60 mins live Teams | `BO-1`, `BO-2` (Manager lens) | Live Microsoft Teams + SharePoint workbook |
+| `DEL-05` | CPQ Exception & Legal Triage Router | `Job Aid` | All | <60s interactive lookup / 1-page print | `BO-2` | SharePoint Hub + linked in `DEL-02` & `DEL-04` |
 
 ---
 
@@ -78,10 +79,11 @@ Every module component and assessment item must trace to at least one numbered B
 - **Localization Notes:** `<e.g., No text baked into background slides; use localized on-screen callouts; 135 WPM English Lead cap so German/Polish/Romanian/Italian voiceovers fit timing.>`
 
 ### `DEL-02`: `<Title>` (`Articulate Rise 360`)
-- **Lesson 1:** `<Title, key concept, planned Rise interactive block types>`
-- **Lesson 2:** `<Title, scenario/practice structure>`
-- **Lesson 3:** `<Title, decision rules / reference bridge to WalkMe>`
-- **Lesson 4 (Assessment / Knowledge Check):** `<Pass mark, retry policy, question count mapped to BOs>`
+- **Pedagogical Lesson Blueprint:** `<e.g., Worked Example -> Faded Practice -> Independent Sim>`
+- **Lesson 1:** `<Title, embedded Synthesia hook + HTML/SVG Process Mental Model>`
+- **Lesson 2:** `<Title, Signature HTML Code Block #1: Spot-the-Risk Quote Redline Inspector>`
+- **Lesson 3:** `<Title, Signature HTML Code Block #2: What-If Discount vs. Approval SLA Slider + bridge to WalkMe>`
+- **Lesson 4 (Assessment / Knowledge Check):** `<Pass mark, retry policy, scenario question count mapped to BOs>`
 
 ### `DEL-03`: `<Title>` (`WalkMe`)
 - **Target URL / Application Screen(s):**
@@ -103,7 +105,7 @@ Every module component and assessment item must trace to at least one numbered B
   - **Selected Target Languages for This Project:** `<None (English Only) | List subset from: German, Dutch, Swedish, Polish, Czech, Romanian, Italian>`
   - **System UI Localization Status (`Localized UI` vs. `English-Only DNT`):** `<e.g., CRM UI is localized in DE/NL/PL/IT -> map exact UI labels from Glossary; or UI is English-only globally -> apply bold DNT + bracketed translation on first use.>`
   - **Formality & Grammatical Gender Register per Selected Language:** `<e.g., de-DE: formal Sie (gender-neutral role nouns); nl-NL: je/jij; pl-PL: 2nd-person imperative/infinitive on UI & Państwo in prose; cs-CZ: plural Vy; ro-RO: dumneavoastră (comma-below ș/ț); it-IT: direct tu/voi; sv-SE: du.>`
-  - **Media Localization Method:** `<e.g., Rise via XLIFF/Articulate Localization; Synthesia via script translation + localized avatar voice; WalkMe via Multi-Language export table; Workshop via M365 Copilot localized PPTX/DOCX.>`
+  - **Media & Code Localization Method:** `<e.g., Rise native blocks via XLIFF/Articulate Localization + custom HTML Code Blocks & Job Aids via top-of-file COPY JSON translation into localized .html files; Synthesia via script translation + localized avatar voice; WalkMe via Multi-Language export table; Workshop via M365 Copilot localized PPTX/DOCX.>`
 - **Compliance / Legal Sign-Off Required?** `<No | Yes — Reviewer Name & Gate>`
 
 ---

@@ -18,12 +18,12 @@ Step-by-step setup guide to stand up the entire L&D Agent & Skill Ecosystem acro
 2. Add the 8 workflow columns/statuses: `Intake` → `Discovery & Spec` → `Ready for Build` → `In Authoring` → `QA & SME Review` → `Lead Locked` → `Localizing` → `Published`.
 3. Verify issue linking (`blocks` / `is blocked by`) is enabled.
 
-### Step 3: Upload the 14 Modular Skills into Langdock (15 mins)
+### Step 3: Upload the 15 Modular Skills into Langdock (15 mins)
 1. Run `python3 scripts/validate_and_package.py` to generate `.zip` archives in `dist/skills/`.
 2. In **Langdock → Skills → Add Skill → Upload a skill**, drag in each `.zip` bundle from `dist/skills/`:
    - **Single-file skills** (`grill-discovery`, `to-sme-questionnaire`, `ld-status-and-handoff`, `domain-glossary-adr`, `retro-improve-ecosystem`) import their `SKILL.md` metadata and instructions directly.
-   - **Reference-bundled skills** (`pedagogy-and-brand-voice`, `to-learning-spec`, `to-jira-tickets`, `implement-rise`, `implement-synthesia`, `implement-walkme`, `implement-workshop`, `qa-review`, `localize-pack`) import `SKILL.md` **plus** their `references/*.md` rubrics and prompt playbooks automatically!
-3. Share all 14 Skills with your **Core L&D Group** (`Viewer` for team members, `Editor` for designated Skill Stewards).
+   - **Reference-bundled skills** (`pedagogy-and-brand-voice`, `to-learning-spec`, `to-jira-tickets`, `implement-rise`, `interactive-code-and-visuals`, `implement-synthesia`, `implement-walkme`, `implement-workshop`, `qa-review`, `localize-pack`) import `SKILL.md` **plus** their `references/*.md` rubrics, HTML/SVG starter templates, and prompt playbooks automatically!
+3. Share all 15 Skills with your **Core L&D Group** (`Viewer` for team members, `Editor` for designated Skill Stewards).
    - *Optional Power-User Boost:* Enable `pedagogy-and-brand-voice` and `grill-discovery` in regular chat for L&D team members so `@grill-discovery` is also reachable outside Agents.
 
 ### Step 4: Configure the 4 Langdock Agents (20 mins)

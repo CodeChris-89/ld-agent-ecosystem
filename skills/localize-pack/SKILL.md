@@ -1,12 +1,12 @@
 ---
 name: Localize Lead-Locked Module Pack
 slug: localize-pack
-description: Use when translating or localizing a signed-off English Lead training module (Articulate Rise XLIFF/storyboard, Synthesia script/dubbing, WalkMe Multi-Language table, or Workshop deck/workbook) into a project's selected languages (German, Dutch, Swedish, Polish, Czech, Romanian, Italian).
+description: Use when translating or localizing a signed-off English Lead training module (Articulate Rise XLIFF/storyboard + HTML Code Blocks, Synthesia script/dubbing, WalkMe Multi-Language table, Workshop deck/workbook, or Interactive Job Aid) into a project's selected languages (German, Dutch, Swedish, Polish, Czech, Romanian, Italian).
 ---
 
 # Localize Lead-Locked Module Pack (`localize-pack`)
 
-Handles post–sign-off multi-language adaptation from **English (`en` — always our Lead Language)** into the specific subset of target languages selected for a project (**German `de-DE`, Dutch `nl-NL`, Swedish `sv-SE`, Polish `pl-PL`, Czech `cs-CZ`, Romanian `ro-RO`, Italian `it-IT`**) across **Articulate Rise 360**, **Synthesia**, **WalkMe**, and **M365 Workshops**.
+Handles post–sign-off multi-language adaptation from **English (`en` — always our Lead Language)** into the specific subset of target languages selected for a project (**German `de-DE`, Dutch `nl-NL`, Swedish `sv-SE`, Polish `pl-PL`, Czech `cs-CZ`, Romanian `ro-RO`, Italian `it-IT`**) across **Articulate Rise 360 (including custom HTML `Code` Blocks)**, **Interactive / Printable Job Aids (`modality:job-aid`)**, **Synthesia**, **WalkMe**, and **M365 Workshops**.
 
 ---
 
@@ -28,16 +28,19 @@ Handles post–sign-off multi-language adaptation from **English (`en` — alway
 
 Follow the exact format for the deliverable's modality in `references/localization-workflows-by-tool.md`:
 
-- **Articulate Rise 360:**
+- **Articulate Rise 360 (Native Blocks + Custom HTML `Code` Blocks):**
   1. **Translator / Articulate Localization Glossary & DNT Brief** (scoped to the project's selected target languages).
-  2. **Localized Block Table or XLIFF String Audit** enforcing tab/button/card character ceilings so `de-DE`, `pl-PL`, `ro-RO`, and `it-IT` headers never clip, and verifying clean UTF-8 diacritics.
+  2. **Localized Native Block Table or XLIFF String Audit** enforcing tab/button/card character ceilings so `de-DE`, `pl-PL`, `ro-RO`, and `it-IT` headers never clip, and verifying clean UTF-8 diacritics.
+  3. **Ready-to-Paste Localized `.html` Code Block File(s) (Whenever Appendix HTML Exists):** Because Rise XLIFF does not extract JavaScript strings inside `Code` Blocks, read each Appendix `.html` asset from the Confluence Storyboard, translate **only** its top-of-file `COPY` JSON object (setting `COPY.locale = "<locale>"`, enforcing Glossary/`DNT` rules and UTF-8 diacritics), and export downloadable `[JIRA-KEY]-[LOCALE]-<BlockID>.html` files in chat (plus Appendix code on the Localization Pack page) ready to paste straight into the duplicated Rise course!
+- **Interactive / Printable Job Aid (`modality:job-aid`):**
+  1. Read the canonical Appendix `.html` source from `[JIRA-KEY] <Title> — Interactive Job Aid Blueprint`, translate the `COPY` JSON object (setting `COPY.locale = "<locale>"`), verify `@media print` table headers stay concise under +30% expansion, and export the downloadable `[JIRA-KEY]-[LOCALE]-Job-Aid.html` file in chat (for SharePoint `/04-Localized-Packages/<Locale>/`).
 - **Synthesia Video:**
   1. **Scene-by-Scene Localized Voiceover & Timing Table:** `Scene #` | `Lead EN Duration (s)` | `Localized Spoken Script` | `Est. Spoken Seconds Check` | `Localized Phonetic Overrides` | `Localized On-Screen Text` | `Clean Localized Caption Text`.
   2. **Duration Overflow Auto-Tightening:** If a translated `de-DE`, `pl-PL`, `ro-RO`, or `it-IT` scene exceeds the English Lead scene duration by >18%, tighten phrasing concisely *before* pasting into Synthesia Studio so voiceover never rushes or clips animations!
 - **WalkMe DAP:**
   1. **Downloadable WalkMe Multi-Language Table (`[JIRA-KEY]-[LOCALE]-WalkMe-MultiLang.csv` / `.xlsx` generated in Chat + Markdown):** `Text ID` | `Element Type` | `Lead en` | `Localized Copy` | `Char Count vs. Hard Limit` | `UI Literal Check (DNT vs. Localized Screen Match)`.
 - **Workshop (ILT/VILT):**
-  1. **Downloadable Localized Slide & Participant Workbook `.docx` Source Packs** (generated in Chat via File Creation for the ID to download and save to SharePoint `/04-Localized-Packages/<Locale>/`) + **M365 Copilot Localized Deck/Doc Prompts**, adapting workplace examples culturally while preserving exact `BO-*` behavioral rubrics.
+  1. **Downloadable Localized Slide & Participant Workbook `.docx` Source Packs** (plus localized `.html` Case Board / Takeaway Aid if Appendix HTML is present), generated in Chat via File Creation for SharePoint `/04-Localized-Packages/<Locale>/` + **M365 Copilot Localized Deck/Doc Prompts**, adapting workplace examples culturally while preserving exact `BO-*` behavioral rubrics.
 
 ---
 

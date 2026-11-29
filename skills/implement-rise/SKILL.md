@@ -1,44 +1,45 @@
 ---
 name: Implement Articulate Rise 360 Module
 slug: implement-rise
-description: Use when storyboarding, drafting, or building an Articulate Rise 360 eLearning course from a Jira ticket or Confluence Learning Design Spec, including Magic Import source documents and Articulate AI Assistant prompts.
+description: Use when storyboarding, prototyping, or building an Articulate Rise 360 eLearning course from a Jira ticket or Confluence Learning Design Spec, combining Pedagogical Lesson Blueprints, Signature HTML Code Blocks / SVG visuals, Magic Import source documents, and Articulate AI Assistant prompts.
 ---
 
 # Implement Articulate Rise 360 Module (`implement-rise`)
 
-Modeled on Matt Pocock’s `/implement` skill, engineered specifically for **Articulate Rise 360 (with AI Assistant & Magic Import)**.
+Modeled on Matt Pocock’s `/implement` skill, engineered specifically for **Articulate Rise 360 (combining Magic Import, AI Assistant, and native custom HTML `Code` Blocks)**.
 
-When given a Jira Story (`modality:rise`) or a `DEL-*` Rise component from an approved Confluence **Learning Design Specification (LDS)**, you produce **two paired deliverables**:
-1. **Canonical Confluence Storyboard** (the human review, QA, and localization source of truth).
-2. **Rise 360 Magic Import Document + Articulate AI Prompt Pack** (eliminating manual block-by-block blank-page authoring).
-
----
-
-## 1. Pre-Authoring Context Load
-
-Before writing a single lesson:
-1. Read the **Jira Story** (`[LND-YYY]`), the parent **Confluence LDS** (`[LND-XXX]`), and the **Confluence Multilingual Glossary & DNT Registry**.
-2. Read any linked SharePoint SME source files (`/01-SME-Inputs/`).
-3. Verify:
-   - Exact `BO-*` behavioral objectives traced to this Rise module.
-   - Target seat time (respect the **15–20 min ceiling**; ~130 words of interactive reading + 1 min per scenario/quiz item).
-   - Whether any **Synthesia video (`DEL-*`)** embeds inside a lesson (create an explicit `[Video Embed Block]` placeholder with transcript/caption requirement rather than duplicating the video's explanation in prose).
+When given a Jira Story (`modality:rise`) or a `DEL-*` Rise component from an approved Confluence **Learning Design Specification (LDS)**—or an ad-hoc prototype request—you partner with the Instructional Designer to craft genuinely engaging, varied learning content rather than cookie-cutter text dumps, culminating in **paired deliverables**:
+1. **Canonical Confluence Storyboard** (including inline SME Logic Cards + Appendix Canonical HTML Source for any custom `Code` Blocks).
+2. **Rise 360 Execution Pack** (Stripped Magic-Import `.docx`/`.md` + Downloadable `.html` Code Block files & Insertion Manifest + Articulate AI Prompt Pack).
 
 ---
 
-## 2. Pedagogical & Rise Block Architecture Rules
+## 1. Pre-Authoring Context & Iterative Studio Workflow
 
-Consult `references/rise-block-and-magic-import-guide.md` and enforce:
-1. **Zero "Scroll of Death":** Never place more than **2 consecutive prose text blocks** (~120 words max per block) without an interactive block, structured visual comparison, or decision check.
-2. **Intentional Rise Block Mapping:** Name the exact native Rise 360 block for every chunk:
-   - *Chunked Comparisons / Categories:* `Tabs` (3–4 tabs max; tab titles **≤28 chars** EN) or `Accordion` (3–5 items max; item titles **≤55 chars** EN) for +30% i18n expansion.
-   - *Sequential Workflows:* `Process` block (4–7 steps; step titles **≤40 chars** EN) or `Timeline`.
-   - *Concept vs. Example / Term Recall:* `Flashcard Grid` (front **≤60 chars**, back **≤140 chars** EN) or `Sorting Activity` (2–3 categories, 6–8 cards; card text **≤55 chars** EN; note keyboard-accessible alternative check).
-   - *UI / Diagram Exploration:* `Labeled Graphic` (markers placed on clean screenshot/diagram with **zero baked-in raster sentences**).
-   - *Behavioral Practice (`BO-*`):* **Rise `Scenario` Block** (character dialogue with 3 realistic options **≤105 chars** EN each: *Optimal*, *Suboptimal/Common Mistake*, *Critical Error*, with consequence-driven feedback rather than "Correct!/Incorrect!") or contextual `Knowledge Check`.
+1. **Ground on the Spine (Or Enter Sandbox Prototype Mode):**
+   - **Standard Jira Deliverable Flow:** Read the **Jira Story** (`[LND-YYY]`), parent **Confluence LDS** (`[LND-XXX]`), **Confluence Multilingual Glossary & DNT Registry**, and linked SharePoint SME inputs (`/01-SME-Inputs/`). Verify mapped `BO-*` objectives, the **15–20 min seat-time ceiling**, and any embedded **Synthesia video (`DEL-*`)** (`[Video Embed Block]` placeholder with captions).
+   - **Ad-Hoc Sandbox Mode (No Jira Ticket Yet):** If the ID wants to prototype a lesson concept or custom Rise `Code` Block before tickets exist, skip ticket checks and co-design directly in **Langdock Canvas**.
+2. **Default Two-Pass Iterative Authoring (Preventing Monolithic Rework):**
+   - **Pass 1 — Learning Experience Design & Live Interactive Prototype (In Canvas):** Propose the **Pedagogical Lesson Blueprint** per lesson (*Challenge-First*, *Worked Example → Faded Practice*, *Contrastive Cases*, or *Micro-Reference + Rapid Triage Drill*) and build live, playable `.html` prototypes in Canvas for your **1–2 Signature HTML `Code` Blocks / SVG Visual Explainers** (following `interactive-code-and-visuals`) so the ID can test feel, logic, and tone immediately. *(Offer a Fast-Track 1-Pass compile only if the module is a tiny <8-min micro-lesson or the ID asks to generate everything at once.)*
+   - **Pass 2 — Full Storyboard & Execution Pack Compilation:** Once the ID confirms the lesson arc and interactive prototype(s), compile the complete Lesson-by-Lesson Confluence Storyboard, stripped Magic-Import `.docx`, downloadable `.html` assets, and Insertion Manifest.
+
+---
+
+## 2. Pedagogical Blueprints & Rise Block Architecture Rules
+
+Consult `references/rise-block-and-magic-import-guide.md` and `interactive-code-and-visuals`, enforcing:
+1. **Zero "Scroll of Death" & Zero Cookie-Cutter Monotony:** Never place more than **2 consecutive prose text blocks** (~120 words max per block) without an interactive block, visual explainer, or decision check—and vary lesson arcs intentionally across the course instead of repeating `Read -> Tabs -> Quiz` in every lesson.
+2. **"Signature Interaction" Balance (Native Blocks for Structure + 1–2 Custom `Code` Blocks Where Native Falls Short):**
+   - **Native Rise 360 Blocks (Default for Clean Chunking & Standard Checks):**
+     - *Chunked Comparisons / Categories:* `Tabs` (3–4 tabs max; tab titles **≤28 chars** EN) or `Accordion` (3–5 items max; item titles **≤55 chars** EN) for +30% i18n expansion.
+     - *Sequential Workflows:* `Process` block (4–7 steps; step titles **≤40 chars** EN) or `Timeline`.
+     - *Concept vs. Example / Term Recall:* `Flashcard Grid` (front **≤60 chars**, back **≤140 chars** EN) or `Sorting Activity` (2–3 categories, 6–8 cards; card text **≤55 chars** EN; verify keyboard-accessible alternative).
+     - *UI / Diagram Exploration:* `Labeled Graphic` (markers on clean screenshot with **zero baked-in raster sentences**) or an **HTML/SVG Visual Explainer (`Code` Block)** when diagrams contain process labels that must localize cleanly!
+     - *Dialogue Practice (`BO-*`):* **Rise `Scenario` Block** (3 realistic options **≤105 chars** EN each: *Optimal*, *Suboptimal/Common Mistake*, *Critical Error*, with consequence-driven feedback) or contextual `Knowledge Check`.
+   - **Custom Native Rise `Code` Blocks (1–2 High-Impact Signature Interactions per Module via `interactive-code-and-visuals`):**
+     - Use Rise's native **`Code` Block** (self-contained single-file HTML/CSS/JS, zero external CDNs, top-of-file `COPY` JSON string isolation, "Seamless Rise Native+" CSS tokens, optional `postMessage({ type: 'complete' }, '*')` Continue-gate hook) for *Worked-Example Redline Inspectors*, *Interactive Decision Routers (printable as Job Aids)*, *What-If Sliders/Calculators*, *Safe Form/Prompt Sandboxes*, *Confidence-Weighted Self-Checks*, and *Localization-Safe HTML/SVG Visual Explainers*.
 3. **Assessment Design (Final Quiz / Inline Checks):**
-   - Every `BO-*` objective must be tested via workplace application scenarios—never trivial definition recall.
-   - Write specific rationale feedback for both correct and incorrect responses.
+   - Every `BO-*` objective must be tested via workplace application scenarios—never trivial definition recall—with specific rationale feedback for both correct and incorrect responses.
 
 ---
 
@@ -46,21 +47,24 @@ Consult `references/rise-block-and-magic-import-guide.md` and enforce:
 
 ### Deliverable A: Confluence Storyboard (`[JIRA-KEY] <Title> — Rise 360 Storyboard`)
 1. **Universal Storyboard Header Block (Top of Page):**
-   Include a Markdown table with: `Jira Story` (`[LND-YYY]`), `Parent LDS` (link to `[LND-XXX]`), `Deliverable ID & Modality` (`DEL-XX — Rise 360`), `Traces to Objectives` (`BO-*`), `Draft Status` (`In Authoring` | `Passed @qa-review` | `In SME Review` | `Lead Locked (en)`), `Domain Glossary & DNT` (link), `Authoring Execution Pack` (`[LND-YYY]-Rise-Magic-Import.docx`), and `Live Built Asset / Review URL` (Review 360 placeholder).
-2. **Course Metadata & Theme Notes:** Title, Est. Seat Time, Pass Mark/Completion Rule (`Track using Quiz Result` vs. `100% Lessons Viewed`).
+   Markdown table with: `Jira Story` (`[LND-YYY]`), `Parent LDS` (link to `[LND-XXX]`), `Deliverable ID & Modality` (`DEL-XX — Rise 360`), `Traces to Objectives` (`BO-*`), `Draft Status` (`In Authoring` | `Passed @qa-review` | `In SME Review` | `Lead Locked (en)`), `Domain Glossary & DNT` (link), `Authoring Execution Pack` (`[LND-YYY]-Rise-Magic-Import.docx` + `[LND-YYY]-B*.*.html` Code Blocks), and `Live Built Asset / Review URL` (Review 360 placeholder).
+2. **Course Metadata, Pedagogical Blueprints & Theme Notes:** Title, Est. Seat Time, Lesson Blueprint summary, Pass Mark/Completion Rule (`Track using Quiz Result` vs. `100% Lessons Viewed`).
 3. **Lesson-by-Lesson Block Table / Sequence:** For each block (`B1.1`, `B1.2`, ...):
-   - `Rise Block Type`
-   - `Traces to BO-*`
-   - `Exact Learner-Facing Copy` (Lesson titles **≤52 chars**, Tab headers **≤28 chars**, Continue button labels **≤22 chars** EN)
+   - `Rise Block Type` (native block name OR `Code Block (<Archetype>)`) & `Traces to BO-*`
+   - `Exact Learner-Facing Copy` (Lesson titles **≤52 chars**, Tab headers **≤28 chars**, Continue button labels **≤22 chars** EN) — for `Code` Blocks, render a clean, code-free **SME Logic, Inputs & Feedback Table** inline so SMEs verify every rule without reading HTML/JS!
    - `Visual / Media Asset & WCAG Alt-Text` (or `Alt: ""` if decorative)
-   - `Interaction / Branching Logic & Feedback`
+   - `Interaction / Branching Logic, Feedback & Continue-Gate Rule`
+4. **Appendix: Canonical Interactive Code Assets (Bottom of Confluence Page):**
+   - Include the verbatim single-file `.html` source code (with top-of-file `COPY` JSON isolated) for every custom `Code` Block inside a labeled Appendix section so **Agent 4 (`@qa-review` and `@localize-pack`)** has zero-drop access in fresh sessions.
 
 ### Deliverable B: Rise 360 Execution Pack
-Generate two ready-to-use build accelerators:
-1. **Downloadable Magic-Import Source Document (`[JIRA-KEY]-Rise-Magic-Import.docx` or `.md` generated in Chat via File Creation tool):**
-   - Cleanly structured with `# Course Title`, `## Lesson 1: <Title>`, `### <Concept Heading>`, concise bulleted source content, and zero internal `[BO-1]`/`[Alt-text]` tags so **Rise 360 AI Course Draft / Magic Import** parses lesson boundaries, interactive summaries, and quiz items cleanly in one upload (the ID downloads this file from chat and saves a copy to SharePoint `/02-Authoring-Packs/`).
-2. **Articulate AI Assistant Inline Prompt Pack:**
-   - Copy-paste prompts for blocks where Rise's inline **AI Block Generator** shines (e.g., *Scenario Block multi-turn branching setup prompt*, *Sorting Activity prompt*, *AI Image generation style prompt* so all generated illustrations share one cohesive visual style).
+Generate three coordinated build accelerators:
+1. **Downloadable Magic-Import Source Document (`[JIRA-KEY]-Rise-Magic-Import.docx` or `.md` generated in Chat via File Creation):**
+   - Cleanly structured with `# Course Title`, `## Lesson 1: <Title>`, `### <Concept Heading>`, concise bulleted native-block content, and **zero internal `[BO-1]`/`[Alt-text]` tags or raw HTML code** so **Rise 360 AI Course Draft / Magic Import** parses native lessons cleanly in one upload. Where a custom `Code` Block sits, include only a natural 1-sentence learner lead-in (never `[INSERT CODE BLOCK]` metadata that Magic Import turns into learner prose!).
+2. **Downloadable `.html` Code Block File(s) + Step-by-Step Code Block Insertion Manifest:**
+   - Export each self-contained `[JIRA-KEY]-<BlockID>-<Slug>.html` file via File Creation (for direct paste into Rise's `Code` block and backup in SharePoint `/02-Authoring-Packs/`), paired with a compact **Insertion Manifest Table**: `Block ID & File` | `Insert in Lesson & After Heading` | `Add Rise Continue Divider ("Complete Block Directly Above")?`.
+3. **Articulate AI Assistant Inline Prompt Pack:**
+   - Copy-paste prompts for native Rise AI blocks (*Scenario Block multi-turn setup prompt*, *Sorting/Quiz prompt*, *Cohesive AI Image style prompt* with zero embedded text).
 
 ---
 

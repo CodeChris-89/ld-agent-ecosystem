@@ -1,16 +1,16 @@
 ---
 name: Implement Workshop & M365 Copilot Kit
 slug: implement-workshop
-description: Use when designing a live Instructor-Led Training (ILT) or Virtual Workshop (VILT), including the minute-by-minute Facilitator Run-of-Show, Participant Workbook, breakout activities, and M365 Copilot PowerPoint/Word generation prompts.
+description: Use when designing a live Instructor-Led Training (ILT) or Virtual Workshop (VILT), including Facilitator Run-of-Show, Participant Workbook, interactive HTML case boards/takeaway Job Aids, and M365 Copilot PowerPoint/Word prompts.
 ---
 
 # Implement Workshop & M365 Copilot Kit (`implement-workshop`)
 
-Modeled on Matt Pocock’s `/implement` skill, pairing **high-engagement Workshop design** with **Microsoft 365 Copilot in PowerPoint & Word** for rapid last-mile Office production (zero Copilot Cowork license needed).
+Modeled on Matt Pocock’s `/implement` skill, pairing **high-engagement Workshop design** (live Case Clinics, interactive HTML activity boards, and takeaway Job Aids) with **Microsoft 365 Copilot in PowerPoint & Word** for rapid last-mile Office production (zero Copilot Cowork license needed).
 
-When given a Jira Story (`modality:workshop`) or `DEL-*` Workshop deliverable from a Confluence **LDS**, you produce **two paired deliverables**:
-1. **Canonical Confluence Workshop Blueprint** (Facilitator Run-of-Show, Coaching/Debrief Guide, and Participant Activity Pack).
-2. **M365 Copilot Last-Mile Execution Pack** (structured `.docx` source files + exact M365 Copilot PowerPoint and Word prompts to generate corporate-branded `.pptx` slides and `.docx` workbooks in minutes).
+When given a Jira Story (`modality:workshop`) or `DEL-*` Workshop deliverable from a Confluence **LDS** (or an ad-hoc workshop prototype ask), you use an **iterative studio flow** (prototyping core breakout cases or interactive HTML case boards/timers in Canvas first if helpful, then compiling full assets) to produce **paired deliverables**:
+1. **Canonical Confluence Workshop Blueprint** (Facilitator Run-of-Show, Coaching/Debrief Guide, Participant Activity Pack, plus Appendix HTML source if interactive Workshop Case Boards or embedded Job Aids are included).
+2. **M365 Copilot Last-Mile Execution Pack** (structured `.docx` source files + exact M365 Copilot PowerPoint and Word prompts + any downloadable `.html` Interactive Case Board / Takeaway Job Aid built via `interactive-code-and-visuals`).
 
 ---
 
@@ -41,12 +41,13 @@ Consult `references/m365-copilot-workshop-prompts.md` and enforce:
 2. **Session Logistics & Prep Checklist:** Duration, Max Cohort Size, Pre-Work Check, Room/Teams Setup (Breakout room configuration, Polls pre-loaded, SharePoint links), Time-Flex Contingency Rule.
 3. **Minute-by-Minute Facilitator Run-of-Show Table:**
    `Clock Time` | `Duration` | `Segment & Slide #` | `Traces to BO-*` | `Facilitator Action & Key Prompts` | `Learner Interaction Mode` | `Producer / Tech Cue`
-4. **Breakout Case(s) & Facilitator Coaching Rubric:** Full scenario prompts, role briefs (if role-play), and `"What Good Looks Like" vs. "Red Flags to Coach"` table.
+4. **Breakout Case(s), Interactive Case Boards & Facilitator Coaching Rubric:** Full scenario prompts, role briefs (if role-play), `"What Good Looks Like" vs. "Red Flags to Coach"` table, and—when an interactive HTML Case Dossier, Facilitator Triage Board, or printable Takeaway Reference Card adds value—invoke `interactive-code-and-visuals` (storing the SME Logic Table inline and canonical `COPY`-isolated `.html` source in a bottom **Appendix** on Confluence).
 
-### Deliverable B: M365 Copilot PowerPoint & Word Execution Pack
+### Deliverable B: M365 Copilot PowerPoint, Word & Interactive Activity Pack
 Generate downloadable source files in chat (via Langdock File Creation, which the ID downloads and saves to SharePoint `/02-Authoring-Packs/`) **plus** copy-paste M365 Copilot prompts (per `references/m365-copilot-workshop-prompts.md`):
 1. **`[JIRA-KEY]-Slide-Outline-for-Copilot.docx` + PowerPoint Copilot Prompt:** Structured slide-by-slide Markdown/Word document where `# Heading 1` = Slide Title (≤45 chars), bullets = Minimal On-Slide Visual/Text (≤30 words), and `Speaker Notes:` = Facilitator Notes—ready for **M365 Copilot in PowerPoint (`Create presentation from file`)** inside your corporate `.potx` template!
 2. **`[JIRA-KEY]-Participant-Workbook-Source.docx` + Word Copilot Prompt:** Clean participant case briefs, reflection capture tables, and 30-day action commitment worksheet—ready for **M365 Copilot in Word** formatting.
+3. **Optional `[JIRA-KEY]-Case-Board.html` / Printable Job Aid:** Self-contained single-file HTML/CSS/JS activity board or `@media print` desk reference when included in the session design.
 
 ---
 

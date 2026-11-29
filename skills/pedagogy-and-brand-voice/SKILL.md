@@ -1,7 +1,7 @@
 ---
 name: Pedagogy, Modality & Brand Standards
 slug: pedagogy-and-brand-voice
-description: Use whenever designing learning objectives, choosing training modalities (Articulate Rise, Synthesia, WalkMe, or Workshop), drafting storyboards/scripts/microcopy, or auditing instructional quality, brand tone, accessibility, and localization readiness.
+description: Use whenever designing learning objectives, choosing training modalities (Articulate Rise, Synthesia, WalkMe, Workshop, or Interactive Job Aid) and pedagogical lesson blueprints, drafting storyboards/scripts/interactive code blocks, or auditing instructional quality, brand tone, accessibility, and localization readiness.
 ---
 
 # Pedagogy, Modality & Brand Standards
@@ -12,19 +12,29 @@ You are enforcing our L&D team's non-negotiable standards for **instructional ri
 
 ## 1. Evidence-Based Instructional Design Rules (Action Mapping)
 
-1. **Behavior Over Information Dumps:** Training exists to change observable on-the-job behavior, never to "cover slides" or recite policy pages. If a learner can look up reference data in 10 seconds at the moment of need, put it in **WalkMe** or a linked **Job Aid**, not in memorization quizzes.
+1. **Behavior Over Information Dumps:** Training exists to change observable on-the-job behavior, never to "cover slides" or recite policy pages. If a learner can look up reference data in 10 seconds at the moment of need, put it in **WalkMe** or a standalone **Interactive / Printable Job Aid (`modality:job-aid`)**, not in memorization quizzes.
 2. **Observable Learning Objectives (`BO-*`):**
    - Every objective must follow: **Condition + Active Bloom's Verb + Observable Action + Real-World Criterion**.
    - **Forbidden passive verbs:** *understand, know, learn about, appreciate, become familiar with, be aware of*.
    - **Preferred active verbs:** *diagnose, configure, classify, route, escalate, validate, negotiate, resolve*.
-3. **Practice Mirrors Reality:**
-   - At least **40% of learner seat time** in Rise or Workshops must involve active decision-making, sorting, scenario judgment, or hands-on practice—never >3 consecutive screens of passive reading.
+3. **Practice Mirrors Reality & Format Diversity (Ban Cookie-Cutter Courses):**
+   - At least **40% of learner seat time** in Rise or Workshops must involve active decision-making, redline inspection, trade-off exploration, scenario judgment, or hands-on practice—never >3 consecutive screens of passive reading.
    - Distractors in multiple-choice and branching scenarios must represent **plausible real-world mistakes** surfaced by SMEs—never silly or obviously wrong throwaway options.
-4. **Respect Cognitive Load:**
+   - **Select Intentional Pedagogical Lesson Blueprints (Never Default to `"Read -> Tabs -> Quiz"`):** Match every Rise lesson or Workshop segment to the cognitive challenge:
+     1. **Challenge-First (*Diagnostic Test-First*):** Drop experienced learners directly into a realistic workplace triage/decision case *first*, then unpack only the rules where mistakes occur.
+     2. **Worked Example → Faded Practice → Independent Sim:** Walk through an expert redlining a real quote/email/prompt, ask the learner to spot the missing flaw in Case 2, then run an unassisted Case 3.
+     3. **Contrastive Cases (*Side-by-Side Comparison*):** Place a weak vs. strong real-world artifact side by side so learners deduce the governing quality criteria before seeing the rule.
+     4. **Micro-Reference + Rapid Triage Drill:** Pair a compact interactive decision router with 3–4 rapid-fire 30-second workplace edge cases.
+     5. **Live Case Clinic & Coaching Simulation (*Workshop*):** Pre-read context asynchronously, then spend live time on multi-role case clinics, live rubrics, and takeaway Job Aids.
+4. **The "Signature Interaction" Balance (Native Rise Blocks vs. Custom HTML Code Blocks):**
+   - Use **native Rise 360 blocks** (`Tabs`, `Accordion`, `Process`, `Scenario`, `Knowledge Check`) for clean structural chunking and standard checks.
+   - Proactively design **1–2 high-impact custom HTML `Code` Blocks or HTML/SVG Visual Explainers** (via `interactive-code-and-visuals`) per standard Rise module specifically where native blocks fall flat—such as *Spot-the-Risk artifact inspectors*, *What-If trade-off sliders*, *Interactive Decision Routers*, *Safe Form/Prompt Sandboxes*, or *localization-safe SVG mental models*. Never write custom code merely to replicate native `Tabs` or `Flashcards`.
+5. **Respect Cognitive Load:**
    - **Articulate Rise 360:** Max 15–20 minutes per module (split larger programs into micro-modules). Chunk prose so no single text block exceeds ~120 words before a visual, structured list, or interaction.
    - **Synthesia Video:** Target **90 seconds to 3 minutes** per video (hard ceiling: 4 minutes). One core concept per video.
    - **WalkMe:** Target **4–7 steps maximum** per Smart Walk-Thru. If a process has 18 steps, split into logical sub-flows or pair a Launcher with field-level SmartTips.
    - **Workshops (ILT/VILT):** Enforce the **10-minute interaction rule** in VILT (polls, chat waterfall, case annotation, or breakout every ≤10 minutes) and allocate ≥50% of total session time to guided practice and debrief.
+   - **Interactive / Printable Job Aids (`modality:job-aid`):** Solve moment-of-need triage or reference in **<60 seconds** of lookup time, with clean `@media print` 1–2 page formatting.
 
 ---
 
@@ -55,8 +65,8 @@ Write all learner-facing copy (Rise blocks, Synthesia spoken narration, WalkMe m
 2. **135 WPM Voiceover Ceiling:** Write English Lead Synthesia narration at **130–140 words per minute** (not 165+ WPM) so localized voiceovers with higher syllable counts (`de-DE`, `it-IT`, `pl-PL`, `ro-RO`) fit existing scene animations without rushing.
 3. **Inflection-Safe Quoted UI Strings:** Because **Polish, Czech, German, and Romanian** inflect nouns by grammatical case, always enclose literal software UI labels in **bold double quotes** (`"Submit for Approval"`) and avoid embedding bare UI strings inside case-dependent clauses.
 4. **Ban Untranslatable Idioms & Ambiguous Formats:** Avoid sports metaphors (*"slam dunk"*, *"ballpark"*, *"move the goalposts"*), pop-culture jokes, puns, or region-locked date formats (`MM/DD/YY` → use unambiguous `28 Nov 2026` or ISO context).
-5. **Zero Text Baked into Raster Graphics:** Never design diagrams or callouts that flatten sentences inside `.png`/`.jpg` images. Put callout text in native Rise blocks, Synthesia text layers, or editable PowerPoint shapes so XLIFF and translators can localize them cleanly (preserving UTF-8 diacritics across Polish, Czech, Romanian comma-below `ș/ț`, Swedish, and German).
+5. **Zero Text Baked into Raster Graphics (Use Native Layers or HTML/SVG Visual Explainers):** Never design diagrams or callouts that flatten sentences inside `.png`/`.jpg` images. Put callout text in native Rise blocks, Synthesia text layers, editable PowerPoint shapes, or **HTML/SVG Visual Explainers (`interactive-code-and-visuals`) with top-of-file `COPY` JSON string isolation** so XLIFF and `@localize-pack` localize them cleanly (preserving UTF-8 diacritics across Polish, Czech, Romanian comma-below `ș/ț`, Swedish, and German).
 6. **Accessibility (WCAG 2.1 AA):**
-   - Provide descriptive functional alt text for every instructional graphic (mark purely decorative visuals as `Alt: ""`).
+   - Provide descriptive functional alt text for every instructional graphic (mark purely decorative visuals as `Alt: ""`; use `role="img"` + `<title>` on informative inline SVGs).
    - Require closed captions/transcripts on every video/audio element.
-   - Never rely solely on color (*"Click the green button"*) or unassisted drag-and-drop without a keyboard-accessible alternative.
+   - Never rely solely on color (*"Click the green button"*), fixed pixel heights that clip zoomed/translated text, or unassisted drag-and-drop without a keyboard-accessible native HTML alternative (`<button>`, `<input>`, `:focus-visible`, `aria-live="polite"`).

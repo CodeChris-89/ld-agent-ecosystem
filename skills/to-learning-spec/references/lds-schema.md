@@ -32,15 +32,16 @@ Use this checklist and Markdown skeleton when generating `[LND-XXX] Learning Des
 | :--- | :--- | :--- | :--- |
 
 ## 4. Blended Modality Architecture
-| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop`) | Target Segment | Est. Seat Time / Length | Traces to Objectives | Embed / Delivery Target |
+| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop` \| `Job Aid`) | Target Segment | Est. Seat Time / Length | Traces to Objectives | Embed / Delivery Target |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 
 ## 5. Component-by-Component Content Outline
 ### `DEL-01`: <Title> (<Modality>)
-- **Core Purpose & Scope:**
+- **Core Purpose & Pedagogical Blueprint:** *(e.g., Challenge-First, Worked Example -> Faded Practice, Contrastive Cases, Rapid Triage Drill, Live Case Clinic)*
 - **Structure / Lesson / Scene / Step Plan:**
+- **Signature Interactive Code Blocks / SVG Visuals (if Rise, Workshop, or Job Aid):** *(e.g., 1–2 custom HTML `Code` Blocks or HTML/SVG Visual Explainers where native blocks fall short)*
 - **Visual, Environment, or Media Inputs Needed:**
-- **Modality-Specific Localization Note:**
+- **Modality-Specific Localization Note:** *(including top-of-file `COPY` JSON isolation on any custom `.html` assets)*
 
 ## 6. Localization, Accessibility & Compliance Contract
 - **Accessibility Bar (WCAG 2.1 AA):**
@@ -59,5 +60,5 @@ Use this checklist and Markdown skeleton when generating `[LND-XXX] Learning Des
 ## 8. Jira Deliverables & Traceability Index (Populated by Agent 2 `@to-jira-tickets`)
 | Deliverable ID | Modality / Type | Jira Issue Key & Summary | Language Scope | Blocked By (`6. Lead Locked` Gate) | Canonical Confluence Storyboard / Pack Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `<DEL-01>` | `<Modality>` | `<To be populated by @to-jira-tickets>` | `lang:lead-en` | `Epic [LND-XXX] LDS Approved` | `[LND-YYY] <Title> — <Rise 360 Storyboard \| Synthesia Script \| WalkMe Blueprint \| Workshop Blueprint>` |
+| `<DEL-01>` | `<Modality>` | `<To be populated by @to-jira-tickets>` | `lang:lead-en` | `Epic [LND-XXX] LDS Approved` | `[LND-YYY] <Title> — <Rise 360 Storyboard \| Synthesia Script \| WalkMe Blueprint \| Workshop Blueprint \| Interactive Job Aid Blueprint>` |
 ```

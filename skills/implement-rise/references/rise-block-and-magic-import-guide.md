@@ -17,20 +17,39 @@ Keep **English (`en`) Lead** copy within the **Lead (`en`) Safe Target** column 
 
 ---
 
-## 2. Structuring Documents for Rise 360 Magic Import / AI Course Draft
+## 2. Native Blocks vs. Custom HTML `Code` Blocks Decision Matrix
 
-When exporting the **Magic Import `.docx` / `.md` file**, follow these structural rules so Rise AI parses lessons cleanly:
-1. **Strip Internal Storyboard Metadata:** Exclude internal `[BO-1]`, `[Alt-text:]`, and `[Reviewer Note:]` tags from the Magic Import `.docx`—Rise AI otherwise tries to turn metadata into learner prose! Keep metadata in the **Confluence Storyboard** only.
+Use **native Rise blocks** for clean structural chunking and **1–2 Signature Custom HTML `Code` Blocks** (via `interactive-code-and-visuals`) where native templates flatten real-world cognition:
+
+| Learning Need | Use Native Rise 360 Block When... | Upgrade to Custom Rise `Code` Block When... |
+| :--- | :--- | :--- |
+| **Comparing 3–4 Categories / Rules** | Clean summary text fits in `Tabs` or `Accordion` | Learners need a **Contrastive Artifact Toggle** (e.g., flipping live between a weak vs. strong quote/prompt with annotated callouts) |
+| **Diagrams & Process Architecture** | Static screenshot works with `Labeled Graphic` pins | Diagram contains **text labels/swimlanes that must localize cleanly** without raster `.png` rework → build an **HTML/SVG Visual Explainer** |
+| **Policy / Routing Rules** | Linear 4–6 step sequence fits `Process` block | Multi-criteria **Interactive Decision Router** (`If X + Y -> Route Z`) that also prints cleanly (`@media print`) as a desk Job Aid |
+| **Error Detection & Judgment (`BO-*`)** | Simple 3-choice verbal dialogue fits `Scenario` block | Learners must **inspect a realistic document/quote/email/form** (*Spot-the-Risk Redline Inspector*) or test **What-If Sliders / Safe Form Sandboxes** |
+
+---
+
+## 3. Structuring Documents for Rise 360 Magic Import + Code Block Insertion Manifest
+
+When exporting the **Magic Import `.docx` / `.md` file**, follow these structural rules so Rise AI parses native lessons cleanly while custom `Code` Blocks slot in seamlessly afterward:
+1. **Strip Internal Metadata & Raw Code from Magic Import:** Exclude `[BO-1]`, `[Alt-text:]`, `[Reviewer Note:]`, `[INSERT CODE BLOCK]`, and raw HTML/JS from `[JIRA-KEY]-Rise-Magic-Import.docx`—Rise AI otherwise turns tags/code into learner paragraphs! Keep metadata and Appendix HTML source in the **Confluence Storyboard** and standalone `.html` files only.
 2. **Strict Heading Hierarchy:**
    - `# Course Title` (Document Title)
    - `## Lesson 1: <Action-Oriented Title>` (Creates Lesson boundary)
    - `### <Concept / Interaction Heading>` (Creates Block group boundary)
-3. **Structured Lists & Tables Over Dense Paragraphs:**
+3. **Structured Lists Over Dense Paragraphs:**
    - Format Tab/Accordion content as `**Item Label:** Concise explanation` lists so Rise's **Convert Block / AI Block** transforms them into `Accordion`, `Tabs`, or `Process` in 1 click.
+4. **Pair with a Step-by-Step Code Block Insertion Manifest:**
+   Whenever the module includes custom HTML `Code` Blocks, output this exact build table alongside the downloadable `.html` files:
+
+   | Block ID | Downloadable `.html` File | Insert in Rise Lesson & Anchor Heading | Rise `Continue` Divider Setting |
+   | :--- | :--- | :--- | :--- |
+   | `B2.2` | `[LND-103]-B2.2-Quote-Redline.html` | Lesson 2, immediately below `### Inspect the Draft Quote` | Add `Continue` block → **Complete Block Directly Above** (`"Continue to Debrief"`) |
 
 ---
 
-## 3. Articulate AI Assistant Inline Prompt Templates
+## 4. Articulate AI Assistant Inline Prompt Templates
 
 Include filled-in versions of these prompts in every **Rise Execution Pack**:
 

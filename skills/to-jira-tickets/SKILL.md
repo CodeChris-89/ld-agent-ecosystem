@@ -27,12 +27,13 @@ Consult `references/ticket-dependency-rules.md` and construct the hierarchy as f
 
 1. **Parent Epic** (tracks `1. Intake` → `2. Discovery & Spec`; create if not already created at intake): `[Initiative Shortcode] <Initiative Title>`, linking directly to the Confluence LDS and SharePoint root folder. Do **not** create a separate `modality:spec` Story; the Parent Epic itself holds the LDS approval gate before `DEL-01..0N` Stories fan out into `3. Ready for Build`.
 2. **One English Lead Deliverable Story per `DEL-*` in the LDS (`lang:lead-en`):**
-   - Summary format: `[DEL-XX][Rise|Synthesia|WalkMe|Workshop] <Deliverable Title> (Lead EN)`
+   - Summary format: `[DEL-XX][Rise|Synthesia|WalkMe|Workshop|JobAid] <Deliverable Title> (Lead EN)`
+   - Modality label: `modality:rise`, `modality:synthesia`, `modality:walkme`, `modality:workshop`, or `modality:job-aid`.
    - If the project selected `None (English Only)` for target languages, also attach label `i18n:none` and generate **zero** Localization Stories.
    - Include standard Sub-tasks where helpful:
-     - `Draft Storyboard & Tool Execution Pack`
+     - `Prototype Signature Interactions (Canvas) & Draft Storyboard + Execution Pack`
      - `Fresh-Context @qa-review & Remediation`
-     - `Build Asset in <Authoring Tool> & SME Sign-Off`
+     - `Build Asset in <Authoring Tool / SharePoint> & SME Sign-Off`
 3. **Per-Project Localization Stories (Only for Languages Selected in the LDS):**
    - Read the exact subset of target languages chosen for this project in the LDS (from `{German de-DE, Dutch nl-NL, Swedish sv-SE, Polish pl-PL, Czech cs-CZ, Romanian ro-RO, Italian it-IT}`). Never create tickets for unselected languages.
    - Default to **1 Localization Story per Deliverable** (Note: inside Agent 4, `@localize-pack` will execute 1 language per turn to prevent LLM output truncation):
@@ -50,9 +51,9 @@ Consult `references/ticket-dependency-rules.md` and construct the hierarchy as f
 Populate every Jira Story description with:
 - **Canonical Pointers:** Parent Epic, Confluence LDS URL, Deliverable ID (`DEL-XX`), Confluence Glossary & DNT URL, SharePoint Initiative Folder (or chat file download/upload note).
 - **Scope & Traceability:** Modality, Language Scope, Target Segment, `BO-*` objectives covered, Target Length/Seat Time.
-- **Deliverable Contract:** Exact modality-suffixed Confluence Storyboard title to create (`[LND-YYY] <Title> — Rise 360 Storyboard`, `— Synthesia Script`, `— WalkMe Blueprint`, `— Workshop Blueprint`, or `— Localization Pack (<Locale>)`) + exact downloadable Tool Execution Pack required + built asset link placeholder.
+- **Deliverable Contract:** Exact modality-suffixed Confluence Storyboard title to create (`[LND-YYY] <Title> — Rise 360 Storyboard`, `— Synthesia Script`, `— WalkMe Blueprint`, `— Workshop Blueprint`, `— Interactive Job Aid Blueprint`, or `— Localization Pack (<Locale>)`) + exact downloadable Tool Execution Pack required (including any Signature `.html` Code Blocks / Job Aid files) + built asset link placeholder.
 - **Dependencies:** `Blocked By` and `Blocks`.
-- **Acceptance Criteria Checklist** (including +30% i18n text headroom / ≤135 WPM voiceover rules, `@qa-review` pass with zero Blockers before SME review, and SME sign-off).
+- **Acceptance Criteria Checklist** (including +30% i18n text headroom / ≤135 WPM voiceover rules, `COPY` JSON string isolation on any custom `.html` Code Blocks/Job Aids, `@qa-review` pass with zero Blockers before SME review, and SME sign-off).
 
 ---
 

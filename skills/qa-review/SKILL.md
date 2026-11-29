@@ -1,7 +1,7 @@
 ---
 name: L&D Storyboard, Spec & i18n QA Review
 slug: qa-review
-description: Use when reviewing, auditing, or QA-checking a storyboard, Synthesia script, WalkMe blueprint, Workshop run-of-show, or translated module against its Confluence Learning Design Spec, pedagogical standards, glossary, accessibility, and localization rules.
+description: Use when reviewing, auditing, or QA-checking a Rise storyboard (including custom HTML Code Blocks), Synthesia script, WalkMe blueprint, Workshop run-of-show, Interactive Job Aid, or translated module against its Confluence Learning Design Spec, pedagogical standards, glossary, accessibility, and localization rules.
 ---
 
 # L&D Storyboard, Spec & i18n QA Review (`qa-review`)
@@ -29,11 +29,11 @@ A review without explicit standards falls back on generic praise or nitpicks. Yo
 
 Inspect every lesson, scene, step, or workshop segment across all six lenses (detailed in `references/modality-and-i18n-qa-rubric.md`):
 1. **`[Spec Drift]`:** Are all mapped `BO-*` objectives actively practiced and assessed? Did out-of-scope lore creep back in?
-2. **`[Pedagogy]`:** Any >3 consecutive passive reading screens? Trivial throwaway quiz distractors? Missing consequence-based scenario feedback? Lecture-heavy workshop segments violating the 10-minute VILT interaction rule?
-3. **`[Modality Fit]`:** Exceeded Rise block char targets? Synthesia script >140 WPM or static avatar >25s? WalkMe Walk-Thru >7 steps, redundant *"Click Save to save"* copy, or missing WalkMe Goal?
-4. **`[Glossary & Brand]`:** Used deprecated synonyms? Unquoted UI labels? Corporate/L&D clichés (*"Welcome to this exciting course"* / *"In today's fast-paced world"*)?
-5. **`[Accessibility]`:** Missing functional alt-text, missing closed-caption/phonetic separation, color-only cues, or inaccessible drag-and-drop gates?
-6. **`[Localization Readiness]`:** Violated +30% text expansion headroom on headers/buttons/balloons? Idioms/sports metaphors? Text baked inside `.png` graphics? Unmarked `DNT` UI strings?
+2. **`[Pedagogy]`:** Any >2 consecutive passive reading blocks or cookie-cutter `Read -> Tabs -> Quiz` monotony across lessons? Trivial throwaway quiz distractors? Missing consequence-based scenario/inspector feedback? Missed opportunity for a Signature Interactive `Code` Block where native blocks flatten `BO-*` practice—or conversely, overengineered custom JS just to mimic native `Tabs`?
+3. **`[Modality & Code Asset Fit]`:** Exceeded Rise block char targets or leaked raw HTML/tags into Magic Import `.docx`? External CDN dependencies, purple-gradient AI slop, or nested outer scrollbars inside Appendix `.html` Code Blocks / Job Aids? Synthesia script >140 WPM or static avatar >25s? WalkMe Walk-Thru >7 steps, redundant *"Click Save to save"* copy, or missing WalkMe Goal?
+4. **`[Glossary & Brand]`:** Used deprecated synonyms? Unquoted UI labels? Corporate/L&D clichés (*"Welcome to this exciting course"* / *"In today's fast-paced world"*) or emoji badge spam?
+5. **`[Accessibility]`:** Missing functional alt-text (`role="img"` + `<title>` on informative SVGs), missing closed-caption/phonetic separation, color-only cues, `<div onclick>` instead of native `<button>`/`<input>`, missing `:focus-visible` / `aria-live="polite"` in custom `.html` widgets, or inaccessible drag-and-drop gates?
+6. **`[Localization Readiness]`:** Violated +30% text expansion headroom or used fixed pixel `height` in CSS that clips German/Polish text? Hardcoded learner strings outside top-of-file `const COPY = { ... }` in Appendix `.html` Code Blocks / Job Aids? Idioms/sports metaphors? Text baked inside `.png` graphics? Unmarked `DNT` UI strings?
 
 ---
 

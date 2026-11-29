@@ -4,7 +4,7 @@
 
 | Dimension | Allowed Labels |
 | :--- | :--- |
-| **Modality** | `modality:rise`, `modality:synthesia`, `modality:walkme`, `modality:workshop`, `modality:localization` |
+| **Modality** | `modality:rise`, `modality:synthesia`, `modality:walkme`, `modality:workshop`, `modality:job-aid`, `modality:localization` |
 | **Language** | Mandatory Lead: `lang:lead-en` (plus `i18n:none` if English-only); Per-Project Options: `lang:de-DE`, `lang:nl-NL`, `lang:sv-SE`, `lang:pl-PL`, `lang:cs-CZ`, `lang:ro-RO`, `lang:it-IT` |
 | **Readiness / Gate** | `needs-sme-input`, `ready-for-agent`, `qa-passed`, `lead-locked` |
 
@@ -44,24 +44,24 @@ The **Parent Epic (`[LND-XXX]`)** tracks `1. Intake` → `2. Discovery & Spec`. 
 - **SharePoint Source Folder:** </Sites/LD-Production/Initiatives/LND-XXX/> (or upload/download files directly in Langdock Chat)
 
 ## Scope & Behavioral Alignment
-- **Modality:** <Articulate Rise 360 | Synthesia | WalkMe | Workshop | Localization Pack>
+- **Modality:** <Articulate Rise 360 | Synthesia | WalkMe | Workshop | Interactive Job Aid | Localization Pack>
 - **Language Scope:** <Lead EN (lang:lead-en) | Selected Target Locales from de-DE, nl-NL, sv-SE, pl-PL, cs-CZ, ro-RO, it-IT>
 - **Target Audience:** <Segment>
 - **Traces to Objectives:** <BO-1, BO-2>
 - **Target Seat Time / Length:** <Length>
 
 ## Deliverable Contract
-1. **Confluence Storyboard / Blueprint Page:** `[<JIRA-KEY>] <Title> — <Rise 360 Storyboard | Synthesia Script | WalkMe Blueprint | Workshop Blueprint | Localization Pack (<Locale>)>`
-2. **Tool-Native Execution Pack:** <Downloadable file generated in chat (.docx/.md/.csv) + inline prompts saved to SharePoint /02-Authoring-Packs/>
-3. **Built Asset Link:** <Review 360 / Synthesia URL / WalkMe Editor Flow / SharePoint PPTX>
+1. **Confluence Storyboard / Blueprint Page:** `[<JIRA-KEY>] <Title> — <Rise 360 Storyboard | Synthesia Script | WalkMe Blueprint | Workshop Blueprint | Interactive Job Aid Blueprint | Localization Pack (<Locale>)>`
+2. **Tool-Native Execution Pack:** <Downloadable file generated in chat (.docx/.md/.csv/.html) + Code Block Insertion Manifest / inline prompts saved to SharePoint /02-Authoring-Packs/>
+3. **Built Asset Link:** <Review 360 / Synthesia URL / WalkMe Editor Flow / SharePoint PPTX or HTML Job Aid>
 
 ## Dependencies
 - **Blocked By:** <Keys or None>
 - **Blocks:** <Downstream Keys>
 
 ## Acceptance Criteria & QA Gate
-- [ ] All mapped `BO-*` objectives include active decision/practice (no passive info-dumps)
-- [ ] Terms and UI strings match Confluence Glossary & DNT Registry
+- [ ] All mapped `BO-*` objectives include active decision/practice (no passive info-dumps or cookie-cutter monotony)
+- [ ] Terms and UI strings match Confluence Glossary & DNT Registry (and any custom `.html` Code Blocks/Job Aids isolate 100% of strings in top-of-file `COPY` JSON)
 - [ ] Localization headroom respected (+30% char buffer; <=135 WPM spoken script)
 - [ ] Passed fresh-context `@qa-review` audit in Agent 4 (`qa-passed` with zero Blockers before SME review)
 - [ ] SME factual sign-off recorded (`6. Lead Locked` before any selected localization starts)

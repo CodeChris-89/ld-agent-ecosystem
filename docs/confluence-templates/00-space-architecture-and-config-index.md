@@ -60,9 +60,9 @@ Copy the Markdown below into your root Confluence page titled **`00 — L&D Ecos
 
 For each new Jira Epic (`[LND-XXX]`), store binary and Office files in SharePoint under:
 - `/01-SME-Inputs/` — Raw SME slide decks, SOP PDFs, Teams SME interview transcripts (`.docx`/`.vtt`)
-- `/02-Authoring-Packs/` — Magic Import `.docx`/`.md` files for Articulate Rise 360, M365 Copilot `.pptx`/`.docx` source packs
-- `/03-Lead-Exports/` — Signed-off English Lead `.pptx`, `.docx`, SCORM packages, Synthesia MP4s, Rise XLIFF exports
-- `/04-Localized-Packages/` — Per-project localized exports (`/de-DE/`, `/nl-NL/`, `/sv-SE/`, `/pl-PL/`, `/cs-CZ/`, `/ro-RO/`, `/it-IT/`)
+- `/02-Authoring-Packs/` — Magic Import `.docx`/`.md` files & custom `.html` Code Blocks for Articulate Rise 360, standalone `.html` Interactive Job Aids, WalkMe CSVs, M365 Copilot `.pptx`/`.docx` source packs
+- `/03-Lead-Exports/` — Signed-off English Lead `.pptx`, `.docx`, `.html` Job Aids, SCORM packages, Synthesia MP4s, Rise XLIFF exports
+- `/04-Localized-Packages/` — Per-project localized exports (`/de-DE/`, `/nl-NL/`, `/sv-SE/`, `/pl-PL/`, `/cs-CZ/`, `/ro-RO/`, `/it-IT/`, including localized `COPY`-isolated `.html` Code Blocks & Job Aids)
 
 ## 3. Language & Localization Governance
 
@@ -81,14 +81,20 @@ For each new Jira Epic (`[LND-XXX]`), store binary and Office files in SharePoin
 | `ro-RO` | **Romanian** | +20% to +30% | +15% to +20% | Enforce true UTF-8 comma-below `ș`/`ț` (never legacy cedilla `ş`/`ţ`) across PPTX/Rise/WalkMe |
 | `it-IT` | **Italian** | +20% to +30% | +15% to +20% | Fast spoken syllable cadence in Synthesia voiceovers; article/preposition expansion in UI headers |
 
-## 4. Authoring Tool Landscape & Handoff Mode
+## 4. Authoring Tool Landscape, Design Tokens & Handoff Mode
 
 | Modality | Tool Version / Tier | Agent Output Format (Handoff Contract) |
 | :--- | :--- | :--- |
-| **Interactive eLearning** | Articulate Rise 360 (with AI Assistant & Magic Import) | Confluence Block Storyboard + Magic-Import `.md`/`.docx` + Rise AI Prompt Pack |
+| **Interactive eLearning** | Articulate Rise 360 (Magic Import + AI Assistant + Native HTML `Code` Blocks) | Confluence Block Storyboard (with Appendix `.html`) + Magic-Import `.md`/`.docx` + Zero-CDN `.html` Code Blocks & Insertion Manifest + Rise AI Prompt Pack |
+| **Interactive / Printable Job Aid** | Standalone Zero-CDN HTML/CSS/JS + `@media print` (`modality:job-aid`) | Confluence Interactive Job Aid Blueprint (SME Logic + Appendix `.html`) + Downloadable `[JIRA-KEY]-Job-Aid.html` |
 | **AI Video** | Synthesia (Browser Studio, no API) | Confluence Scene Script Table (~135 WPM) + Synthesia AI Assistant & PPTX-Import Prompt Pack |
 | **Digital Adoption (DAP)** | WalkMe | Confluence Technical & UX Step Blueprint (URL/Screen rules, UI element hints, capped balloon copy, Goals) |
-| **Live / Virtual ILT** | Microsoft PowerPoint, Word & Teams (with M365 Copilot) | Confluence Run-of-Show + Facilitator/Participant Guides + M365 Copilot PPT/Word Prompt Pack |
+| **Live / Virtual ILT** | Microsoft PowerPoint, Word & Teams (with M365 Copilot) | Confluence Run-of-Show + Facilitator/Participant Guides + Optional `.html` Case Board + M365 Copilot PPT/Word Prompt Pack |
+
+- **Rise Native+ Interactive HTML Brand Tokens (Used by `@interactive-code-and-visuals`):**
+  - `--brand-accent`: `<#0F52BA — replace with your Rise 360 Theme Accent Hex>`
+  - `--font-sans`: `<system-ui, -apple-system, "Segoe UI", Roboto, sans-serif>`
+  - **Surface & Code Contract:** Clean light editorial canvas (`#FFFFFF` / `#F8FAFC`), zero external CDNs, 100% of learner/ARIA strings isolated in top-of-file `const COPY = { ... }`, fluid heights (`min-block-size`), and `@media print` support on Job Aids.
 
 ## 5. Two-Step Commit Governance Rule (Mandatory for All Agents)
 
