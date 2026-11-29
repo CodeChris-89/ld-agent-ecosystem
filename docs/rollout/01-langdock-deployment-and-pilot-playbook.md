@@ -37,17 +37,17 @@ Create Agents 1–4 using the exact specs in `agents/01-*.md` through `agents/04
 
 ## Part 2: Running a High-Signal 2-Week Pilot
 
-Do **not** roll out all 4 modalities across 10 projects on Day 1. Pick **one real upcoming blended initiative** (English Lead + 1–2 selected project languages from `{German, Dutch, Swedish, Polish, Czech, Romanian, Italian}`, e.g., *Rise 360 + Synthesia in English Lead + `de-DE` & `pl-PL`*) and walk it end-to-end:
+Do **not** roll out all 5 modalities across 10 projects on Day 1. Pick **one real upcoming blended initiative** (English Lead + 1–2 selected project languages from `{German, Dutch, Swedish, Polish, Czech, Romanian, Italian}`, e.g., *Rise 360 with 1–2 Signature HTML Code Blocks + Synthesia + Takeaway Interactive Job Aid in English Lead + `de-DE` & `pl-PL`*) and walk it end-to-end:
 
 ### Day-by-Day Flow on Your Pilot Module
-1. **Discovery (`Agent 1`):** Drop raw stakeholder notes + SharePoint SME decks into Agent 1 → complete 2–3 rounds of `@grill-discovery` (confirming English Lead + selected project languages) → export `@to-sme-questionnaire` for async SME validation → publish `[LND-101] Learning Design Spec` and Glossary/DNT rows to Confluence.
+1. **Discovery (`Agent 1`):** Drop raw stakeholder notes + SharePoint SME decks into Agent 1 → complete 2–3 rounds of `@grill-discovery` (confirming English Lead, selected project languages, Pedagogical Lesson Blueprints, and Signature Interaction opportunities) → export `@to-sme-questionnaire` for async SME validation → publish `[LND-101] Learning Design Spec` and Glossary/DNT rows to Confluence. *(Optional: test a quick interactive concept in Agent 3's Sandbox Prototype Mode in Canvas anytime!)*
 2. **Backlog (`Agent 2`):** Point Agent 2 at the approved Confluence LDS → inspect preview table → confirm `@to-jira-tickets` creation (verifying `Lead Locked` blocks the project’s selected `Localization` tickets).
 3. **Authoring (`Agent 3` — Fresh Chat per Ticket):**
    - Open a fresh chat in Agent 3 for `DEL-01` (Synthesia, Lead EN) → publish Confluence Script + paste into Synthesia Studio.
-   - Open a fresh chat in Agent 3 for `DEL-02` (Rise 360, Lead EN) → publish Confluence Storyboard + upload exported `.docx` into Rise **Magic Import** + run inline Rise AI Scenario prompt.
+   - Open a fresh chat in Agent 3 for `DEL-02` (Rise 360, Lead EN) → run Pass 1 in Canvas (Lesson Blueprints + playable zero-CDN `.html` Code Block prototypes) → compile Pass 2 (Confluence Storyboard with Appendix HTML + upload stripped `.docx` into Rise **Magic Import** + paste `.html` files into Rise `Code` Blocks per the Insertion Manifest + run inline Rise AI prompts).
 4. **Fresh-Session QA, Remediation & Localization (`Agent 4`):**
-   - Audit each English Lead Confluence Storyboard via `@qa-review` *before* building/sending to the SME; if `Blockers` are flagged, apply the Concrete Rewrites in Agent 3/Canvas first until `@qa-review` passes (`qa-passed`).
-   - Once SME signs off (`6. Lead Locked` in Jira), run `@localize-pack` in Agent 4 **one language per turn** for the project’s selected languages.
+   - Audit each English Lead Confluence Storyboard (including Appendix `.html` Code Blocks/Job Aids) via `@qa-review` *before* building/sending to the SME; if `Blockers` are flagged, apply the Concrete Rewrites in Agent 3/Canvas first until `@qa-review` passes (`qa-passed`).
+   - Once SME signs off (`6. Lead Locked` in Jira), run `@localize-pack` in Agent 4 **one language per turn** for the project’s selected languages (exporting ready-to-paste `COPY`-translated `.html` files alongside native localization tables).
 5. **Retro (`Agent 4`):** Run `@retro-improve-ecosystem`, apply approved diffs to this Git repository, re-run `python3 scripts/validate_and_package.py`, and re-upload the rebuilt `dist/skills/<slug>.zip` archives in Langdock (especially whenever bundled `references/*.md` files change).
 
 ### 4 Metrics That Prove Real Value (Track During Pilot)
