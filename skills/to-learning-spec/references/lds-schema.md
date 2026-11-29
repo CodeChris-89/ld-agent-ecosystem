@@ -32,8 +32,17 @@ Use this checklist and Markdown skeleton when generating `[LND-XXX] Learning Des
 | :--- | :--- | :--- | :--- |
 
 ## 4. Blended Modality Architecture
-| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop` \| `Job Aid`) | Target Segment | Est. Seat Time / Length | Traces to Objectives | Embed / Delivery Target |
+| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop` \| `Job Aid`) | Learner Task (one per self-paced e-learning) | Learning Path | Target Segment | Est. Seat Time / Length (self-paced max 15 min) | Traces to Objectives | Embed / Delivery Target |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+
+### 4a. Learning Path & Chunk Map (Required when self-paced learning totals more than 15 minutes)
+> Split by learner task, not by topic. Each chunk is completable in one sitting (max 15 min, hard ceiling 20 min), stands alone with its own completion, and ends at a natural break (recap + "next up").
+
+| Path ID | Order | Deliverable ID | Learner Task (what they can *do* after this chunk) | Seat Time | Natural Break / Recap at End | Refresher Needed From Earlier Chunk? |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `PATH-01` | 1 | `DEL-02` | `<e.g., Raise a purchase request with complete justification>` | `<12 min>` | `<Recap card + "Next up: picking the right supplier">` | `<No>` |
+| `PATH-01` | 2 | `DEL-03` | `<e.g., Pick the right supplier tier>` | `<15 min>` | `<...>` | `<1-screen refresher on request fields>` |
+| | | | **Total path time** | `<Sum>` | | |
 
 ## 5. Component-by-Component Content Outline
 ### `DEL-01`: <Title> (<Modality>)

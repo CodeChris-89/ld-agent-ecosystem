@@ -60,13 +60,22 @@ Every module component and assessment item must trace to at least one numbered B
 
 > Justify each selected deliverable against the Modality Decision Matrix. Do not duplicate step-by-step click paths across Rise, Synthesia, and WalkMe.
 
-| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop` \| `Job Aid`) | Target Segment | Est. Seat Time / Length | Traces to Objectives | Embed / Delivery Target |
+| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop` \| `Job Aid`) | Learner Task | Learning Path | Target Segment | Est. Seat Time / Length | Traces to Objectives | Embed / Delivery Target |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `DEL-01` | Executive Why & Process Overview | `Synthesia` | Explain why the quote process changed | — (embedded in `DEL-02`) | All | 2m 30s (~340 words) | Context + `BO-1` framing | Embedded inside `DEL-02` Lesson 1 |
+| `DEL-02` | Mastering CPQ Judgment & Exceptions | `Rise` | Price and route a non-standard quote | — (standalone, under 15 min) | Account Executives | 15 mins (4 lessons + 2 HTML Code Blocks) | `BO-1`, `BO-2` | LMS (SCORM 1.2 / xAPI) |
+| `DEL-03` | First-Time Quote & Approval Guide | `WalkMe` | Submit a quote for approval in the CRM | — | Account Executives | 6-step Smart Walk-Thru + 3 SmartTips | `BO-1`, `BO-2` | Production CRM (Chrome extension) |
+| `DEL-04` | Deal Coaching & Approval Clinic | `Workshop` (60m VILT) | Coach a rep through a deal exception | — | Sales Managers | 60 mins live Teams | `BO-1`, `BO-2` (Manager lens) | Live Microsoft Teams + SharePoint workbook |
+| `DEL-05` | CPQ Exception & Legal Triage Router | `Job Aid` | Look up the right exception route | — | All | <60s interactive lookup / 1-page print | `BO-2` | SharePoint Hub + linked in `DEL-02` & `DEL-04` |
+
+### 4a. Learning Path & Chunk Map
+
+> Required when self-paced learning for one audience totals more than **15 minutes**. Split by learner task, not by topic: one e-learning per learner task, max 15 minutes each (hard ceiling 20), each ending at a natural break (recap + "next up") so learners can stop and come back another day. In this example `DEL-02` fits in one 15-minute sitting, so no path is needed. If the sponsor later adds renewals and discount approvals, those become `DEL-06` and `DEL-07` in `PATH-01`, not extra lessons inside `DEL-02`.
+
+| Path ID | Order | Deliverable ID | Learner Task (what they can *do* after this chunk) | Seat Time | Natural Break / Recap at End | Refresher Needed From Earlier Chunk? |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `DEL-01` | Executive Why & Process Overview | `Synthesia` | All | 2m 30s (~340 words) | Context + `BO-1` framing | Embedded inside `DEL-02` Lesson 1 |
-| `DEL-02` | Mastering CPQ Judgment & Exceptions | `Rise` | Account Executives | 15 mins (4 lessons + 2 HTML Code Blocks) | `BO-1`, `BO-2` | LMS (SCORM 1.2 / xAPI) |
-| `DEL-03` | First-Time Quote & Approval Guide | `WalkMe` | Account Executives | 6-step Smart Walk-Thru + 3 SmartTips | `BO-1`, `BO-2` | Production CRM (Chrome extension) |
-| `DEL-04` | Deal Coaching & Approval Clinic | `Workshop` (60m VILT) | Sales Managers | 60 mins live Teams | `BO-1`, `BO-2` (Manager lens) | Live Microsoft Teams + SharePoint workbook |
-| `DEL-05` | CPQ Exception & Legal Triage Router | `Job Aid` | All | <60s interactive lookup / 1-page print | `BO-2` | SharePoint Hub + linked in `DEL-02` & `DEL-04` |
+| `<PATH-01>` | `<1>` | `<DEL-XX>` | `<Learner task>` | `<≤15 min>` | `<Recap + "Next up: ...">` | `<No \| 1-screen refresher on ...>` |
+| | | | **Total path time** | `<Sum>` | | |
 
 ---
 
