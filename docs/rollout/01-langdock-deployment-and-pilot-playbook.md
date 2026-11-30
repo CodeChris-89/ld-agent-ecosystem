@@ -15,7 +15,7 @@ Step-by-step setup guide to stand up the entire L&D Agent & Skill Ecosystem acro
 
 ### Step 2: Configure the Jira `LND` Board (15 mins)
 1. Create (or align) Jira project `LND` with `Epic`, `Story`, and `Sub-task` issue types (`docs/jira-setup/jira-project-blueprint.md`).
-2. Add the 8 workflow columns/statuses: `Intake` → `Discovery & Spec` → `Ready for Build` → `In Authoring` → `QA & SME Review` → `Lead Locked` → `Localizing` → `Published`.
+2. Use the existing Jira statuses (no custom workflow needed): Epics `To Do` → `In Progress` → `In Review` → `Done`; Stories `Refined` → `In Progress` → `In Review` → `Done`, plus `To Do` and `Blocked`. Add the label `lead-locked` (the English sign-off gate). See section 2 of the blueprint for the mapping.
 3. Verify issue linking (`blocks` / `is blocked by`) is enabled.
 
 ### Step 3: Upload the 16 Modular Skills into Langdock (15 mins)
@@ -47,7 +47,7 @@ Do **not** roll out all 5 modalities across 10 projects on Day 1. Pick **one rea
    - Open a fresh chat in Agent 3 for `DEL-02` (Rise 360, Lead EN) → run Pass 1 in Canvas (Lesson Blueprints + playable zero-CDN `.html` Code Block prototypes) → compile Pass 2 (Confluence Storyboard with Appendix HTML + upload stripped `.docx` into Rise **Magic Import** + paste `.html` files into Rise `Code` Blocks per the Insertion Manifest + run inline Rise AI prompts).
 4. **Fresh-Session QA, Remediation & Localization (`Agent 4`):**
    - Audit each English Lead Confluence Storyboard (including Appendix `.html` Code Blocks/Job Aids) via `@qa-review` *before* building/sending to the SME; if `Blockers` are flagged, apply the Concrete Rewrites in Agent 3/Canvas first until `@qa-review` passes (`qa-passed`).
-   - Once SME signs off (`6. Lead Locked` in Jira), run `@localize-pack` in Agent 4 **one language per turn** for the project’s selected languages (exporting ready-to-paste `COPY`-translated `.html` files alongside native localization tables).
+   - Once SME signs off (Story `Done` + `lead-locked` in Jira), run `@localize-pack` in Agent 4 **one language per turn** for the project’s selected languages (exporting ready-to-paste `COPY`-translated `.html` files alongside native localization tables).
 5. **Retro (`Agent 4`):** Run `@retro-improve-ecosystem`, apply approved diffs to this Git repository, re-run `python3 scripts/validate_and_package.py`, and re-upload the rebuilt `dist/skills/<slug>.zip` archives in Langdock (especially whenever bundled `references/*.md` files change).
 
 ### 4 Metrics That Prove Real Value (Track During Pilot)

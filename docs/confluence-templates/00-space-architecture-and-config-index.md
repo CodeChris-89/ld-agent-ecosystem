@@ -68,7 +68,7 @@ For each new Jira Epic (`[LND-XXX]`), store binary and Office files in SharePoin
 
 - **Lead Authoring Language (Mandatory on All Projects):** **English (`en`)** is **always** the Lead Language. Every initiative is scoped, story-boarded, QA’d, and SME-approved in English first.
 - **Per-Project Target Language Selection:** Additional translation languages are selected **on a per-project basis** during Discovery (`@grill-discovery`) and locked in the project’s Confluence LDS (`None — English Only`, or any subset of the 7 supported languages below).
-- **Localization Gate:** Strictly **post–Lead Sign-Off** (`Jira Status = 6. Lead Locked`). Never translate unapproved drafts.
+- **Localization Gate:** Strictly **post–Lead Sign-Off** (Jira Story `Done` + label `lead-locked`). Never translate unapproved drafts.
 - **Supported Target Language Catalog & Expansion Budgets:**
 
 | Locale | Language | Text Expansion vs. EN | Spoken Duration vs. EN | Key Modality & Linguistic Watchouts |

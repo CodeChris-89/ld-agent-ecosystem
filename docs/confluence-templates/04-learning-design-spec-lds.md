@@ -130,9 +130,9 @@ Every module component and assessment item must trace to at least one numbered B
 
 ## 8. Jira Deliverables & Traceability Index (Populated by Agent 2 `@to-jira-tickets`)
 
-| Deliverable ID | Modality / Type | Jira Issue Key & Summary | Language Scope | Blocked By (`6. Lead Locked` Gate) | Canonical Confluence Storyboard / Pack Title |
+| Deliverable ID | Modality / Type | Jira Issue Key & Summary | Language Scope | Blocked By (Lead Lock: `Done` + `lead-locked`) | Canonical Confluence Storyboard / Pack Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `DEL-01` | `Synthesia` | `<[LND-102] [DEL-01][Synthesia] Executive Why & Process Overview (Lead EN)>` | `lang:lead-en` | `Epic [LND-101] LDS Approved` | `[LND-102] Executive Why & Process Overview — Synthesia Script` |
 | `DEL-02` | `Rise 360` | `<[LND-103] [DEL-02][Rise] Mastering CPQ Judgment & Exceptions (Lead EN)>` | `lang:lead-en` | `Epic [LND-101] LDS Approved` | `[LND-103] Mastering CPQ Judgment & Exceptions — Rise 360 Storyboard` |
-| `DEL-02-LOC` | `Localization` | `<[LND-106] [DEL-02][Localization] Mastering CPQ Judgment (de-DE, pl-PL)>` | `lang:de-DE`, `lang:pl-PL` | `Blocked by [LND-103] reaching 6. Lead Locked` | `[LND-106] Mastering CPQ Judgment — Localization Pack (<Locale>)` |
+| `DEL-02-LOC` | `Localization` | `<[LND-106] [DEL-02][Localization] Mastering CPQ Judgment (de-DE, pl-PL)>` | `lang:de-DE`, `lang:pl-PL` | `Blocked by [LND-103] reaching Done + lead-locked` | `[LND-106] Mastering CPQ Judgment — Localization Pack (<Locale>)` |
 ```

@@ -19,20 +19,20 @@ Right now, your ecosystem operates with **zero Langdock Workflows** using our **
 
 ### Workflow 2: `Lead-Lock Localization Unblocker` (Jira Integration Trigger)
 - **Problem Solved:** Automatically prepares localization drafts for the project’s selected target languages the moment an SME signs off an English Lead deliverable.
-- **Trigger:** **Jira Integration Trigger** — Story with label `lang:lead-en` transitions to status **`6. Lead Locked`**.
+- **Trigger:** **Jira Integration Trigger** — Story with label `lang:lead-en` transitions to **`Done`** with label `lead-locked`.
 - **Steps:**
   1. Find linked downstream Jira Stories (`modality:localization`) blocked by this Story (if none—i.e., `i18n:none` English-only project—exit cleanly).
   2. Fetch the signed-off Confluence English Lead Storyboard + linked Confluence Glossary & DNT Registry.
   3. Run an AI Node loaded with `localize-pack` instructions to generate draft localization tables in Confluence for the ticket’s `lang:*` target locales (`[Draft — Ready for ID Review]`).
-  4. Transition the Jira Localization Story to `Ready for Build` and notify the assigned ID in Teams/Outlook.
+  4. Transition the Jira Localization Story from `Blocked` to `To Do` and notify the assigned ID in Teams/Outlook.
 
 ### Workflow 3: `Self-Service Stakeholder Training Intake` (Forms / Jira Trigger — Zero Copilot Studio Cost!)
 - **Problem Solved:** While Instructional Designers already initialize projects interactively in **Agent 1 (`@init-project`)**, this workflow gives external business stakeholders a zero-touch intake form in Microsoft Forms or Jira Service Management—plus automatic SharePoint folder provisioning—without buying **Copilot Studio**.
-- **Trigger:** New Microsoft Forms submission or external stakeholder Jira `Intake` Epic created.
+- **Trigger:** New Microsoft Forms submission or external stakeholder Jira Epic created (status `To Do`).
 - **Steps:**
-  1. Scaffold the Confluence Initiative Hub under `02 — Training Initiatives/[LND-XXX]`, cross-link the Jira `Intake` Epic, and provision `/Initiatives/[LND-XXX]/01-SME-Inputs..04-Localized-Packages/` folders in SharePoint.
+  1. Scaffold the Confluence Initiative Hub under `02 — Training Initiatives/[LND-XXX]`, cross-link the new Jira Epic, and provision `/Initiatives/[LND-XXX]/01-SME-Inputs..04-Localized-Packages/` folders in SharePoint.
   2. Search Confluence for existing training modules on overlapping topics (flagging potential duplicates automatically!).
-  3. Post an initial Triage Brief comment on the Jira `Intake` Epic ready for the assigned ID to open in **Agent 1 (`@grill-discovery`)**.
+  3. Post an initial Triage Brief comment on the new Jira Epic (status `To Do`) ready for the assigned ID to open in **Agent 1 (`@grill-discovery`)**.
 
 ---
 

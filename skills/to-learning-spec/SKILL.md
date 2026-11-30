@@ -32,7 +32,7 @@ Follow the exact schema in `references/lds-schema.md`:
 6. **Component-by-Component Content Outline:** Concise blueprint per `DEL-*` (scene count & WPM budget for Synthesia; **Pedagogical Lesson Blueprint** + native block mix + **1–2 Signature HTML `Code` Blocks / SVG Visual Explainers** for Rise; URL, mechanism mix & Goal metric for WalkMe; timing arc, interactive case boards/takeaway aids & M365 kit list for Workshop; decision/triage matrix & `@media print` layout for standalone `Job Aid`).
 7. **Localization, Accessibility & Compliance Contract:** WCAG 2.1 AA requirements, explicit list of target languages selected for *this* project (post–`Lead Locked` English sign-off), **System UI Localization Status** (`Localized UI` vs. `English-only DNT`), **Formality & Grammatical Gender Register** per selected language (`Du/Sie`, `je/u`, `tu/voi/Lei`, `Ty/Vy`, etc.), per-modality localization method (including top-of-file `COPY` JSON string isolation for any HTML Code Blocks, SVG Visual Explainers, or Interactive Job Aids), and compliance gates.
 8. **Definition of Done & Approval Sign-Off Checklist.**
-9. **Jira Deliverables & Traceability Index Table:** Structured placeholder table ready for **Agent 2 (`@to-jira-tickets`)** to populate with live Jira issue keys, `lang:*` scopes, `6. Lead Locked` blocking links, and exact Confluence Storyboard titles.
+9. **Jira Deliverables & Traceability Index Table:** Structured placeholder table ready for **Agent 2 (`@to-jira-tickets`)** to populate with live Jira issue keys, `lang:*` scopes, Lead Lock (`Done` + `lead-locked`) blocking links, and exact Confluence Storyboard titles.
 
 ---
 

@@ -9,26 +9,28 @@
 | **Learning Path** | `path:<path-id>` (e.g., `path:path-01`) on every chunk or slice Story of one training, from LDS Section 4a |
 | **Readiness / Gate** | `needs-sme-input`, `ready-for-agent`, `qa-passed`, `lead-locked` |
 
+**Statuses:** Epics use `To Do` → `In Progress` → `In Review` → `Done`. Stories use `To Do`, `Refined`, `In Progress`, `In Review`, `Blocked`, `Done`. New English Lead Stories start as `Refined`; new Localization Stories start as `Blocked`. **Lead Lock** = English Story `Done` + label `lead-locked`.
+
 ---
 
 ## 2. Canonical Dependency Patterns (`blocks`)
 
-The **Parent Epic (`[LND-XXX]`)** tracks `1. Intake` → `2. Discovery & Spec`. Once the Confluence LDS is approved, `@to-jira-tickets` fans out the deliverable Stories below (do not create a separate `modality:spec` Story):
+The **Parent Epic (`[LND-XXX]`)** moves `To Do` (Intake) → `In Progress` (Discovery & Spec) → `In Review` (LDS approval). Once the Confluence LDS is approved, `@to-jira-tickets` fans out the deliverable Stories below (do not create a separate `modality:spec` Story):
 
 ```text
 [Parent Epic LND-XXX: Confluence LDS Approved]
    ├── fans out ──► [DEL-01][Synthesia] Overview Video (Lead EN)
    │                 ├── blocks (final embed only) ──► [DEL-02][Rise] Core Module (Lead EN)
-   │                 └── blocks (6. Lead Locked gate) ──► [DEL-01][Localization] Overview Video (<Selected Project Locales>)
+   │                 └── blocks (Lead Lock: Done + lead-locked) ──► [DEL-01][Localization] Overview Video (<Selected Project Locales>)
    │
    ├── fans out ──► [DEL-02][Rise] Core Module (Lead EN)
-   │                 └── blocks (6. Lead Locked gate) ──► [DEL-02][Localization] Core Module (<Selected Project Locales>)
+   │                 └── blocks (Lead Lock: Done + lead-locked) ──► [DEL-02][Localization] Core Module (<Selected Project Locales>)
    │
    ├── fans out ──► [DEL-03][WalkMe] In-App Flow (Lead EN)
-   │                 └── blocks (6. Lead Locked gate) ──► [DEL-03][Localization] In-App Flow (<Selected Project Locales>)
+   │                 └── blocks (Lead Lock: Done + lead-locked) ──► [DEL-03][Localization] In-App Flow (<Selected Project Locales>)
    │
    └── fans out ──► [DEL-04][Workshop] Manager Clinic Kit (Lead EN)
-                     └── blocks (6. Lead Locked gate) ──► [DEL-04][Localization] Manager Clinic Kit (<Selected Project Locales>)
+                     └── blocks (Lead Lock: Done + lead-locked) ──► [DEL-04][Localization] Manager Clinic Kit (<Selected Project Locales>)
 ```
 *(Note: Omit the `[Localization]` branch entirely on projects where `Project Target Languages = None (English Only)`.)*
 
@@ -42,7 +44,7 @@ A 90-minute request becomes a path of e-learnings of max 15 minutes each, one pe
    ├── fans out ──► [DEL-02.2][Rise] Pick the Right Supplier (Lead EN)         path:path-01  15 min
    ├── fans out ──► [DEL-02.3][Rise] Route a Policy Exception (Lead EN)        path:path-01  14 min
    │                 (slices build in parallel; link `blocks` only for a shared asset)
-   └── all slices block (6. Lead Locked gate) ──► [PATH-01][Localization] Procurement Path (<Selected Project Locales>)
+   └── all slices block (Lead Lock: Done + lead-locked) ──► [PATH-01][Localization] Procurement Path (<Selected Project Locales>)
 ```
 
 When the LDS already lists one `DEL-*` per learner task, use the normal `[DEL-XX]` summaries with the `path:*` label. Use `[DEL-XX.N]` slice numbering only when cutting an oversized deliverable in Jira (option b of the Chunking Check).
@@ -83,5 +85,5 @@ When the LDS already lists one `DEL-*` per learner task, use the normal `[DEL-XX
 - [ ] Terms and UI strings match Confluence Glossary & DNT Registry (and any custom `.html` Code Blocks/Job Aids isolate 100% of strings in top-of-file `COPY` JSON)
 - [ ] Localization headroom respected (+30% char buffer; <=135 WPM spoken script)
 - [ ] Passed fresh-context `@qa-review` audit in Agent 4 (`qa-passed` with zero Blockers before SME review)
-- [ ] SME factual sign-off recorded (`6. Lead Locked` before any selected localization starts)
+- [ ] SME factual sign-off recorded (Story `Done` + label `lead-locked` before any selected localization starts)
 ```
