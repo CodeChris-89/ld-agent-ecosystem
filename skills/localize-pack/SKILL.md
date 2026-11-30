@@ -10,12 +10,12 @@ Handles post–sign-off multi-language adaptation from **English (`en` — alway
 
 ---
 
-## 1. Hard Pre-Flight Gate: Verify `Lead Locked` Status & Project Language Scope
+## 1. Hard Pre-Flight Gate: Verify Lead Lock (`Done` + `lead-locked`) & Project Language Scope
 
 1. Check the **Jira Localization Story** (`modality:localization`), its upstream **English Lead Deliverable Story** (`lang:lead-en`), the **Confluence Lead Storyboard**, the parent **LDS** (`Project Target Languages`), and the **Confluence Multilingual Glossary & DNT Registry**.
 2. **Enforce Lead-Lock & Per-Project Scope Discipline:**
    - Verify **only** the languages explicitly selected for this project in the LDS/Jira Story are generated.
-   - If the English Lead Storyboard/Jira ticket has **not** passed SME sign-off (`6. Lead Locked`), **stop and warn the user**: translating an unapproved English Lead guarantees multi-language rework. Proceed only if explicitly overridden for a pilot test.
+   - If the English Lead Storyboard/Jira ticket has **not** passed SME sign-off (Story `Done` + `lead-locked`), **stop and warn the user**: translating an unapproved English Lead guarantees multi-language rework. Proceed only if explicitly overridden for a pilot test.
 3. Confirm for each selected project language (`de-DE`, `nl-NL`, `sv-SE`, `pl-PL`, `cs-CZ`, `ro-RO`, `it-IT`):
    - **Target Software UI Posture:** Read Section 6 of the LDS and the Confluence Glossary to confirm whether the underlying software UI is localized in this market (use exact localized UI labels from Glossary) or English-only (keep bold English `"UI String"` as `DNT` + add `[localized meaning]` in brackets on first occurrence only, never inflecting the English string).
    - **Formality & Grammatical Gender Register:** Apply the exact register locked in Section 6 of the LDS / `references/localization-workflows-by-tool.md`, using gender-neutral second-person/infinitive/plural constructions in heavily gendered languages (`pl-PL`, `cs-CZ`, `de-DE`, `ro-RO`, `it-IT`).

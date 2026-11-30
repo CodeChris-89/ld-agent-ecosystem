@@ -1473,7 +1473,7 @@
                       </div>
                     </div>
                     <div>
-                      <span class="node-kicker" style="color:var(--amber);">Hard Gate #6</span>
+                      <span class="node-kicker" style="color:var(--amber);">Lead Lock Gate</span>
                       <h3 class="node-title">EN Lead Lock</h3>
                       <p class="node-essence">SME sign-off unlocks locales</p>
                     </div>
@@ -1522,7 +1522,7 @@
                   <div class="bus-artifacts">
                     <span class="micro-tag">Epics</span>
                     <span class="micro-tag">lang:lead-en</span>
-                    <span class="micro-tag">6. Lead Locked</span>
+                    <span class="micro-tag">Done + lead-locked</span>
                     <span class="micro-tag">Locale Stories</span>
                   </div>
                 </button>
@@ -1644,15 +1644,15 @@
           prompt: "Run a fresh-context @qa-review on Confluence Storyboard [LND-103] against parent LDS [LND-101] and our Glossary."
         },
         {
-          id: "stage-7", step: "07", phase: "qaloc", isGate: true, title: "EN Lead Locked Gate", owner: "Human + Jira #6",
+          id: "stage-7", step: "07", phase: "qaloc", isGate: true, title: "EN Lead Locked Gate", owner: "Human + Jira",
           io: "SME Sign-Off → Unlocks Locales",
-          summary: "Hard human sign-off gate: Sponsor & SME approve the English Lead asset. Moving Jira status to `6. Lead Locked` unblocks the project's chosen target languages.",
+          summary: "Hard human sign-off gate: Sponsor & SME approve the English Lead asset. Moving the Jira Story to `Done` with label `lead-locked` unblocks the project's chosen target languages.",
           agents: ["agent-2", "agent-4"], skills: ["ld-status-and-handoff", "localize-pack"], systems: ["sys-jira", "sys-lang-policy"],
           rules: [
             "English (`en`) is ALWAYS the mandatory Lead Language.",
-            "Never run `@localize-pack` before `6. Lead Locked`—eliminates multi-language SME rework."
+            "Never run `@localize-pack` before the English Story is `Done` + `lead-locked`—eliminates multi-language SME rework."
           ],
-          prompt: "Verify whether all English Lead stories under Epic [LND-101] have reached 6. Lead Locked and are ready for localization."
+          prompt: "Verify whether all English Lead stories under Epic [LND-101] are Done with label lead-locked and are ready for localization."
         },
         {
           id: "stage-8", step: "08", phase: "qaloc", title: "Localize & Retro", owner: "Agent 04",
@@ -1691,7 +1691,7 @@
           rules: [
             "Jira: Create, Update & Link (`blocks`) issues after table preview",
             "Confluence: Populate Section 8 Jira Traceability Table on LDS",
-            "Enforces `6. Lead Locked` blocking links before localization"
+            "Enforces Lead Lock (`Done` + `lead-locked`) blocking links before localization"
           ],
           file: "agents/02-ld-delivery-and-backlog-lead.md",
           prompt: "Read the approved Confluence LDS for [LND-101] and preview the full Jira Epic, Lead EN Stories, selected Localization tickets, and blocking links."
@@ -1718,7 +1718,7 @@
           systems: ["sys-confluence", "sys-jira", "sys-lang-policy"],
           rules: [
             "Always run `@qa-review` in a fresh session separate from authoring",
-            "Generate `@localize-pack` strictly after `6. Lead Locked`, 1 locale per turn",
+            "Generate `@localize-pack` strictly after Lead Lock (`Done` + `lead-locked`), 1 locale per turn",
             "Propose surgical `SKILL.md` diffs via `@retro-improve-ecosystem`"
           ],
           file: "agents/04-qa-localization-and-retro-auditor.md",
@@ -1878,9 +1878,9 @@
         },
         {
           id: "sys-jira", role: "Backlog & Gate Engine", tone: "tone-slate", name: "Jira (`LND` Kanban)",
-          summary: "Orchestrates Epics, parallel English Lead Stories, the `6. Lead Locked` human sign-off gate, and per-project Localization Stories.",
+          summary: "Orchestrates Epics, parallel English Lead Stories, the Lead Lock human sign-off gate (`Done` + `lead-locked`), and per-project Localization Stories.",
           rules: [
-            "8 columns: Intake → Discovery & Spec → Ready for Build → In Authoring → QA & SME Review → Lead Locked → Localizing → Published.",
+            "Epics: To Do → In Progress → In Review → Done. Stories: Refined → In Progress → In Review → Done, plus To Do and Blocked.",
             "Zero custom fields required—uses standard `blocks` links and labels (`lang:lead-en`, `modality:*`)."
           ]
         },
@@ -1889,7 +1889,7 @@
           summary: "Ingests Agent 03's stripped `[JIRA]-Rise-Magic-Import.docx` plus inline Articulate AI Scenario and Quiz prompts.",
           rules: [
             "15–20 minute micro-learning ceiling; never >2 consecutive prose blocks.",
-            "Exports XLIFF / Articulate Localization cleanly once English reaches `Lead Locked`."
+            "Exports XLIFF / Articulate Localization cleanly once the English Story is `Done` + `lead-locked`."
           ]
         },
         {
@@ -1985,7 +1985,7 @@
         },
         {
           tag: "BEAT 5 / 6 · FRESH QA & LEAD LOCK",
-          text: "Agent 04 audits with fresh eyes first; SME sign-off moves the English asset to Hard Gate #6 (Lead Locked).",
+          text: "Agent 04 audits with fresh eyes first; SME sign-off moves the English Story to Done + lead-locked (the Lead Lock gate).",
           focus: { type: "stage", id: "stage-7" },
           nodes: ["node-agent-4", "node-stage-7", "node-sys-jira"],
           wires: ["w-a3-a4", "w-a4-conf", "w-a4-gate", "w-gate-jira"]
@@ -2240,7 +2240,7 @@
             </div>
             <div class="pillar-item">
               <strong>4. English Lead Lock Gate</strong>
-              <span>English signs off first (#6 Lead Locked) before chosen project locales unlock.</span>
+              <span>English signs off first (Story Done + lead-locked) before chosen project locales unlock.</span>
             </div>
           </div>
 

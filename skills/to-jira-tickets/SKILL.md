@@ -29,9 +29,10 @@ Your job is to convert an approved **Confluence Learning Design Specification (L
 
 Consult `references/ticket-dependency-rules.md` and construct the hierarchy as follows:
 
-1. **Parent Epic** (tracks `1. Intake` → `2. Discovery & Spec`; typically minted at intake in Agent 1 via `@init-project`—fetch and update the existing `[LND-XXX]` Epic with the approved Confluence LDS URL, or create it only if missing): `[Initiative Title]`, linking directly to the Confluence Initiative Hub, Confluence LDS, and SharePoint root folder. Do **not** create a separate `modality:spec` Story; the Parent Epic itself holds the LDS approval gate before `DEL-01..0N` Stories fan out into `3. Ready for Build`.
+1. **Parent Epic** (moves `To Do` (Intake) → `In Progress` (Discovery & Spec) → `In Review` (LDS approval); typically minted at intake in Agent 1 via `@init-project`—fetch and update the existing `[LND-XXX]` Epic with the approved Confluence LDS URL, or create it only if missing): `[Initiative Title]`, linking directly to the Confluence Initiative Hub, Confluence LDS, and SharePoint root folder. Do **not** create a separate `modality:spec` Story; the Parent Epic itself holds the LDS approval gate before `DEL-01..0N` Stories fan out as `Refined`.
 2. **One English Lead Deliverable Story per `DEL-*` in the LDS (`lang:lead-en`):**
    - Summary format: `[DEL-XX][Rise|Synthesia|WalkMe|Workshop|JobAid] <Deliverable Title> (Lead EN)`
+   - Initial status: `Refined` (ready for build). Allowed Story statuses are only `To Do`, `Refined`, `In Progress`, `In Review`, `Blocked`, `Done` (see `docs/jira-setup/jira-project-blueprint.md`, section 2).
    - If the deliverable belongs to a Learning Path in the LDS (Section 4a), add label `path:<path-id>` (e.g., `path:path-01`) and put the path order in the description, so the chunks of one training stay grouped on the board.
    - Modality label: `modality:rise`, `modality:synthesia`, `modality:walkme`, `modality:workshop`, or `modality:job-aid`.
    - If the project selected `None (English Only)` for target languages, also attach label `i18n:none` and generate **zero** Localization Stories.
@@ -49,7 +50,8 @@ Consult `references/ticket-dependency-rules.md` and construct the hierarchy as f
    - Default to **1 Localization Story per Deliverable** (Note: inside Agent 4, `@localize-pack` will execute 1 language per turn to prevent LLM output truncation). For a Learning Path, default to **1 Localization Story per path**, blocked by every chunk Story in that path, to keep the backlog small. Use one per chunk only if the chunks launch on different dates:
      - Summary format: `[DEL-XX][Localization] <Deliverable Title> (<selected locales, e.g., de-DE, nl-NL, pl-PL>)`
      - Labels: `modality:localization` + exact selected `lang:*` labels.
-   - **Mandatory Dependency:** Link every Localization Story as **`is blocked by`** its parent English Lead Deliverable Story (`6. Lead Locked` hard gate).
+   - **Mandatory Dependency:** Link every Localization Story as **`is blocked by`** its parent English Lead Deliverable Story (Lead Lock gate: English Story `Done` + label `lead-locked`).
+   - Initial status: `Blocked`. Jira does not unblock it automatically: when the English Lead Story is `Done` + `lead-locked`, move the Localization Story to `To Do` (check for this in status updates).
 5. **Cross-Deliverable Blocking Links:**
    - If `DEL-01` (e.g., Synthesia video) embeds inside `DEL-02` (Rise course): note that **storyboard drafting can run in parallel**, while `DEL-01` final export blocks `DEL-02` final SCORM publish.
    - If `DEL-03` (WalkMe) requires staging UI freeze, record the upstream staging dependency explicitly.

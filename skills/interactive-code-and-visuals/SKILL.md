@@ -70,4 +70,4 @@ When moving from Canvas prototyping to Confluence commit (Two-Step Commit Protoc
    - **In the Storyboard Appendix (For Agent 4 QA & Localization):** Append the exact canonical `.html` source code inside a clearly labeled **Appendix: Canonical Interactive Code Assets (`[JIRA-KEY]-<BlockID>.html`)** code block at the bottom of the Confluence Storyboard **and** export the downloadable `.html` file in chat (for SharePoint `/02-Authoring-Packs/` and direct paste into Rise's `Code` block).
 2. **For Standalone `modality:job-aid` Deliverables (`[JIRA-KEY] <Title> — Interactive Job Aid Blueprint`):**
    - Include the **Universal Storyboard Header Block** (`Deliverable ID & Modality: DEL-XX — Interactive Job Aid`), **Decision / Reference Logic Table** for SME sign-off, **Print & Hosting Guide** (SharePoint / Confluence / Rise embed), and the **Appendix Canonical HTML Source** + downloadable `[JIRA-KEY]-Job-Aid.html` file in chat.
-   - Remind the ID to run `@qa-review` in **Agent 4** before SME sign-off (`6. Lead Locked`).
+   - Remind the ID to run `@qa-review` in **Agent 4** before SME sign-off (Story `Done` + `lead-locked`).

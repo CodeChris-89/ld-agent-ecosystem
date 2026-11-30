@@ -12,32 +12,71 @@ In Matt Pocock’s `/to-tickets` workflow, tickets are **self-contained, agent-r
 
 | Issue Type | L&D Scope | Example Summary |
 | :--- | :--- | :--- |
-| **Epic** | One Training Initiative / Blended Module Program (minted at intake via `@init-project` in Agent 1, 1:1 with a Confluence Initiative Hub & LDS; tracks `1. Intake` → `2. Discovery & Spec`) | `Opportunity & CPQ Rollout Enablement` |
+| **Epic** | One Training Initiative / Blended Module Program (minted at intake via `@init-project` in Agent 1, 1:1 with a Confluence Initiative Hub & LDS; moves `To Do` (Intake) → `In Progress` (Discovery & Spec) → `In Review` (LDS approval)) | `Opportunity & CPQ Rollout Enablement` |
 | **Story** | One distinct, reviewable deliverable created once the LDS is approved (Rise Module, Synthesia Video, WalkMe Flow, Workshop Kit, or Localization Pack) | `[DEL-02][Rise] Mastering CPQ Judgment & Exceptions (Lead EN)` |
 | **Sub-task** | Atomic human or production step inside a Story (SME Sign-Off, Screen Capture, LMS SCORM Upload, WalkMe Staging QA) | `SME Review & Sign-Off in Review 360` |
 
 ---
 
-## 2. Kanban Board Workflow & Status Gates
+## 2. Jira Statuses & Gates
 
-Configure 8 clean columns/statuses so both English Lead production and per-project Post-Lock Localization flow predictably across one board:
+The `LND` workflow uses only the statuses your Jira allows. Epics and Stories have different status sets, so the gates live in a mix of **statuses** and **labels**:
+
+- **Epic statuses:** `To Do`, `In Progress`, `In Review`, `Done`
+- **Story statuses:** `To Do`, `Refined`, `In Progress`, `In Review`, `Blocked`, `Done`
+- **Sub-tasks** follow the Story statuses (usually just `To Do` → `In Progress` → `Done`).
+
+> **Lead Lock gate:** there is no "Lead Locked" status. An English Lead Story is **Lead Locked** when it is `Done` **and** carries the label `lead-locked`. That is the signal that unblocks its Localization Story. On a Story, `Done` means "signed off"; the Epic's `Done` means "everything is live".
+
+### Parent Epic (`[LND-XXX]`, one per training initiative)
 
 ```text
-[1. Intake] ──► [2. Discovery & Spec] ──► [3. Ready for Build] ──► [4. In Authoring]
-                                                                          │
-[8. Published] ◄── [7. Localizing] ◄── [6. Lead Locked] ◄── [5. QA & SME Review]
+[To Do] ──► [In Progress] ──► [In Review] ──► [In Progress] ──► [Done]
+ intake      discovery+spec    spec approval     build+translate    all published
 ```
 
-| Status | Entry Criteria | Exit Criteria (Definition of Ready / Done) |
+| Epic Status | Phase | Entry Criteria | Exit Criteria |
+| :--- | :--- | :--- | :--- |
+| **To Do** | Intake | Raw stakeholder request initialized via `@init-project` in **Agent 1** (checking Confluence/Jira for overlapping modules, minting the **Parent Epic (`[LND-XXX]`)**, and scaffolding the Confluence `[LND-XXX] <Initiative Title>` hub page)—or logged directly in Jira and backfilled via `@init-project`. | Assigned to an ID to run `@grill-discovery` in Agent 1 (or moved immediately to `In Progress` when kicking off discovery in the same Agent 1 chat). |
+| **In Progress** | Discovery & Spec | `@grill-discovery` / `@to-sme-questionnaire` / `@to-learning-spec` active on the Parent Epic. | Confluence **LDS** drafted and sent to Sponsor + Lead SME for approval. |
+| **In Review** | Spec Approval | LDS (Spec Status `In Review`) with Sponsor + Lead SME. | LDS approved (per-project target languages, UI posture, and formality registers locked); `@to-jira-tickets` executed in Agent 2 to fan out `DEL-01..0N` Stories as `Refined`. |
+| **In Progress** | Build & Translate | Deliverable Stories (and any Localization Stories) are being built, reviewed, and translated. | Every Story under the Epic is `Done`, and every asset is deployed to LMS / Synthesia embed / Production WalkMe / Facilitator SharePoint kit. |
+| **Done** | Published | Everything is live; `@retro-improve-ecosystem` logged if applicable. | Initiative complete. |
+
+*(If your Jira does not allow `In Review` → `In Progress` on Epics, keep the Epic in `In Review` until all work is published and track spec approval in the Confluence LDS Spec Status only.)*
+
+### English Lead Story (`lang:lead-en`, one per deliverable or learner-task slice)
+
+```text
+[Refined] ──► [In Progress] ──► [In Review] ──► [Done + lead-locked]
+                    ▲   │
+                    └─ [Blocked] (waiting on SME answers, staging UI, or another Story)
+```
+
+| Story Status | Meaning | Entry Criteria | Exit Criteria (Definition of Ready / Done) |
+| :--- | :--- | :--- | :--- |
+| **Refined** | Ready for Build | Created by `@to-jira-tickets` from the approved LDS; links to approved Confluence LDS + Glossary; all upstream `is blocked by` issues are `Done`. | Picked up in **Agent 3 (Multimodal Content Studio)** (1 fresh chat per Story). |
+| **In Progress** | Authoring + AI QA | Storyboard + Tool Execution Pack drafted in Confluence (and downloaded for SharePoint `/02-Authoring-Packs/`); fresh-context `@qa-review` run in **Agent 4**. If `@qa-review` flags `Blockers`, remediate them in Agent 3/Canvas first before building in Rise/Synthesia/WalkMe/M365 or sending to SMEs. | `@qa-review` passed (`Verdict: Ready for SME Review`, zero Blockers, label `qa-passed` added) and built asset ready for SME inspection. |
+| **In Review** | SME / Sponsor Review | `qa-passed`; SME/Stakeholder reviewing in Confluence / Review 360 / Staging. | Zero open factual or pedagogical blockers; SME sign-off recorded on ticket. |
+| **Blocked** | Waiting | Work cannot continue: open SME question (add `needs-sme-input`), staging UI not frozen, or an `is blocked by` Story not yet `Done`. Comment what it waits on. | Blocker cleared; move back to the status it came from. |
+| **Done** + `lead-locked` | Lead Locked (Hard Gate) | English Lead (`en`) asset signed off and exported to `/03-Lead-Exports/`. Add label `lead-locked`. | Unblocks the project-selected `Localization` Stories (`lang:*`). If English-only (`i18n:none`), the asset is published straight away. |
+
+### Localization Story (`modality:localization`, only for languages selected in the LDS)
+
+```text
+[Blocked] ──► [To Do] ──► [In Progress] ──► [In Review] ──► [Done]
+ waits for     English      translating      native check     all locales
+ Lead Lock     is Done +    (incl. vendor)                    approved
+               lead-locked
+```
+
+| Story Status | Meaning | Exit Criteria |
 | :--- | :--- | :--- |
-| **1. Intake** | Raw stakeholder request initialized via `@init-project` in **Agent 1** (checking Confluence/Jira for overlapping modules, minting the **Parent Epic (`[LND-XXX]`)**, and scaffolding the Confluence `[LND-XXX] <Initiative Title>` hub page)—or logged directly in Jira and backfilled via `@init-project`. | Assigned to an ID to run `@grill-discovery` in Agent 1 (or moved immediately to `2. Discovery & Spec` when kicking off discovery in the same Agent 1 chat). |
-| **2. Discovery & Spec** | `@grill-discovery` / `@to-sme-questionnaire` active on the Parent Epic (`[LND-XXX]`). | Confluence **LDS** approved by Sponsor + Lead SME (with per-project target languages, UI posture, and formality registers locked); `@to-jira-tickets` executed in Agent 2 to fan out `DEL-01..0N` Stories into `3. Ready for Build`. |
-| **3. Ready for Build** | Deliverable Story links to approved Confluence LDS + Glossary; all upstream `is blocked by` issues resolved. | Picked up in **Agent 3 (Multimodal Content Studio)** (1 fresh chat per Story). |
-| **4. In Authoring** | Storyboard + Tool Execution Pack drafted in Confluence (and downloaded for SharePoint `/02-Authoring-Packs/`); fresh-context `@qa-review` run in **Agent 4**. If `@qa-review` flags `Blockers`, remediate them in Agent 3/Canvas first before building in Rise/Synthesia/WalkMe/M365 or sending to SMEs. | `@qa-review` passed (`Verdict: Ready for SME Review`, zero Blockers, label `qa-passed` added) and built asset ready for SME inspection. |
-| **5. QA & SME Review** | `@qa-review` passed (`qa-passed`); SME/Stakeholder reviewing in Confluence / Review 360 / Staging. | Zero open factual or pedagogical blockers; SME sign-off recorded on ticket. |
-| **6. Lead Locked** | **Hard Gate:** English Lead (`en`) asset signed off and exported to `/03-Lead-Exports/`. | Unblocks project-selected `Localization` Stories (`lang:*`); if English-only (`i18n:none`), moves straight to `Published`. |
-| **7. Localizing** | `@localize-pack` executed in **Agent 4** (1 language per turn) for the project’s selected languages; XLIFF / dubbing / WalkMe multi-language build & native check in progress. | All project-selected locales verified against Confluence Glossary & DNT rules. |
-| **8. Published** | Deployed to LMS / Synthesia embed / Production WalkMe / Facilitator SharePoint kit; `@retro-improve-ecosystem` logged if applicable. | Initiative complete. |
+| **Blocked** | Created by `@to-jira-tickets`; waiting for its English Lead Story to be Lead Locked. | English Lead Story is `Done` + `lead-locked`. Jira does not move it automatically: Agent 2 (or the ID) moves it to `To Do`. |
+| **To Do** | Ready to translate. | `@localize-pack` started in **Agent 4**. |
+| **In Progress** | `@localize-pack` executed (1 language per turn) for the project's selected languages; XLIFF / dubbing / WalkMe multi-language build in progress (also while an external vendor translates). | Draft translations complete for every selected locale. |
+| **In Review** | Native-speaker check against the Confluence Glossary & DNT rules. | All project-selected locales verified. |
+| **Done** | Localized assets approved and ready to publish. | — |
 
 ---
 
@@ -58,7 +97,7 @@ Because Team-Managed Jira projects vary in custom fields, all Agents and Skills 
 
 `@to-jira-tickets` enforces deterministic dependency chains so downstream assets never start against shifting inputs:
 
-1. **Parent Epic LDS Approval Gate:** The **Parent Epic (`[LND-XXX]`)** tracks `1. Intake` → `2. Discovery & Spec`. Individual **English Lead Modality Stories** (`DEL-01`..`DEL-0N`) are only fanned out into `3. Ready for Build` once the Confluence LDS is approved (no separate `modality:spec` Story is created).
+1. **Parent Epic LDS Approval Gate:** The **Parent Epic (`[LND-XXX]`)** moves `To Do` (Intake) → `In Progress` (Discovery & Spec) → `In Review` (LDS approval). Individual **English Lead Modality Stories** (`DEL-01`..`DEL-0N`) are only fanned out as `Refined` Stories once the Confluence LDS is approved (no separate `modality:spec` Story is created).
 2. **Embedded Media Rule:** If a **Synthesia Video (`DEL-01`)** is embedded inside an **Articulate Rise Course (`DEL-02`)**:
    - *Storyboard drafting* for `DEL-01` and `DEL-02` can run **in parallel** once the LDS is locked!
    - However, `DEL-01` final MP4/embed sub-task `blocks` `DEL-02` final SCORM publish sub-task.
@@ -103,5 +142,5 @@ Every Story generated by `@to-jira-tickets` uses this exact Markdown structure s
 - [ ] Terminology & UI strings match Confluence Glossary & DNT Registry (and any custom `.html` Code Blocks/Job Aids isolate 100% of strings in top-of-file `COPY` JSON)
 - [ ] Localization headroom respected (+30% char buffer on UI/buttons/balloons; <=135 WPM for voiceover)
 - [ ] Passed fresh-context `@qa-review` audit in Agent 4 (`qa-passed` with zero Blockers before SME review)
-- [ ] SME factual sign-off recorded (`6. Lead Locked` before any selected localization starts)
+- [ ] SME factual sign-off recorded (Story `Done` + label `lead-locked` before any selected localization starts)
 ```

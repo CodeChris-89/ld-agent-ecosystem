@@ -7,7 +7,7 @@ Use these exact Markdown structures when previewing and creating a new training 
 ## 1. Jira Parent Epic Template (`Project: LND`, `Issue Type: Epic`)
 
 - **Summary:** `<Initiative Title>` *(clean, topic/outcome-focused title; Jira automatically assigns key `LND-XXX`, and Confluence pages will prefix `[LND-XXX]`)*
-- **Initial Status:** `2. Discovery & Spec` *(when starting `@grill-discovery` immediately)* **or** `1. Intake` *(when logging into backlog for future assignment)*
+- **Initial Status:** `In Progress` *(Discovery & Spec — when starting `@grill-discovery` immediately)* **or** `To Do` *(Intake — when logging into backlog for future assignment)*
 - **Labels:** `lang:lead-en` *(add `needs-sme-input` if raw SME docs are pending)*
 - **Description:**
 
@@ -32,7 +32,7 @@ Use these exact Markdown structures when previewing and creating a new training 
 - [ ] Resolved factual/edge-case SME gaps (via `@to-sme-questionnaire` if needed)
 - [ ] Published & signed off `[LND-XXX] Learning Design Specification (LDS)` in Confluence
 - [ ] Updated Confluence Glossary & `DNT` Registry with new product/domain terms
-- [ ] Ready for **Agent 2 (`@to-jira-tickets`)** to fan out `DEL-01..0N` Lead EN + gated Localization Stories into `3. Ready for Build`
+- [ ] Ready for **Agent 2 (`@to-jira-tickets`)** to fan out `DEL-01..0N` Lead EN + gated Localization Stories (Lead EN as `Refined`, Localization as `Blocked`)
 ```
 
 ---
@@ -53,11 +53,11 @@ Use these exact Markdown structures when previewing and creating a new training 
 | Field | Value |
 | :--- | :--- |
 | **Jira Parent Epic** | [`LND-XXX`](<LIVE_JIRA_EPIC_URL>) |
-| **Lifecycle Phase** | `1. Intake` \| `2. Discovery & Spec` |
+| **Epic Status** | `To Do` (Intake) \| `In Progress` (Discovery & Spec) \| `In Review` (LDS approval) |
 | **Business Sponsor** | `<Name / Role or TBD>` |
 | **Lead SME(s)** | `<Name(s) or TBD>` |
 | **Instructional Designer** | `<Name or TBD>` |
-| **Lead Language** | **English (`en`)** *(Mandatory Lead — signed off at `6. Lead Locked` prior to any localization)* |
+| **Lead Language** | **English (`en`)** *(Mandatory Lead — signed off (Story `Done` + `lead-locked`) prior to any localization)* |
 | **Project Target Languages** | `TBD in @grill-discovery / LDS` *(Selectable from: `None — English Only`, `de-DE`, `nl-NL`, `sv-SE`, `pl-PL`, `cs-CZ`, `ro-RO`, `it-IT`)* |
 | **Target Launch Window** | `<Date / Quarter or TBD>` |
 | **Domain Glossary & DNT** | `<Link to Global / Domain Glossary under 01 — Domain Glossaries & Decision Logs>` |
@@ -77,7 +77,7 @@ Use these exact Markdown structures when previewing and creating a new training 
 If storing raw SME binaries and exported packages in SharePoint, create the following folder tree under `/Sites/LD-Production/Initiatives/LND-XXX/`:
 - `/01-SME-Inputs/` — Raw SME slide decks, SOP PDFs, Teams interview transcripts (`.docx`/`.vtt`)
 - `/02-Authoring-Packs/` — Stripped Rise Magic-Import `.docx`, zero-CDN `.html` Code Blocks & Job Aids, WalkMe `.csv`, M365 Copilot `.docx` outlines
-- `/03-Lead-Exports/` — Signed-off English Lead (`6. Lead Locked`) exports, SCORM packages, Synthesia MP4s, Rise XLIFFs
+- `/03-Lead-Exports/` — Signed-off English Lead (Story `Done` + `lead-locked`) exports, SCORM packages, Synthesia MP4s, Rise XLIFFs
 - `/04-Localized-Packages/` — Post–Lead-Lock localized packages per selected project locale (`/de-DE/`, `/nl-NL/`, etc.)
 
 ---
