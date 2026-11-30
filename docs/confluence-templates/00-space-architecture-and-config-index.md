@@ -100,5 +100,6 @@ For each new Jira Epic (`[LND-XXX]`), store binary and Office files in SharePoin
 
 Because Langdock Workflows are not active, **no Agent or Skill may create or overwrite a Confluence page or Jira issue silently**:
 1. **Preview First:** Output a structured summary/preview of the proposed Confluence update or Jira ticket batch in chat.
-2. **Confirm:** Wait for explicit user approval (e.g., *"Publish to Confluence"*, *"Create Jira tickets"*) before executing write actions.
+2. **Confirm:** Wait for explicit user approval (e.g., *"Publish to Confluence"*, *"Create import file"*, *"Apply updates"*) before executing write actions.
+3. **Jira Is Update-Only:** The Jira integration cannot create issues. People create Epics by hand and import Stories from the CSV file Agent 2 generates; agents only read, update, and comment.
 ```

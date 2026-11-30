@@ -1578,14 +1578,14 @@
         {
           id: "stage-1", step: "01", phase: "discovery", title: "Project Init & SME Docs", owner: "Agent 01",
           io: "Intake → [LND-XXX] Epic + Hub",
-          summary: "Agent 01 runs `@init-project` to check Confluence/Jira for overlapping training, mints the canonical Jira Parent Epic (`[LND-XXX]`), scaffolds the Confluence Initiative Hub, and pre-reads SME files.",
+          summary: "Agent 01 runs `@init-project` to check Confluence/Jira for overlapping training, prepares the Jira Parent Epic (`[LND-XXX]`) for a person to create and fills it in, scaffolds the Confluence Initiative Hub, and pre-reads SME files.",
           agents: ["agent-1"], skills: ["init-project", "grill-discovery", "pedagogy-and-brand-voice"], systems: ["sys-sharepoint", "sys-jira", "sys-confluence"],
           rules: [
             "Check Confluence & Jira first for overlapping existing initiatives.",
-            "Mint `[LND-XXX]` Parent Epic + Confluence Hub (`02 — Training Initiatives`) via Two-Step Commit.",
+            "Person creates `[LND-XXX]` Epic; agent fills it in + Confluence Hub (`02 — Training Initiatives`) via Two-Step Commit.",
             "Pre-read SharePoint or uploaded files before asking discovery questions."
           ],
-          prompt: "Initialize a new training project (@init-project) from this stakeholder ask — check overlaps, mint [LND-XXX] + Confluence hub, then kick off @grill-discovery."
+          prompt: "Initialize a new training project (@init-project) from this stakeholder ask — check overlaps, set up [LND-XXX] + Confluence hub, then kick off @grill-discovery."
         },
         {
           id: "stage-2", step: "02", phase: "discovery", title: "Grill & SME Gap Brief", owner: "Agent 01",
@@ -1613,10 +1613,10 @@
         {
           id: "stage-4", step: "04", phase: "backlog", title: "Jira Ticket Graph", owner: "Agent 02",
           io: "LDS → Lead EN + Gated Locales",
-          summary: "Agent 02 decomposes the approved LDS into self-contained English Lead Stories plus `blocks`-linked Localization Stories strictly for the project's chosen languages.",
+          summary: "Agent 02 decomposes the approved LDS into self-contained English Lead Stories plus `blocks`-linked Localization Stories strictly for the project's chosen languages, delivered as a CSV file a person imports into Jira.",
           agents: ["agent-2"], skills: ["to-jira-tickets", "ld-status-and-handoff"], systems: ["sys-jira", "sys-confluence"],
           rules: [
-            "Preview full ticket table in chat before creating Jira issues.",
+            "Preview full ticket table in chat, then hand over a Jira CSV import file (the Jira integration can only update issues).",
             "Omit localization tickets completely when project is `English Only` (`i18n:none`)."
           ],
           prompt: "Read the approved Confluence LDS for [LND-101] and preview the Jira Epic, Lead EN Stories, selected Localization stories, and blocking links."
@@ -1676,11 +1676,11 @@
           systems: ["sys-confluence", "sys-sharepoint", "sys-jira"],
           rules: [
             "Confluence: Read & Write Initiative Hub, Briefs & LDS Pages (Two-Step Preview)",
-            "Jira: Mint/Update Parent Epic `[LND-XXX]` (`@init-project`) + handoff comments",
+            "Jira: Update the person-created Parent Epic `[LND-XXX]` (`@init-project`) + handoff comments",
             "SharePoint / M365: Read raw SME slides, SOPs & transcripts"
           ],
           file: "agents/01-learning-strategist-and-spec-architect.md",
-          prompt: "Initialize a new training project (@init-project) from this stakeholder request — check overlaps, mint our [LND-XXX] Epic & Confluence hub, then grill me:"
+          prompt: "Initialize a new training project (@init-project) from this stakeholder request — check overlaps, set up our [LND-XXX] Epic & Confluence hub, then grill me:"
         },
         {
           id: "agent-2", badge: "Agent 02", tone: "tone-slate", phase: "backlog",
@@ -1689,7 +1689,7 @@
           skills: ["to-jira-tickets", "ld-status-and-handoff"],
           systems: ["sys-jira", "sys-confluence"],
           rules: [
-            "Jira: Create, Update & Link (`blocks`) issues after table preview",
+            "Jira: CSV import file for a person to load, then Update issues (statuses, labels, links) after preview",
             "Confluence: Populate Section 8 Jira Traceability Table on LDS",
             "Enforces Lead Lock (`Done` + `lead-locked`) blocking links before localization"
           ],
@@ -1730,8 +1730,8 @@
         {
           id: "init-project", phase: "discovery", group: "1. Discovery & Spec (Agent 01)", name: "Initialize Training Project",
           pocock: "/setup (Project)", agents: ["agent-1"],
-          summary: "Checks Confluence & Jira for overlapping modules, mints the canonical `[LND-XXX]` Jira Parent Epic, and scaffolds the cross-linked Confluence Initiative Hub.",
-          rules: ["Catches duplicate training asks before discovery", "Mints only Parent Epic; Story fan-out stays in Agent 02"],
+          summary: "Checks Confluence & Jira for overlapping modules, prepares the `[LND-XXX]` Jira Parent Epic for a person to create, and scaffolds the cross-linked Confluence Initiative Hub.",
+          rules: ["Catches duplicate training asks before discovery", "Updates only the Parent Epic; Story fan-out stays in Agent 02"],
           file: "skills/init-project/SKILL.md (+ references/initiative-hub-and-epic-templates.md)",
           prompt: "Initialize a new training project (@init-project) from this stakeholder ask and kick off @grill-discovery:"
         },
@@ -1779,7 +1779,7 @@
           id: "to-jira-tickets", phase: "backlog", group: "2. Backlog & Handoffs (Agent 02)", name: "To Jira Tickets & Dependency Graph",
           pocock: "/to-tickets", agents: ["agent-2"],
           summary: "Decomposes an approved LDS into self-contained `lang:lead-en` Stories and `Lead Locked`–gated Localization Stories.",
-          rules: ["Creates localization tickets ONLY for selected project languages", "Populates LDS Section 8 traceability table"],
+          rules: ["Plans localization tickets ONLY for selected project languages", "Populates LDS Section 8 traceability table"],
           file: "skills/to-jira-tickets/SKILL.md (+ references/ticket-dependency-rules.md)",
           prompt: "Preview the Jira Epic, Lead EN Stories, selected Localization stories, and blocking links for LDS [LND-101]."
         },
@@ -1957,7 +1957,7 @@
       simBeats: [
         {
           tag: "BEAT 1 / 6 · PROJECT INIT & GRILL",
-          text: "Agent 01 runs @init-project to mint the [LND-XXX] Jira Epic + Confluence Hub, then grills SME inputs in short rounds.",
+          text: "Agent 01 runs @init-project to set up the [LND-XXX] Jira Epic (created by a person) + Confluence Hub, then grills SME inputs in short rounds.",
           focus: { type: "agent", id: "agent-1" },
           nodes: ["node-sys-sharepoint", "node-agent-1", "node-sys-jira", "node-sys-confluence"],
           wires: ["w-sp-a1", "w-a1-jira", "w-a1-conf"]
@@ -1971,7 +1971,7 @@
         },
         {
           tag: "BEAT 3 / 6 · GATED JIRA GRAPH",
-          text: "Agent 02 reads the Confluence LDS and creates self-contained English Lead tickets + blocked Locale tickets in Jira.",
+          text: "Agent 02 reads the Confluence LDS and generates a Jira CSV import file; after a person imports it, Agent 02 sets English Lead tickets to Refined and Locale tickets to Blocked.",
           focus: { type: "agent", id: "agent-2" },
           nodes: ["node-sys-confluence", "node-agent-2", "node-sys-jira"],
           wires: ["w-a1-a2", "w-a2-conf", "w-a2-jira"]

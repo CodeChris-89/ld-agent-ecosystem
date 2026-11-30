@@ -10,6 +10,7 @@ Right now, your ecosystem operates with **zero Langdock Workflows** using our **
 
 ### Workflow 1: `Publish Jira Backlog from Approved LDS` (Attached to Agent 2 on `Needs approval`)
 - **Problem Solved:** Eliminates slow sequential chat tool calls when creating an Epic + 6 Stories + 12 Sub-tasks + 8 `blocks` issue links.
+- **Prerequisite:** A Jira connection that can **create** issues. The standard Langdock Jira integration can only update them, so until then this step stays a manual CSV import (see `skills/to-jira-tickets/references/jira-csv-import-guide.md`).
 - **Trigger:** Agent-callable Workflow attached to **Agent 2 (`L&D Delivery & Backlog Lead`)** configured to **`Needs approval`**.
 - **Steps:**
   1. Receive structured JSON array of approved tickets & links from `to-jira-tickets`.

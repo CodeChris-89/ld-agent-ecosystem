@@ -12,13 +12,15 @@ In Matt Pocock’s `/to-tickets` workflow, tickets are **self-contained, agent-r
 
 | Issue Type | L&D Scope | Example Summary |
 | :--- | :--- | :--- |
-| **Epic** | One Training Initiative / Blended Module Program (minted at intake via `@init-project` in Agent 1, 1:1 with a Confluence Initiative Hub & LDS; moves `To Do` (Intake) → `In Progress` (Discovery & Spec) → `In Review` (LDS approval)) | `Opportunity & CPQ Rollout Enablement` |
+| **Epic** | One Training Initiative / Blended Module Program (created by a person at intake and filled in via `@init-project` in Agent 1, 1:1 with a Confluence Initiative Hub & LDS; moves `To Do` (Intake) → `In Progress` (Discovery & Spec) → `In Review` (LDS approval)) | `Opportunity & CPQ Rollout Enablement` |
 | **Story** | One distinct, reviewable deliverable created once the LDS is approved (Rise Module, Synthesia Video, WalkMe Flow, Workshop Kit, or Localization Pack) | `[DEL-02][Rise] Mastering CPQ Judgment & Exceptions (Lead EN)` |
 | **Sub-task** | Atomic human or production step inside a Story (SME Sign-Off, Screen Capture, LMS SCORM Upload, WalkMe Staging QA) | `SME Review & Sign-Off in Review 360` |
 
 ---
 
 ## 2. Jira Statuses & Gates
+
+> **Who creates issues:** the Langdock Jira integration can only **read, update, and comment**. People create issues (the Epic by hand at intake; Stories in one step from the CSV import file Agent 2 generates, see `skills/to-jira-tickets/references/jira-csv-import-guide.md`). Agents then set statuses, labels, links, and descriptions by update.
 
 The `LND` workflow uses only the statuses your Jira allows. Epics and Stories have different status sets, so the gates live in a mix of **statuses** and **labels**:
 
@@ -37,7 +39,7 @@ The `LND` workflow uses only the statuses your Jira allows. Epics and Stories ha
 
 | Epic Status | Phase | Entry Criteria | Exit Criteria |
 | :--- | :--- | :--- | :--- |
-| **To Do** | Intake | Raw stakeholder request initialized via `@init-project` in **Agent 1** (checking Confluence/Jira for overlapping modules, minting the **Parent Epic (`[LND-XXX]`)**, and scaffolding the Confluence `[LND-XXX] <Initiative Title>` hub page)—or logged directly in Jira and backfilled via `@init-project`. | Assigned to an ID to run `@grill-discovery` in Agent 1 (or moved immediately to `In Progress` when kicking off discovery in the same Agent 1 chat). |
+| **To Do** | Intake | Raw stakeholder request initialized via `@init-project` in **Agent 1** (checking Confluence/Jira for overlapping modules, having a person create the **Parent Epic (`[LND-XXX]`)** that the agent then fills in, and scaffolding the Confluence `[LND-XXX] <Initiative Title>` hub page)—or logged directly in Jira and backfilled via `@init-project`. | Assigned to an ID to run `@grill-discovery` in Agent 1 (or moved immediately to `In Progress` when kicking off discovery in the same Agent 1 chat). |
 | **In Progress** | Discovery & Spec | `@grill-discovery` / `@to-sme-questionnaire` / `@to-learning-spec` active on the Parent Epic. | Confluence **LDS** drafted and sent to Sponsor + Lead SME for approval. |
 | **In Review** | Spec Approval | LDS (Spec Status `In Review`) with Sponsor + Lead SME. | LDS approved (per-project target languages, UI posture, and formality registers locked); `@to-jira-tickets` executed in Agent 2 to fan out `DEL-01..0N` Stories as `Refined`. |
 | **In Progress** | Build & Translate | Deliverable Stories (and any Localization Stories) are being built, reviewed, and translated. | Every Story under the Epic is `Done`, and every asset is deployed to LMS / Synthesia embed / Production WalkMe / Facilitator SharePoint kit. |
@@ -55,7 +57,7 @@ The `LND` workflow uses only the statuses your Jira allows. Epics and Stories ha
 
 | Story Status | Meaning | Entry Criteria | Exit Criteria (Definition of Ready / Done) |
 | :--- | :--- | :--- | :--- |
-| **Refined** | Ready for Build | Created by `@to-jira-tickets` from the approved LDS; links to approved Confluence LDS + Glossary; all upstream `is blocked by` issues are `Done`. | Picked up in **Agent 3 (Multimodal Content Studio)** (1 fresh chat per Story). |
+| **Refined** | Ready for Build | Imported from the `@to-jira-tickets` CSV file and set to `Refined` by Agent 2; links to approved Confluence LDS + Glossary; all upstream `is blocked by` issues are `Done`. | Picked up in **Agent 3 (Multimodal Content Studio)** (1 fresh chat per Story). |
 | **In Progress** | Authoring + AI QA | Storyboard + Tool Execution Pack drafted in Confluence (and downloaded for SharePoint `/02-Authoring-Packs/`); fresh-context `@qa-review` run in **Agent 4**. If `@qa-review` flags `Blockers`, remediate them in Agent 3/Canvas first before building in Rise/Synthesia/WalkMe/M365 or sending to SMEs. | `@qa-review` passed (`Verdict: Ready for SME Review`, zero Blockers, label `qa-passed` added) and built asset ready for SME inspection. |
 | **In Review** | SME / Sponsor Review | `qa-passed`; SME/Stakeholder reviewing in Confluence / Review 360 / Staging. | Zero open factual or pedagogical blockers; SME sign-off recorded on ticket. |
 | **Blocked** | Waiting | Work cannot continue: open SME question (add `needs-sme-input`), staging UI not frozen, or an `is blocked by` Story not yet `Done`. Comment what it waits on. | Blocker cleared; move back to the status it came from. |
@@ -72,7 +74,7 @@ The `LND` workflow uses only the statuses your Jira allows. Epics and Stories ha
 
 | Story Status | Meaning | Exit Criteria |
 | :--- | :--- | :--- |
-| **Blocked** | Created by `@to-jira-tickets`; waiting for its English Lead Story to be Lead Locked. | English Lead Story is `Done` + `lead-locked`. Jira does not move it automatically: Agent 2 (or the ID) moves it to `To Do`. |
+| **Blocked** | Imported from the `@to-jira-tickets` CSV file and set to `Blocked` by Agent 2; waiting for its English Lead Story to be Lead Locked. | English Lead Story is `Done` + `lead-locked`. Jira does not move it automatically: Agent 2 (or the ID) moves it to `To Do`. |
 | **To Do** | Ready to translate. | `@localize-pack` started in **Agent 4**. |
 | **In Progress** | `@localize-pack` executed (1 language per turn) for the project's selected languages; XLIFF / dubbing / WalkMe multi-language build in progress (also while an external vendor translates). | Draft translations complete for every selected locale. |
 | **In Review** | Native-speaker check against the Confluence Glossary & DNT rules. | All project-selected locales verified. |

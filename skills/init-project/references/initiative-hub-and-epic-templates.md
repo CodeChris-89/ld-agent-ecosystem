@@ -1,15 +1,15 @@
 # Jira Parent Epic & Confluence Initiative Hub Templates (`init-project` Reference)
 
-Use these exact Markdown structures when previewing and creating a new training initiative via `init-project` so downstream skills (`@grill-discovery`, `@to-sme-questionnaire`, `@to-learning-spec`, `@to-jira-tickets`, `@implement-*`, `@qa-review`, `@localize-pack`) find every canonical pointer in a deterministic location.
+Use these exact Markdown structures when previewing and setting up a new training initiative via `init-project` (a person creates the Epic with the Summary; the agent adds everything else by update) so downstream skills (`@grill-discovery`, `@to-sme-questionnaire`, `@to-learning-spec`, `@to-jira-tickets`, `@implement-*`, `@qa-review`, `@localize-pack`) find every canonical pointer in a deterministic location.
 
 ---
 
 ## 1. Jira Parent Epic Template (`Project: LND`, `Issue Type: Epic`)
 
-- **Summary:** `<Initiative Title>` *(clean, topic/outcome-focused title; Jira automatically assigns key `LND-XXX`, and Confluence pages will prefix `[LND-XXX]`)*
-- **Initial Status:** `In Progress` *(Discovery & Spec — when starting `@grill-discovery` immediately)* **or** `To Do` *(Intake — when logging into backlog for future assignment)*
-- **Labels:** `lang:lead-en` *(add `needs-sme-input` if raw SME docs are pending)*
-- **Description:**
+- **Summary:** `<Initiative Title>` *(clean, topic/outcome-focused title; the person creates the Epic with this Summary, Jira assigns key `LND-XXX`, and Confluence pages will prefix `[LND-XXX]`)*
+- **Target Status (set by update):** `In Progress` *(Discovery & Spec — when starting `@grill-discovery` immediately)* **or** `To Do` *(Intake — when logging into backlog for future assignment)*
+- **Labels (added by update):** `lang:lead-en` *(add `needs-sme-input` if raw SME docs are pending)*
+- **Description (added by update):**
 
 ```markdown
 ## Canonical Initiative Pointers
