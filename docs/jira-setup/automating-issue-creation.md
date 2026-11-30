@@ -2,30 +2,33 @@
 
 **Problem (2026-11-30):** In our Langdock setup, the Jira integration can update Epics and Stories but cannot create them. The `to-jira-tickets` skill needs to create one Epic per training, one English Story per e-learning (status `Refined`), translation Stories (status `Blocked`), and `is blocked by` links between them.
 
-This note compares other ways to create these issues automatically. The kit's design is being adapted to the "update only" limit separately; this note is about the routes around it.
+This note compares other ways to create these issues automatically. The kit's design is being adapted to the "update only" limit separately (CSV import, PR #3); this note is about the routes around it.
+
+**Tools we have (2026-11-30):** Langdock, Confluence, Jira and the Microsoft 365 suite (SharePoint, Lists, Power Automate, Excel, Teams). There is **no n8n, Zapier or Make**. We have **no admin rights in Jira**, so we cannot build Jira Automation rules or change Jira settings ourselves; options that need that are marked "needs a Jira admin".
 
 ---
 
 ## Recommendation in short
 
 1. **First, check why creation is blocked (about 15 minutes).** Langdock's own Integration Directory says the Jira integration can "create or update tickets". So the limit is probably a setting, not the product: a Langdock admin may have switched the create action off, the Jira account behind the connection may lack the *Create work items* permission in project `LND`, or a required field on the Epic/Story screen may make the create call fail. If one of these is the cause, fixing it needs no new tooling.
-2. **If creation must stay off in Langdock, use Jira Automation triggered by an update (Option A).** Langdock only updates the Epic (for example, adds the label `backlog-approved` and writes the story list into a field). A Jira Automation rule then creates the Stories, sets their status and links them. This uses exactly the permission we already have, runs inside Jira, and needs no code. It needs a Jira project admin to build one rule.
-3. **For the pilot, or as a fallback, use one-click bulk create from Confluence or CSV (Option D).** The agent produces the table, a person creates the issues in one step, and the agent then updates them.
-4. **Longer term, connect the Atlassian Rovo MCP server to Langdock (Option B)** if the Atlassian org admin approves it. It gives the agents create, link and transition tools directly, and the two-step "preview, then confirm" protocol stays as it is.
+2. **For the pilot, use one-step bulk create from a Confluence table or CSV (Option D).** No admin is needed. The agent produces the table, a person creates the issues in one step, and the agent then updates them (status, labels, links).
+3. **To automate it inside M365, use a SharePoint list as a queue with a Power Automate flow (Option H).** Agent 2 (or the ID) adds one row per Story to a SharePoint list. A Power Automate flow creates each Jira issue, moves it to `Refined` or `Blocked`, and writes the Jira key back to the row. This stays in tools we already have, but the Jira connector is a **Premium** connector, so the flow owner needs a Power Automate Premium licence, and IT must allow the Jira connector.
+4. **If a Jira or Atlassian admin will help later:** a Jira Automation rule (Option A) or the Atlassian Rovo MCP server in Langdock (Option B) are the cleanest long-term routes.
 
 ---
 
 ## Comparison
 
-| Option | Effort to set up | Who must approve or build it | Extra cost | Fit for a non-developer team |
+| Option | Effort to set up | Who must approve or build it | Extra cost | Fit for our team |
 | :--- | :--- | :--- | :--- | :--- |
-| **0. Fix the existing Langdock Jira create action** | Very low | Langdock admin, Jira project admin | None | Best, if it works |
-| **A. Jira Automation, triggered by an Epic update** | Low to medium (one rule) | Jira project admin | Uses Automation steps (see below) | Good: no code, all in Jira |
-| **B. Atlassian Rovo MCP server in Langdock** | Low | Atlassian org admin (allow Langdock), Langdock admin | None found for the Jira tools; check plan | Good once set up |
-| **C. Langdock custom integration (Jira REST API)** | Medium (small JavaScript) | Langdock admin, someone who can write JS, Jira API token | None | Medium: needs one technical person to build and maintain |
-| **D. Bulk create from Confluence table or CSV import** | None | Nobody (uses normal user rights) | None | Good for low volume; one manual click per training |
+| **0. Fix the existing Langdock Jira create action** | Very low | Langdock admin; Jira admin if a permission is missing | None | Best, if it works |
+| **D. Bulk create from Confluence table or CSV import** | None | Nobody (normal user rights) | None | Good now; one manual step per training |
+| **H. SharePoint list + Power Automate (Jira connector)** | Medium (one flow, no code) | IT (allow the Premium Jira connector), a Jira account with create rights | Power Automate Premium licence for the flow owner | Good: stays in M365, no code |
+| **A. Jira Automation, triggered by an Epic update** | Low to medium (one rule) | **Needs a Jira admin** | Uses Automation steps (see below) | Good, but we cannot build it ourselves |
+| **B. Atlassian Rovo MCP server in Langdock** | Low | **Needs an Atlassian org admin**, Langdock admin | None found for the Jira tools; check plan | Good once set up |
+| **C. Langdock custom integration (Jira REST API)** | Medium (small JavaScript) | Langdock admin, someone who can write JS, Jira API token | None | Medium: needs one technical person |
 | **E. Langdock Workflow with HTTP Request node** | Medium | Langdock admin, Jira API token | Depends on Langdock plan | Medium |
-| **F. n8n, Zapier or Make** | Medium | IT/security (new tool, new data flow) | Subscription | Low: another tool to own |
+| **F. n8n, Zapier or Make** | – | – | – | **Not available** |
 | **G. Script run by a developer** | Medium | Developer, Jira API token | None | Low: depends on one person |
 
 ---
@@ -41,7 +44,32 @@ This note compares other ways to create these issues automatically. The kit's de
   3. Try creating one test Story by hand with only Summary and Issue type. If that fails in Langdock with a field error, a required field (for example a custom field) is missing from the call.
 - If the action exists but is locked by policy, ask why. The answer decides between Options A and B.
 
-### A. Jira Automation, triggered by an Epic update (recommended if 0 fails)
+### H. SharePoint list + Power Automate (recommended way to automate in M365)
+
+**Idea:** a SharePoint list is the hand-off point between Langdock and Jira. Langdock (or a person) writes rows; Power Automate turns each row into a Jira issue.
+
+1. Create a SharePoint list `LND Backlog Queue` with columns: `Epic key`, `Summary`, `Issue type` (Epic/Story), `Target status` (`Refined` or `Blocked`), `Labels`, `Description`, `Blocked by (row)`, `Jira key` (empty), `State` (`New` / `Created` / `Error`).
+2. After the ID types `create jira tickets`, Agent 2 adds one row per issue. If Langdock's SharePoint integration cannot add list items, Agent 2 produces the same rows as a CSV or Excel table and the ID pastes them into the list (Lists accepts paste from Excel). *(Whether Langdock can write SharePoint list items is not verified; check in the Langdock SharePoint integration.)*
+3. A Power Automate flow, triggered by *When an item is created* on that list:
+   - *Create a new issue (V3)* in project `LND` (Epic or Story, with parent Epic, summary, labels, description).
+   - *Performs an issue transition* to the row's `Target status`. New issues start in the workflow's first status, so this step moves them to `Refined` or `Blocked`.
+   - Writes the new Jira key and `State = Created` back to the row. On failure, writes `State = Error` and posts in Teams.
+4. Agent 2 reads the list (or searches Jira) to get the new keys, adds the `is blocked by` links by update, and fills section 8 of the Confluence spec.
+
+**What it needs:**
+- The Jira connector is **Premium** in Power Automate ([source](https://learn.microsoft.com/en-us/connectors/jira/)), so the flow owner needs a Power Automate Premium (or per-flow) licence. Check whether our M365 tenant already has one.
+- IT's data policy (DLP) must allow the Jira connector.
+- A Jira connection that can create issues: an API token or OAuth sign-in for a Jira account with *Create work items* in `LND`. Ideally a shared service account, not a personal one.
+
+**Limits to know:**
+- The connector has no action for issue links, so links are added afterwards by Langdock's update rights (or by hand).
+- Create only supports simple field types (text, number, date). If `LND` has a required field of another type, the create step fails until the field is optional or set in Jira.
+- 100 calls per minute per connection, which is plenty for one training at a time.
+
+**Pros:** no code, all in M365, every issue creation is logged in the list and the flow history, and the ID can still review rows before they are picked up (for example, have the flow trigger only when `State` is changed to `Approved`).
+**Cons:** Premium licence; one more flow to own; links are a second step.
+
+### A. Jira Automation, triggered by an Epic update (needs a Jira admin)
 
 **Idea:** Langdock keeps doing only what it can do, which is updating. Jira creates the issues itself.
 
@@ -93,8 +121,7 @@ This note compares other ways to create these issues automatically. The kit's de
 
 ### F. n8n, Zapier or Make
 
-- All three have Jira "create issue" actions and can receive a webhook from Langdock.
-- They add a new tool, a new subscription and a new place where training data flows, which usually needs IT and data-protection approval. Only worth it if the company already uses one of them.
+- Not available in our company. Power Automate (Option H) covers the same job inside M365.
 
 ### G. Script run by a developer
 
@@ -111,4 +138,6 @@ This note compares other ways to create these issues automatically. The kit's de
 
 ## Suggested next step
 
-Ask the Langdock admin and the Jira admin the three questions in Option 0. Their answers decide between Option 0 (fix a setting), Option A (Jira Automation), and Option B (Rovo MCP). Use Option D for the pilot until then.
+1. Ask the Langdock admin and the Jira admin the three questions in Option 0.
+2. Ask IT whether our tenant has Power Automate Premium and whether the Jira connector is allowed. If yes, build Option H.
+3. Use Option D (CSV or Confluence table) for the pilot until then.
