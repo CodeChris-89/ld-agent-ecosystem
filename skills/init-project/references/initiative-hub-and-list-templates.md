@@ -43,7 +43,7 @@ Discovery & Spec exit gate (before @to-work-items):
 
 ## 2. Confluence Initiative Hub Parent Page Template
 
-- **Space:** `LND` *(or workspace key from `00 — L&D Ecosystem Config Index`)*
+- **Space:** `CST` *(or workspace key from `00 — L&D Ecosystem Config Index`)*
 - **Parent Page:** `02 — Training Initiatives`
 - **Exact Page Title:** `[CST-XXX] <Initiative Title>`
 

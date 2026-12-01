@@ -43,7 +43,7 @@ Click **Add skill** and attach all 6 skills below:
 ## 4. Attached Knowledge & Integrations
 
 ### Knowledge Bases
-- Attach Confluence folders: `LND / 00 — L&D Ecosystem Config Index` and `LND / 01 — Domain Glossaries & Decision Logs`.
+- Attach Confluence folders: `CST / 00 — L&D Ecosystem Config Index` and `CST / 01 — Domain Glossaries & Decision Logs`.
 
 ### Integrations & Action Permissions
 - **Confluence:** Enable `Search / Read pages`, `Create page`, `Update page`.

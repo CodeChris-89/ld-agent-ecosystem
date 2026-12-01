@@ -8,10 +8,10 @@ Pin this Confluence space (or the `00 Governance & Config` parent folder) as an 
 
 ## 1. Recommended Confluence Space Page Tree
 
-Create a dedicated Confluence Space (recommended Space Key: `LND`) with the following page hierarchy:
+Create a dedicated Confluence Space (recommended Space Key: `CST`) with the following page hierarchy:
 
 ```text
-LND (Learning & Development Hub)
+CST (Learning & Development Hub)
 ├── 00 — L&D Ecosystem Config Index              <-- Root pointer page ("AGENTS.md" equivalent)
 │   ├── Pedagogical, Brand & Modality Standards  <-- Human-readable mirror of pedagogy-and-brand-voice
 │   └── QA & Localization Governance Checklist
@@ -50,7 +50,7 @@ Copy the Markdown below into your root Confluence page titled **`00 — L&D Ecos
 
 | System | Identifier / Key | Canonical Root Location / Lookup Convention |
 | :--- | :--- | :--- |
-| **Confluence Space** | `LND` | `<https://your-org.atlassian.net/wiki/spaces/LND>` |
+| **Confluence Space** | `CST` | `<https://your-org.atlassian.net/wiki/spaces/CST>` |
 | **Initiatives Parent Page** | `02 — Training Initiatives` | Exact Title Lookup: `02 — Training Initiatives` (Optional Page ID: `<CONFLUENCE_PAGE_ID>`) |
 | **Global Glossary & DNT** | `Global Corporate Glossary & DNT Registry` | Exact Title Lookup: `Global Corporate Glossary & DNT Registry` (under `01 — Domain Glossaries & Decision Logs`) |
 | **Initiatives List** | `L&D Initiatives` | `<https://your-org.sharepoint.com/sites/LD-Production/Lists/LD%20Initiatives>` (one row per training, key `CST-XXX`) |

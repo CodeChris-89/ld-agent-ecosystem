@@ -17,7 +17,7 @@ Every Confluence artifact in this ecosystem (`SME Discovery & Gap Brief`, `Learn
 ## 1. Pre-Flight Grounding, Idempotency & Overlap Check
 
 Before proposing any write action:
-1. **Read Canonical Config:** Fetch `00 — L&D Ecosystem Config Index` in Confluence to confirm the live Confluence Space Key (`LND`), the `02 — Training Initiatives` parent page location/ID, the SharePoint site and list names (`L&D Initiatives`, `L&D Work Items`), and the SharePoint source root (`/Sites/LD-Production/Initiatives/`).
+1. **Read Canonical Config:** Fetch `00 — L&D Ecosystem Config Index` in Confluence to confirm the live Confluence Space Key (`CST`), the `02 — Training Initiatives` parent page location/ID, the SharePoint site and list names (`L&D Initiatives`, `L&D Work Items`), and the SharePoint source root (`/Sites/LD-Production/Initiatives/`).
 2. **Check for an Existing Initiative Row (Idempotency Path):**
    - If the user already supplied a key (`CST-XXX`), read that row from `L&D Initiatives` and search Confluence under `02 — Training Initiatives` for `[CST-XXX]`.
    - If the row exists and only the Confluence Initiative Hub page is missing, **reuse** `CST-XXX` (never create a duplicate row) and prepare only the missing Confluence Hub page + row link update.
@@ -49,7 +49,7 @@ Never create a list item or Confluence page silently:
 1. **Present the Initialization Preview in Chat:**
    - **Overlap Check Result:** `Clear — no overlapping initiatives found` (or list related `CST-XXX` items spotted).
    - **Proposed `L&D Initiatives` row:** `Key` (next free `CST-XXX`), `Title`, `Status` (`To Do` or `In Progress`), `Owner`, `Sponsor`, `Lead SME`, `Target launch`, `Languages` = `en`, `Needs SME input`, and the `Notes` intake summary.
-   - **Proposed Confluence Initiative Hub Page:** Space `LND`, Parent Page `02 — Training Initiatives`, Title `[CST-XXX] <Initiative Title>`, using the template in `references/initiative-hub-and-list-templates.md`.
+   - **Proposed Confluence Initiative Hub Page:** Space `CST`, Parent Page `02 — Training Initiatives`, Title `[CST-XXX] <Initiative Title>`, using the template in `references/initiative-hub-and-list-templates.md`.
    - **SharePoint Folder Convention:** Copy-ready folder paths (`/Sites/LD-Production/Initiatives/CST-XXX/01-SME-Inputs/` through `/04-Localized-Packages/`) for the ID to mirror in SharePoint.
 2. **Wait for Explicit Confirmation:**
    - Ask: *"Reply `initialize project` (or share title/metadata tweaks) to create the initiative row and Confluence Initiative Hub."*

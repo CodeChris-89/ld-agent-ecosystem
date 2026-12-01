@@ -6,8 +6,8 @@ Step-by-step setup guide to stand up the entire L&D Agent & Skill Ecosystem acro
 
 ## Part 1: One-Time Ecosystem Bootstrap ("The Setup Step")
 
-### Step 1: Stand Up the Confluence `LND` Space (15 mins)
-1. Create (or designate) your Confluence Space (`LND`) with three top-level parent pages:
+### Step 1: Stand Up the Confluence `CST` Space (15 mins)
+1. Create (or designate) your Confluence Space (`CST`) with three top-level parent pages:
    - `00 — L&D Ecosystem Config Index` *(paste from `docs/confluence-templates/00-space-architecture-and-config-index.md` and fill in your live URLs/Space IDs)*
    - `01 — Domain Glossaries & Decision Logs` *(create `Global Corporate Glossary & DNT Registry` and `Learning Design Decision Log` from templates `01` and `02`)*
    - `02 — Training Initiatives`

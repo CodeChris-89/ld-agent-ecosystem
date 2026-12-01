@@ -39,7 +39,7 @@ Click **Add skill** and attach:
 ## 4. Attached Knowledge & Integrations
 
 ### Knowledge Bases
-- Attach Confluence page: `LND / 00 — L&D Ecosystem Config Index`.
+- Attach Confluence page: `CST / 00 — L&D Ecosystem Config Index`.
 
 ### Integrations & Action Permissions
 - **SharePoint Lists (`L&D Initiatives`, `L&D Work Items`):** Enable the actions to search/read, create and update list items *(all governed by Two-Step Commit preview in chat)*.
