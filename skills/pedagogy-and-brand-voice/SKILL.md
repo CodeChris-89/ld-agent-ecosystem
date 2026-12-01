@@ -12,7 +12,7 @@ You are enforcing our L&D team's non-negotiable standards for **instructional ri
 
 ## 1. Evidence-Based Instructional Design Rules (Action Mapping)
 
-1. **Behavior Over Information Dumps:** Training exists to change observable on-the-job behavior, never to "cover slides" or recite policy pages. If a learner can look up reference data in 10 seconds at the moment of need, put it in **WalkMe** or a standalone **Interactive / Printable Job Aid (`modality:job-aid`)**, not in memorization quizzes.
+1. **Behavior Over Information Dumps:** Training exists to change observable on-the-job behavior, never to "cover slides" or recite policy pages. If a learner can look up reference data in 10 seconds at the moment of need, put it in **WalkMe** or a standalone **Interactive / Printable Job Aid (Modality `Job aid`)**, not in memorization quizzes.
 2. **Observable Learning Objectives (`BO-*`):**
    - Every objective must follow: **Condition + Active Bloom's Verb + Observable Action + Real-World Criterion**.
    - **Forbidden passive verbs:** *understand, know, learn about, appreciate, become familiar with, be aware of*.
@@ -34,14 +34,14 @@ You are enforcing our L&D team's non-negotiable standards for **instructional ri
    - **Synthesia Video:** Target **90 seconds to 3 minutes** per video (hard ceiling: 4 minutes). One core concept per video.
    - **WalkMe:** Target **4–7 steps maximum** per Smart Walk-Thru. If a process has 18 steps, split into logical sub-flows or pair a Launcher with field-level SmartTips.
    - **Workshops (ILT/VILT):** Enforce the **10-minute interaction rule** in VILT (polls, chat waterfall, case annotation, or breakout every ≤10 minutes) and allocate ≥50% of total session time to guided practice and debrief.
-   - **Interactive / Printable Job Aids (`modality:job-aid`):** Solve moment-of-need triage or reference in **<60 seconds** of lookup time, with clean `@media print` 1–2 page formatting.
+   - **Interactive / Printable Job Aids (Modality `Job aid`):** Solve moment-of-need triage or reference in **<60 seconds** of lookup time, with clean `@media print` 1–2 page formatting.
 6. **Chunk Large Trainings into Learner-Sized E-Learnings (Natural Breaks):** Learners study in short windows between real work, so a large training must never arrive as one long sitting.
    - **Seat-Time Ceiling:** Default maximum is **15 minutes per self-paced e-learning** (hard ceiling: **20 minutes**). *(This default is a starting guess set on 2026-11-29. Tune it after the pilot using LMS completion and drop-off data, and record the change as an `LD-ADR`.)* Workshops are live sessions and follow their own timing rules above.
    - **Split by Learner Task, Not by Topic:** Each e-learning teaches **one learner task** (one thing the learner must *do* on the job, usually one `BO-*`) end to end: realistic hook, guided practice, independent practice, and a check. A learner who finishes only that one chunk can already perform that task. Never split a course into "Part 1 / Part 2" of the same topic, and never put all theory in one chunk and all practice in another.
    - **Natural Break at Every Chunk Boundary:** Every chunk stands alone. It opens with a one-screen "where you are and why it matters" orientation, ends with a short recap plus a "next up" pointer, and has its own completion record. No chunk may depend on a learner remembering details from a chunk they did days ago without a quick refresher.
    - **Lessons Inside a Chunk:** Keep each lesson to roughly **3–5 minutes** so a learner who is interrupted can stop between lessons and resume where they left off.
    - **Group Chunks into a Learning Path:** Bundle the chunks of one training as a Learning Path (`PATH-01`, `PATH-02`, ...) in the LMS with a recommended order. Learners can take the chunks over several days. Order them by the job workflow, so earlier chunks cover earlier steps of the real task.
-   - **Example:** A stakeholder asks for a 90-minute procurement course. Instead of one 90-minute Rise course, the spec defines a Learning Path of 6 e-learnings of about 15 minutes each, one per learner task (*raise a request*, *pick the right supplier*, *route an exception*, ...). Each becomes its own deliverable (`DEL-*`) and its own Jira Story.
+   - **Example:** A stakeholder asks for a 90-minute procurement course. Instead of one 90-minute Rise course, the spec defines a Learning Path of 6 e-learnings of about 15 minutes each, one per learner task (*raise a request*, *pick the right supplier*, *route an exception*, ...). Each becomes its own deliverable (`DEL-*`) and its own work item.
 
 ---
 

@@ -7,8 +7,8 @@ Use this checklist and Markdown skeleton when generating `[LND-XXX] Learning Des
 
 | Metadata Field | Value |
 | :--- | :--- |
-| **Spec Status** | `Draft` \| `In Stakeholder/SME Review` \| `Approved (Locked for Ticket Breakdown)` |
-| **Jira Epic** | `<LND-XXX>` |
+| **Spec Status** | `Draft` \| `In Stakeholder/SME Review` \| `Approved (Locked for Work Item Breakdown)` |
+| **initiative row** | `<LND-XXX>` |
 | **Business Sponsor / Approver** | `<Name, Role>` |
 | **Lead SME(s)** | `<Name(s)>` |
 | **Instructional Designer** | `<Name>` |
@@ -66,8 +66,8 @@ Use this checklist and Markdown skeleton when generating `[LND-XXX] Learning Des
 - [ ] Business Sponsor sign-off (`<Name / Date>`)
 - [ ] Lead SME sign-off (`<Name / Date>`)
 
-## 8. Jira Deliverables & Traceability Index (Populated by Agent 2 `@to-jira-tickets`)
-| Deliverable ID | Modality / Type | Jira Issue Key & Summary | Language Scope | Blocked By (Lead Lock: `Done` + `lead-locked`) | Canonical Confluence Storyboard / Pack Title |
+## 8. Work Items & Traceability Index (Populated by Agent 2 `@to-work-items`)
+| Deliverable ID | Modality / Type | Work Item Key & Title | Language Scope | Blocked By (Lead Lock: `Done` + `Lead locked`) | Canonical Confluence Storyboard / Pack Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `<DEL-01>` | `<Modality>` | `<To be populated by @to-jira-tickets>` | `lang:lead-en` | `Epic [LND-XXX] LDS Approved` | `[LND-YYY] <Title> — <Rise 360 Storyboard \| Synthesia Script \| WalkMe Blueprint \| Workshop Blueprint \| Interactive Job Aid Blueprint>` |
+| `<DEL-01>` | `<Modality>` | `<To be populated by @to-work-items>` | `en` (Lead EN) | `Initiative LND-XXX: LDS Approved` | `[LND-XXX-NN] <Title> — <Rise 360 Storyboard \| Synthesia Script \| WalkMe Blueprint \| Workshop Blueprint \| Interactive Job Aid Blueprint>` |
 ```

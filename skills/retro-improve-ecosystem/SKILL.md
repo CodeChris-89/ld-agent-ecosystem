@@ -14,7 +14,7 @@ Your agent and skill ecosystem gets sharper with every shipped training initiati
 
 ## 1. Evidence Gathering (Read + Short Debrief)
 
-1. Read the initiative's **Confluence LDS**, **QA Reports**, **Localization Notes**, and **Jira Epic/Stories** (checking rework comments, blocked transitions, or scope changes).
+1. Read the initiative's **Confluence LDS**, **QA Reports**, **Localization Notes**, and **initiative row and work items in the SharePoint lists** (checking `Handoff notes` for rework, items that sat in `Blocked`, or scope changes).
 2. Ask the Instructional Designer **at most 3–4 pointed retro questions**:
    - *Discovery & Spec:* Did any requirement surprise us during SME review that `@grill-discovery` or `@to-sme-questionnaire` should have caught earlier?
    - *Last-Mile Authoring:* Which tool handoff (Rise Magic Import, Synthesia Studio script, WalkMe blueprint, or M365 Copilot PPT/Word prompt) required manual cleanup?
