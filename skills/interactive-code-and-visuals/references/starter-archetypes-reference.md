@@ -195,7 +195,7 @@ Adapt these clean, tested patterns to the initiative's exact `BO-*` behavioral o
 
 ---
 
-## Pattern 2: Interactive Decision Router + Printable Job Aid (`modality:job-aid` or Rise Code Block)
+## Pattern 2: Interactive Decision Router + Printable Job Aid (Modality `Job aid` or Rise Code Block)
 
 **Best for:** Multi-criteria policy routing, escalation triage, or software path selection where learners need both **interactive case practice in Rise** and a **1-click printable/bookmarkable desk reference** on the job.
 

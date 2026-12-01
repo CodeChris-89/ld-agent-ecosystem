@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>L&amp;D Agent Ecosystem — Visual Architecture Map</title>
-  <meta name="description" content="Visual interactive architecture overview of the spec-driven L&D ecosystem: 4 Langdock Agents, Confluence & Jira shared memory, 5 authoring modalities, English Lead-Lock gate, and 16 modular skills." />
+  <meta name="description" content="Visual interactive architecture overview of the spec-driven L&D ecosystem: 4 Langdock Agents, Confluence & SharePoint lists shared memory, 5 authoring modalities, English Lead-Lock gate, and 16 modular skills." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -1203,7 +1203,7 @@
         </div>
         <div>
           <h1>L&amp;D Agent &amp; Skill Architecture</h1>
-          <p>Langdock Control Plane &middot; Confluence &amp; Jira Memory &middot; Multimodal Delivery</p>
+          <p>Langdock Control Plane &middot; Confluence &amp; SharePoint Lists Memory &middot; Multimodal Delivery</p>
         </div>
       </div>
 
@@ -1420,10 +1420,10 @@
                     </div>
                     <div>
                       <h3 class="node-title">Delivery &amp; Backlog</h3>
-                      <p class="node-essence">Maps LDS into Lead EN &amp; gated locale tickets</p>
+                      <p class="node-essence">Maps LDS into Lead EN &amp; gated translation work items</p>
                     </div>
                     <div class="node-foot">
-                      <span class="micro-tag">@to-jira-tickets</span>
+                      <span class="micro-tag">@to-work-items</span>
                       <span class="micro-tag">@handoff</span>
                     </div>
                   </button>
@@ -1438,7 +1438,7 @@
                     </div>
                     <div>
                       <h3 class="node-title">Content Studio</h3>
-                      <p class="node-essence">1 fresh chat/ticket &rarr; Storyboard + tool pack</p>
+                      <p class="node-essence">1 fresh chat/work item &rarr; Storyboard + tool pack</p>
                     </div>
                     <div class="node-foot">
                       <span class="micro-tag">4 @implement-*</span>
@@ -1496,7 +1496,7 @@
                     </div>
                     <div>
                       <span class="node-kicker">Spec &amp; Domain Memory</span>
-                      <h3 class="node-title">Confluence (`LND` Space)</h3>
+                      <h3 class="node-title">Confluence (`CST` Space)</h3>
                       <p class="node-essence">Single source of truth read &amp; updated across all 4 Agents</p>
                     </div>
                   </div>
@@ -1508,22 +1508,22 @@
                   </div>
                 </button>
 
-                <button id="node-sys-jira" class="arch-node bus-node" data-type="system" data-id="sys-jira" data-phase="all" type="button">
+                <button id="node-sys-lists" class="arch-node bus-node" data-type="system" data-id="sys-lists" data-phase="all" type="button">
                   <div class="bus-left">
                     <div class="node-icon tone-slate">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M17.5 10v4"/></svg>
                     </div>
                     <div>
-                      <span class="node-kicker">Backlog &amp; Gate Engine</span>
-                      <h3 class="node-title">Jira (`LND` Kanban)</h3>
-                      <p class="node-essence">Self-contained tickets + `blocks` links enforcing Lead Lock</p>
+                      <span class="node-kicker">Work Tracking &amp; Gate Engine</span>
+                      <h3 class="node-title">SharePoint Lists</h3>
+                      <p class="node-essence">Self-contained work items + `Blocked by` lookups enforcing Lead Lock</p>
                     </div>
                   </div>
                   <div class="bus-artifacts">
-                    <span class="micro-tag">Epics</span>
-                    <span class="micro-tag">lang:lead-en</span>
-                    <span class="micro-tag">Done + lead-locked</span>
-                    <span class="micro-tag">Locale Stories</span>
+                    <span class="micro-tag">Initiatives</span>
+                    <span class="micro-tag">Lead EN items</span>
+                    <span class="micro-tag">Done + Lead locked</span>
+                    <span class="micro-tag">Translation items</span>
                   </div>
                 </button>
               </div>
@@ -1546,7 +1546,7 @@
           <div class="board-controls" style="margin-bottom:16px;">
             <div>
               <strong style="font-size:15px;">End-to-End 8-Stage Process Spine</strong>
-              <span style="font-size:12.5px;color:var(--ink-muted);margin-left:8px;">Inspired by Matt Pocock’s <code>grill &rarr; to-spec &rarr; to-tickets &rarr; implement &rarr; review &rarr; retro</code></span>
+              <span style="font-size:12.5px;color:var(--ink-muted);margin-left:8px;">Inspired by Matt Pocock’s <code>grill &rarr; to-spec &rarr; to-work-items &rarr; implement &rarr; review &rarr; retro</code></span>
             </div>
           </div>
           <div class="phase-lanes" id="phase-lanes"></div>
@@ -1577,15 +1577,15 @@
       stages: [
         {
           id: "stage-1", step: "01", phase: "discovery", title: "Project Init & SME Docs", owner: "Agent 01",
-          io: "Intake → [LND-XXX] Epic + Hub",
-          summary: "Agent 01 runs `@init-project` to check Confluence/Jira for overlapping training, mints the canonical Jira Parent Epic (`[LND-XXX]`), scaffolds the Confluence Initiative Hub, and pre-reads SME files.",
-          agents: ["agent-1"], skills: ["init-project", "grill-discovery", "pedagogy-and-brand-voice"], systems: ["sys-sharepoint", "sys-jira", "sys-confluence"],
+          io: "Intake → CST-XXX row + Hub",
+          summary: "Agent 01 runs `@init-project` to check Confluence and the `L&D Initiatives` list for overlapping training, creates the canonical initiative row (`CST-XXX`), scaffolds the Confluence Initiative Hub, and pre-reads SME files.",
+          agents: ["agent-1"], skills: ["init-project", "grill-discovery", "pedagogy-and-brand-voice"], systems: ["sys-sharepoint", "sys-lists", "sys-confluence"],
           rules: [
-            "Check Confluence & Jira first for overlapping existing initiatives.",
-            "Mint `[LND-XXX]` Parent Epic + Confluence Hub (`02 — Training Initiatives`) via Two-Step Commit.",
+            "Check Confluence & the L&D Initiatives list first for overlapping existing initiatives.",
+            "Create `CST-XXX` initiative row + Confluence Hub (`02 — Training Initiatives`) via Two-Step Commit.",
             "Pre-read SharePoint or uploaded files before asking discovery questions."
           ],
-          prompt: "Initialize a new training project (@init-project) from this stakeholder ask — check overlaps, mint [LND-XXX] + Confluence hub, then kick off @grill-discovery."
+          prompt: "Initialize a new training project (@init-project) from this stakeholder ask — check overlaps, mint [CST-XXX] + Confluence hub, then kick off @grill-discovery."
         },
         {
           id: "stage-2", step: "02", phase: "discovery", title: "Grill & SME Gap Brief", owner: "Agent 01",
@@ -1608,62 +1608,62 @@
             "Every deliverable (`DEL-*`) traces to observable Bloom's verbs (`BO-*`).",
             "Two-Step Commit: preview full LDS in Canvas before writing to Confluence."
           ],
-          prompt: "Draft the Confluence Learning Design Spec (@to-learning-spec) for [LND-101] with English Lead and German + Dutch selected."
+          prompt: "Draft the Confluence Learning Design Spec (@to-learning-spec) for [CST-001] with English Lead and German + Dutch selected."
         },
         {
-          id: "stage-4", step: "04", phase: "backlog", title: "Jira Ticket Graph", owner: "Agent 02",
+          id: "stage-4", step: "04", phase: "backlog", title: "Work Item Graph", owner: "Agent 02",
           io: "LDS → Lead EN + Gated Locales",
-          summary: "Agent 02 decomposes the approved LDS into self-contained English Lead Stories plus `blocks`-linked Localization Stories strictly for the project's chosen languages.",
-          agents: ["agent-2"], skills: ["to-jira-tickets", "ld-status-and-handoff"], systems: ["sys-jira", "sys-confluence"],
+          summary: "Agent 02 decomposes the approved LDS into self-contained English Lead work items plus `Blocked by`-gated translation items strictly for the project's chosen languages.",
+          agents: ["agent-2"], skills: ["to-work-items", "ld-status-and-handoff"], systems: ["sys-lists", "sys-confluence"],
           rules: [
-            "Preview full ticket table in chat before creating Jira issues.",
-            "Omit localization tickets completely when project is `English Only` (`i18n:none`)."
+            "Preview the full work item table in chat before creating list items.",
+            "Omit translation items completely when the project is English only."
           ],
-          prompt: "Read the approved Confluence LDS for [LND-101] and preview the Jira Epic, Lead EN Stories, selected Localization stories, and blocking links."
+          prompt: "Read the approved Confluence LDS for [CST-001] and preview the Lead EN work items, selected translation items, and Blocked-by dependencies."
         },
         {
           id: "stage-5", step: "05", phase: "build", title: "Paired Studio Build", owner: "Agent 03",
-          io: "1 Ticket → Storyboard + Pack",
-          summary: "In one fresh chat per Jira Story, Agent 03 publishes the reviewable Confluence Storyboard AND exports the downloadable Tool-Native Execution Pack.",
+          io: "1 Work Item → Storyboard + Pack",
+          summary: "In one fresh chat per work item, Agent 03 publishes the reviewable Confluence Storyboard AND exports the downloadable Tool-Native Execution Pack.",
           agents: ["agent-3"], skills: ["implement-rise", "implement-synthesia", "implement-walkme", "implement-workshop", "pedagogy-and-brand-voice", "ld-status-and-handoff"], systems: ["sys-confluence", "sys-sharepoint", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
           rules: [
             "Bake +30% character headroom and <=135 WPM spoken pacing into English Lead.",
             "Quote UI strings (`\"Submit\"`) to protect against case inflection; zero text baked into PNGs."
           ],
-          prompt: "Pick up Jira Story [LND-103] (Articulate Rise 360 Lead EN): draft the Confluence Block Storyboard and export the stripped Magic-Import .docx."
+          prompt: "Pick up work item CST-001-02 (Articulate Rise 360 Lead EN): draft the Confluence Block Storyboard and export the stripped Magic-Import .docx."
         },
         {
           id: "stage-6", step: "06", phase: "qaloc", title: "Fresh-Eyes QA Audit", owner: "Agent 04",
           io: "Storyboard → Blocker Check",
           summary: "In an unbiased fresh session, Agent 04 audits the Storyboard against the LDS, Glossary, WCAG 2.1 AA, and +30% localization headroom before SME review.",
-          agents: ["agent-4"], skills: ["qa-review", "pedagogy-and-brand-voice", "domain-glossary-adr"], systems: ["sys-confluence", "sys-jira"],
+          agents: ["agent-4"], skills: ["qa-review", "pedagogy-and-brand-voice", "domain-glossary-adr"], systems: ["sys-confluence", "sys-lists"],
           rules: [
             "Separate authoring (Agent 03) from QA (Agent 04) to catch drafting blindspots.",
             "Fix all `Blockers` before building in Rise/Synthesia/WalkMe or inviting SMEs."
           ],
-          prompt: "Run a fresh-context @qa-review on Confluence Storyboard [LND-103] against parent LDS [LND-101] and our Glossary."
+          prompt: "Run a fresh-context @qa-review on Confluence Storyboard [CST-001-02] against parent LDS [CST-001] and our Glossary."
         },
         {
-          id: "stage-7", step: "07", phase: "qaloc", isGate: true, title: "EN Lead Locked Gate", owner: "Human + Jira",
+          id: "stage-7", step: "07", phase: "qaloc", isGate: true, title: "EN Lead Locked Gate", owner: "Human + SharePoint list",
           io: "SME Sign-Off → Unlocks Locales",
-          summary: "Hard human sign-off gate: Sponsor & SME approve the English Lead asset. Moving the Jira Story to `Done` with label `lead-locked` unblocks the project's chosen target languages.",
-          agents: ["agent-2", "agent-4"], skills: ["ld-status-and-handoff", "localize-pack"], systems: ["sys-jira", "sys-lang-policy"],
+          summary: "Hard human sign-off gate: Sponsor & SME approve the English Lead asset. Setting the English work item to `Done` with `Lead locked` = Yes unblocks the project's chosen target languages.",
+          agents: ["agent-2", "agent-4"], skills: ["ld-status-and-handoff", "localize-pack"], systems: ["sys-lists", "sys-lang-policy"],
           rules: [
             "English (`en`) is ALWAYS the mandatory Lead Language.",
-            "Never run `@localize-pack` before the English Story is `Done` + `lead-locked`—eliminates multi-language SME rework."
+            "Never run `@localize-pack` before the English work item is `Done` + `Lead locked`—eliminates multi-language SME rework."
           ],
-          prompt: "Verify whether all English Lead stories under Epic [LND-101] are Done with label lead-locked and are ready for localization."
+          prompt: "Verify whether all English Lead work items of initiative CST-001 are Done with Lead locked = Yes and are ready for localization."
         },
         {
           id: "stage-8", step: "08", phase: "qaloc", title: "Localize & Retro", owner: "Agent 04",
           io: "1 Locale/Turn + Skill Diffs",
           summary: "Agent 04 generates Glossary-governed localization packs one language per turn for selected project locales, then captures `SKILL.md` improvements via `@retro`.",
-          agents: ["agent-4"], skills: ["localize-pack", "retro-improve-ecosystem", "domain-glossary-adr", "ld-status-and-handoff"], systems: ["sys-lang-policy", "sys-confluence", "sys-jira"],
+          agents: ["agent-4"], skills: ["localize-pack", "retro-improve-ecosystem", "domain-glossary-adr", "ld-status-and-handoff"], systems: ["sys-lang-policy", "sys-confluence", "sys-lists"],
           rules: [
             "Execute 1 target language per turn so tables never truncate.",
             "Enforce UTF-8 diacritics (Romanian `ș/ț`, Polish `ą/ę/ł`, Czech `ř/ů`, Swedish `å/ä/ö`)."
           ],
-          prompt: "English Lead Story [LND-103] is Lead Locked. Generate @localize-pack one language per turn for German (de-DE) and Polish (pl-PL)."
+          prompt: "English Lead work item CST-001-02 is Lead Locked. Generate @localize-pack one language per turn for German (de-DE) and Polish (pl-PL)."
         }
       ],
 
@@ -1671,58 +1671,58 @@
         {
           id: "agent-1", badge: "Agent 01", tone: "tone-teal", phase: "discovery",
           name: "L&D Strategist & Spec Architect",
-          summary: "Initializes new initiatives across Jira & Confluence (`@init-project`), runs frontier needs-analysis grilling, distills SME docs into 15-minute gap briefs, and publishes Confluence LDS blueprints.",
+          summary: "Initializes new initiatives across the SharePoint lists & Confluence (`@init-project`), runs frontier needs-analysis grilling, distills SME docs into 15-minute gap briefs, and publishes Confluence LDS blueprints.",
           skills: ["init-project", "grill-discovery", "to-sme-questionnaire", "to-learning-spec", "domain-glossary-adr", "pedagogy-and-brand-voice", "ld-status-and-handoff"],
-          systems: ["sys-confluence", "sys-sharepoint", "sys-jira"],
+          systems: ["sys-confluence", "sys-sharepoint", "sys-lists"],
           rules: [
             "Confluence: Read & Write Initiative Hub, Briefs & LDS Pages (Two-Step Preview)",
-            "Jira: Mint/Update Parent Epic `[LND-XXX]` (`@init-project`) + handoff comments",
+            "SharePoint list: Create/Update initiative row `CST-XXX` (`@init-project`) + handoff notes",
             "SharePoint / M365: Read raw SME slides, SOPs & transcripts"
           ],
           file: "agents/01-learning-strategist-and-spec-architect.md",
-          prompt: "Initialize a new training project (@init-project) from this stakeholder request — check overlaps, mint our [LND-XXX] Epic & Confluence hub, then grill me:"
+          prompt: "Initialize a new training project (@init-project) from this stakeholder request — check overlaps, create our CST-XXX initiative row & Confluence hub, then grill me:"
         },
         {
           id: "agent-2", badge: "Agent 02", tone: "tone-slate", phase: "backlog",
           name: "L&D Delivery & Backlog Lead",
-          summary: "Translates approved Confluence LDS blueprints into dependency-linked Jira English Lead Stories and Lead-Locked Localization Stories, plus concise status updates.",
-          skills: ["to-jira-tickets", "ld-status-and-handoff"],
-          systems: ["sys-jira", "sys-confluence"],
+          summary: "Translates approved Confluence LDS blueprints into dependency-linked English Lead work items and Lead-Locked translation items in SharePoint, plus concise status updates.",
+          skills: ["to-work-items", "ld-status-and-handoff"],
+          systems: ["sys-lists", "sys-confluence"],
           rules: [
-            "Jira: Create, Update & Link (`blocks`) issues after table preview",
-            "Confluence: Populate Section 8 Jira Traceability Table on LDS",
-            "Enforces Lead Lock (`Done` + `lead-locked`) blocking links before localization"
+            "SharePoint list: Create & update work items (with `Blocked by`) after table preview",
+            "Confluence: Populate Section 8 Work Items Traceability Table on LDS",
+            "Enforces Lead Lock (`Done` + `Lead locked`) `Blocked by` gates before localization"
           ],
           file: "agents/02-ld-delivery-and-backlog-lead.md",
-          prompt: "Read the approved Confluence LDS for [LND-101] and preview the full Jira Epic, Lead EN Stories, selected Localization tickets, and blocking links."
+          prompt: "Read the approved Confluence LDS for [CST-001] and preview the Lead EN work items, selected translation items, and Blocked-by dependencies."
         },
         {
           id: "agent-3", badge: "Agent 03", tone: "tone-clay", phase: "build",
           name: "L&D Multimodal Content Studio",
-          summary: "Executes one Jira Story per fresh chat to produce paired outputs: a reviewable Confluence Storyboard plus a downloadable Tool-Native Execution Pack.",
+          summary: "Executes one work item per fresh chat to produce paired outputs: a reviewable Confluence Storyboard plus a downloadable Tool-Native Execution Pack.",
           skills: ["implement-rise", "interactive-code-and-visuals", "implement-synthesia", "implement-walkme", "implement-workshop", "pedagogy-and-brand-voice", "ld-status-and-handoff"],
-          systems: ["sys-confluence", "sys-jira", "sys-sharepoint", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
+          systems: ["sys-confluence", "sys-lists", "sys-sharepoint", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
           rules: [
-            "Run 1 Jira Story per fresh chat to keep context razor-sharp",
+            "Run 1 work item per fresh chat to keep context razor-sharp",
             "Confluence: Write modality-suffixed Storyboards with Universal Header",
             "File Export: Downloadable `.docx` Magic-Import, `.csv`, `.srt` & prompts"
           ],
           file: "agents/03-multimodal-content-studio.md",
-          prompt: "Pick up Jira Story [LND-102] (Synthesia Lead EN): draft a 2-minute (~270-word) 135-WPM avatar script and Synthesia Studio prompt pack."
+          prompt: "Pick up work item CST-001-01 (Synthesia Lead EN): draft a 2-minute (~270-word) 135-WPM avatar script and Synthesia Studio prompt pack."
         },
         {
           id: "agent-4", badge: "Agent 04", tone: "tone-amber", phase: "qaloc",
           name: "L&D QA, Localization & Retro Auditor",
           summary: "Audits storyboards with fresh eyes before SME review, generates post–Lead-Lock localization packs (1 language per turn), and tunes `SKILL.md` files post-launch.",
           skills: ["qa-review", "localize-pack", "retro-improve-ecosystem", "pedagogy-and-brand-voice", "domain-glossary-adr", "ld-status-and-handoff"],
-          systems: ["sys-confluence", "sys-jira", "sys-lang-policy"],
+          systems: ["sys-confluence", "sys-lists", "sys-lang-policy"],
           rules: [
             "Always run `@qa-review` in a fresh session separate from authoring",
-            "Generate `@localize-pack` strictly after Lead Lock (`Done` + `lead-locked`), 1 locale per turn",
+            "Generate `@localize-pack` strictly after Lead Lock (`Done` + `Lead locked`), 1 locale per turn",
             "Propose surgical `SKILL.md` diffs via `@retro-improve-ecosystem`"
           ],
           file: "agents/04-qa-localization-and-retro-auditor.md",
-          prompt: "Run a fresh-context @qa-review on Confluence Storyboard [LND-103] against its parent LDS [LND-101] and Glossary."
+          prompt: "Run a fresh-context @qa-review on Confluence Storyboard [CST-001-02] against its parent LDS [CST-001] and Glossary."
         }
       ],
 
@@ -1730,9 +1730,9 @@
         {
           id: "init-project", phase: "discovery", group: "1. Discovery & Spec (Agent 01)", name: "Initialize Training Project",
           pocock: "/setup (Project)", agents: ["agent-1"],
-          summary: "Checks Confluence & Jira for overlapping modules, mints the canonical `[LND-XXX]` Jira Parent Epic, and scaffolds the cross-linked Confluence Initiative Hub.",
-          rules: ["Catches duplicate training asks before discovery", "Mints only Parent Epic; Story fan-out stays in Agent 02"],
-          file: "skills/init-project/SKILL.md (+ references/initiative-hub-and-epic-templates.md)",
+          summary: "Checks Confluence & the L&D Initiatives list for overlapping modules, creates the canonical `CST-XXX` initiative row, and scaffolds the cross-linked Confluence Initiative Hub.",
+          rules: ["Catches duplicate training asks before discovery", "Creates only the initiative row; work items stay in Agent 02"],
+          file: "skills/init-project/SKILL.md (+ references/initiative-hub-and-list-templates.md)",
           prompt: "Initialize a new training project (@init-project) from this stakeholder ask and kick off @grill-discovery:"
         },
         {
@@ -1757,7 +1757,7 @@
           summary: "Converts settled discovery decisions into the canonical Confluence Learning Design Spec with `BO-*` to `DEL-*` traceability.",
           rules: ["Locks English Lead + project subset of 7 languages", "Two-Step Canvas preview before Confluence publish"],
           file: "skills/to-learning-spec/SKILL.md (+ references/lds-schema.md)",
-          prompt: "Turn our settled discovery decisions and SME answers into the Confluence Learning Design Spec for [LND-101]."
+          prompt: "Turn our settled discovery decisions and SME answers into the Confluence Learning Design Spec for [CST-001]."
         },
         {
           id: "domain-glossary-adr", phase: "discovery", group: "1. Discovery & Spec (Agent 01)", name: "Domain Glossary, DNT & ADRs",
@@ -1776,28 +1776,28 @@
           prompt: "Evaluate whether this request is better served by WalkMe SmartTips, Rise 360, Synthesia, or a Workshop."
         },
         {
-          id: "to-jira-tickets", phase: "backlog", group: "2. Backlog & Handoffs (Agent 02)", name: "To Jira Tickets & Dependency Graph",
+          id: "to-work-items", phase: "backlog", group: "2. Backlog & Handoffs (Agent 02)", name: "To Work Items & Dependency Graph",
           pocock: "/to-tickets", agents: ["agent-2"],
-          summary: "Decomposes an approved LDS into self-contained `lang:lead-en` Stories and `Lead Locked`–gated Localization Stories.",
-          rules: ["Creates localization tickets ONLY for selected project languages", "Populates LDS Section 8 traceability table"],
-          file: "skills/to-jira-tickets/SKILL.md (+ references/ticket-dependency-rules.md)",
-          prompt: "Preview the Jira Epic, Lead EN Stories, selected Localization stories, and blocking links for LDS [LND-101]."
+          summary: "Decomposes an approved LDS into self-contained Lead EN work items and `Lead Locked`–gated translation items in the SharePoint list.",
+          rules: ["Creates translation items ONLY for selected project languages", "Populates LDS Section 8 traceability table"],
+          file: "skills/to-work-items/SKILL.md (+ references/work-item-dependency-rules.md)",
+          prompt: "Preview the Lead EN work items, selected translation items, and Blocked-by dependencies for LDS [CST-001]."
         },
         {
           id: "ld-status-and-handoff", phase: "backlog", group: "Cross-Cutting Standards", name: "Session Handoff & Status Report",
           pocock: "/handoff + Status", agents: ["agent-1", "agent-2", "agent-3", "agent-4"],
-          summary: "Writes crisp Jira handoff comments with next-session prompts or <220-word stakeholder updates grounded in live Jira/Confluence state.",
-          rules: ["Zero cross-session context loss when switching teammates", "Executive rollups grounded in real ticket status"],
+          summary: "Writes crisp handoff notes on work items with next-session prompts or <220-word stakeholder updates grounded in the live SharePoint lists and Confluence.",
+          rules: ["Zero cross-session context loss when switching teammates", "Executive rollups grounded in real work item status"],
           file: "skills/ld-status-and-handoff/SKILL.md",
-          prompt: "Generate a concise weekly stakeholder status update for Epic [LND-101] from live Jira and Confluence state."
+          prompt: "Generate a concise weekly stakeholder status update for initiative CST-001 from the live SharePoint lists and Confluence."
         },
         {
           id: "implement-rise", phase: "build", group: "3. Multimodal Studio (Agent 03)", name: "Implement Articulate Rise 360",
           pocock: "/implement (Rise)", agents: ["agent-3"],
-          summary: "Drafts the Confluence Block Storyboard and exports a stripped `[JIRA]-Rise-Magic-Import.docx` + custom `.html` Code Blocks + inline Rise AI prompts.",
+          summary: "Drafts the Confluence Block Storyboard and exports a stripped `[CST-XXX-NN]-Rise-Magic-Import.docx` + custom `.html` Code Blocks + inline Rise AI prompts.",
           rules: ["Strips `[BO-*]` and reviewer tags from Magic-Import `.docx`", "Enforces interactive block variety & tab char caps (`<=28c`)"],
           file: "skills/implement-rise/SKILL.md (+ references/rise-block-and-magic-import-guide.md)",
-          prompt: "Execute Jira Story [LND-103] (Rise 360 Lead EN): build the Confluence Storyboard and stripped Magic-Import .docx."
+          prompt: "Execute work item CST-001-02 (Rise 360 Lead EN): build the Confluence Storyboard and stripped Magic-Import .docx."
         },
         {
           id: "interactive-code-and-visuals", phase: "build", group: "3. Multimodal Studio (Agent 03)", name: "Interactive Code Blocks & Job Aids",
@@ -1813,7 +1813,7 @@
           summary: "Produces a 135-WPM avatar scene script, phonetic cues, clean `.srt` captions, and Synthesia Studio / PPTX import pack.",
           rules: ["90s–3m target duration; framing shifts every 15–25s", "Separates spoken phonetic spelling from display captions"],
           file: "skills/implement-synthesia/SKILL.md (+ references/synthesia-studio-playbook.md)",
-          prompt: "Execute Jira Story [LND-102] (Synthesia Lead EN): write a 90-second (~200-word) scene script and Studio pack."
+          prompt: "Execute work item CST-001-01 (Synthesia Lead EN): write a 90-second (~200-word) scene script and Studio pack."
         },
         {
           id: "implement-walkme", phase: "build", group: "3. Multimodal Studio (Agent 03)", name: "Implement WalkMe DAP Blueprint",
@@ -1821,7 +1821,7 @@
           summary: "Designs Smart Walk-Thrus, SmartTips, Launchers, URL/selector hints, character-capped balloons, and behavioral Goals.",
           rules: ["Caps Titles `<=35c` and Bodies `<=110c` for +30% i18n growth", "Exports multi-language prep CSV"],
           file: "skills/implement-walkme/SKILL.md (+ references/walkme-builder-blueprint-guide.md)",
-          prompt: "Execute Jira Story [LND-104] (WalkMe Lead EN): design a 5-step Smart Walk-Thru + validation SmartTips."
+          prompt: "Execute work item CST-001-03 (WalkMe Lead EN): design a 5-step Smart Walk-Thru + validation SmartTips."
         },
         {
           id: "implement-workshop", phase: "build", group: "3. Multimodal Studio (Agent 03)", name: "Implement Workshop & M365 Kit",
@@ -1829,7 +1829,7 @@
           summary: "Creates a minute-by-minute Run-of-Show (`>=50%` practice) plus `.docx` source files engineered for M365 Copilot PowerPoint/Word.",
           rules: ["Interaction every 10 minutes in VILT", "Uses M365 Copilot `Create presentation from file` for corporate branding"],
           file: "skills/implement-workshop/SKILL.md (+ references/m365-copilot-workshop-prompts.md)",
-          prompt: "Execute Jira Story [LND-105] (60m VILT Workshop): draft the Run-of-Show and export M365 Copilot source files."
+          prompt: "Execute work item CST-001-04 (60m VILT Workshop): draft the Run-of-Show and export M365 Copilot source files."
         },
         {
           id: "qa-review", phase: "qaloc", group: "4. QA, Locale & Retro (Agent 04)", name: "Fresh-Context Storyboard & i18n QA",
@@ -1837,7 +1837,7 @@
           summary: "Audits storyboards across 6 quality lenses (`Blockers` vs `Improvements`) with concrete rewrites before SME sign-off.",
           rules: ["Verifies `BO-*` practice alignment, WCAG 2.1 AA, DNT & +30% headroom", "Issues clear `Ready for SME Review` verdict"],
           file: "skills/qa-review/SKILL.md (+ references/modality-and-i18n-qa-rubric.md)",
-          prompt: "Audit Confluence Storyboard [LND-103] against LDS [LND-101], WCAG 2.1 AA, and our +30% localization rubric."
+          prompt: "Audit Confluence Storyboard [CST-001-02] against LDS [CST-001], WCAG 2.1 AA, and our +30% localization rubric."
         },
         {
           id: "localize-pack", phase: "qaloc", group: "4. QA, Locale & Retro (Agent 04)", name: "Localize Lead-Locked Pack",
@@ -1845,15 +1845,15 @@
           summary: "Translates `Lead Locked` English assets 1 language per turn into project-selected locales (DE, NL, SV, PL, CS, RO, IT).",
           rules: ["Auto-tightens Synthesia scripts if spoken duration grows >18%", "Verifies UTF-8 diacritics & DNT UI compliance"],
           file: "skills/localize-pack/SKILL.md (+ references/localization-workflows-by-tool.md)",
-          prompt: "Story [LND-103] is Lead Locked. Generate @localize-pack one language per turn for German (de-DE) and Dutch (nl-NL)."
+          prompt: "Work item CST-001-02 is Lead Locked. Generate @localize-pack one language per turn for German (de-DE) and Dutch (nl-NL)."
         },
         {
           id: "retro-improve-ecosystem", phase: "qaloc", group: "4. QA, Locale & Retro (Agent 04)", name: "Ecosystem Retro & Skill Tuning",
           pocock: "/retro", agents: ["agent-4"],
-          summary: "Turns SME rework patterns or authoring friction from a completed Epic into concise `Before -> After` diffs for `SKILL.md`.",
+          summary: "Turns SME rework patterns or authoring friction from a completed initiative into concise `Before -> After` diffs for `SKILL.md`.",
           rules: ["Anti-bloat rule: surgical rule updates, never prompt sprawl", "Re-run `validate_and_package.py` after edits"],
           file: "skills/retro-improve-ecosystem/SKILL.md",
-          prompt: "Run @retro-improve-ecosystem on completed Epic [LND-101] and propose surgical diffs for our Skills."
+          prompt: "Run @retro-improve-ecosystem on completed initiative CST-001 and propose surgical diffs for our Skills."
         }
       ],
 
@@ -1868,28 +1868,29 @@
           ]
         },
         {
-          id: "sys-confluence", role: "Spec & Domain Memory", tone: "tone-teal", name: "Confluence (`LND` Space)",
+          id: "sys-confluence", role: "Spec & Domain Memory", tone: "tone-teal", name: "Confluence (`CST` Space)",
           summary: "Acts as the ecosystem's persistent Git-like repository: stores Config Index (`00`), Multilingual Glossaries & ADRs (`01`), LDS Specs, and Storyboards (`02`).",
           rules: [
             "Langdock chats are stateless—every durable decision locks into Confluence.",
-            "Deterministic `[JIRA-KEY]` page prefixes let any Agent locate context immediately.",
+            "Deterministic `[CST-XXX]` / `[CST-XXX-NN]` page prefixes let any Agent locate context immediately.",
             "Canonical human review surface for Sponsors, SMEs, and fresh-context QA."
           ]
         },
         {
-          id: "sys-jira", role: "Backlog & Gate Engine", tone: "tone-slate", name: "Jira (`LND` Kanban)",
-          summary: "Orchestrates Epics, parallel English Lead Stories, the Lead Lock human sign-off gate (`Done` + `lead-locked`), and per-project Localization Stories.",
+          id: "sys-lists", role: "Work Tracking & Gate Engine", tone: "tone-slate", name: "SharePoint Lists (`L&D Initiatives`, `L&D Work Items`)",
+          summary: "Holds one row per initiative and per work item: parallel English Lead items, the Lead Lock human sign-off gate (`Done` + `Lead locked`), and per-project translation items. Langdock creates, reads and updates rows.",
           rules: [
-            "Epics: To Do → In Progress → In Review → Done. Stories: Refined → In Progress → In Review → Done, plus To Do and Blocked.",
-            "Zero custom fields required—uses standard `blocks` links and labels (`lang:lead-en`, `modality:*`)."
+            "Initiatives: To Do → In Progress → In Review → Done. Work items: Refined → In Progress → In Review → Done, plus To Do and Blocked.",
+            "Columns replace labels (`Type`, `Modality`, `Languages`, `Path`, `QA passed`, `Lead locked`); `Blocked by` lookups replace issue links.",
+            "Optional Standard Power Automate flow moves translation items to To Do once English is locked."
           ]
         },
         {
           id: "sys-rise", role: "Authoring Modality", tone: "tone-clay", name: "Articulate Rise 360 (+ AI)",
-          summary: "Ingests Agent 03's stripped `[JIRA]-Rise-Magic-Import.docx` plus inline Articulate AI Scenario and Quiz prompts.",
+          summary: "Ingests Agent 03's stripped `[CST-XXX-NN]-Rise-Magic-Import.docx` plus inline Articulate AI Scenario and Quiz prompts.",
           rules: [
             "15–20 minute micro-learning ceiling; never >2 consecutive prose blocks.",
-            "Exports XLIFF / Articulate Localization cleanly once the English Story is `Done` + `lead-locked`."
+            "Exports XLIFF / Articulate Localization cleanly once the English work item is `Done` + `Lead locked`."
           ]
         },
         {
@@ -1946,21 +1947,21 @@
         { id: "w-a3-conf", from: "node-agent-3", to: "node-sys-confluence", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.78 },
         { id: "w-a4-conf", from: "node-agent-4", to: "node-sys-confluence", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.92 },
 
-        { id: "w-a1-jira", from: "node-agent-1", to: "node-sys-jira", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.1 },
-        { id: "w-a2-jira", from: "node-agent-2", to: "node-sys-jira", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.28 },
-        { id: "w-a3-jira", from: "node-agent-3", to: "node-sys-jira", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.48 },
-        { id: "w-a4-jira", from: "node-agent-4", to: "node-sys-jira", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.72 },
-        { id: "w-gate-jira", from: "node-stage-7", to: "node-sys-jira", fromSide: "bottom", toSide: "top", style: "gate", toRatio: 0.9 }
+        { id: "w-a1-lists", from: "node-agent-1", to: "node-sys-lists", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.1 },
+        { id: "w-a2-lists", from: "node-agent-2", to: "node-sys-lists", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.28 },
+        { id: "w-a3-lists", from: "node-agent-3", to: "node-sys-lists", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.48 },
+        { id: "w-a4-lists", from: "node-agent-4", to: "node-sys-lists", fromSide: "bottom", toSide: "top", style: "dashed", toRatio: 0.72 },
+        { id: "w-gate-lists", from: "node-stage-7", to: "node-sys-lists", fromSide: "bottom", toSide: "top", style: "gate", toRatio: 0.9 }
       ],
 
       /* 6-Beat Guided Flow Simulation */
       simBeats: [
         {
           tag: "BEAT 1 / 6 · PROJECT INIT & GRILL",
-          text: "Agent 01 runs @init-project to mint the [LND-XXX] Jira Epic + Confluence Hub, then grills SME inputs in short rounds.",
+          text: "Agent 01 runs @init-project to create the CST-XXX initiative row + Confluence Hub, then grills SME inputs in short rounds.",
           focus: { type: "agent", id: "agent-1" },
-          nodes: ["node-sys-sharepoint", "node-agent-1", "node-sys-jira", "node-sys-confluence"],
-          wires: ["w-sp-a1", "w-a1-jira", "w-a1-conf"]
+          nodes: ["node-sys-sharepoint", "node-agent-1", "node-sys-lists", "node-sys-confluence"],
+          wires: ["w-sp-a1", "w-a1-lists", "w-a1-conf"]
         },
         {
           tag: "BEAT 2 / 6 · LOCK SHARED SPEC",
@@ -1970,25 +1971,25 @@
           wires: ["w-a1-conf"]
         },
         {
-          tag: "BEAT 3 / 6 · GATED JIRA GRAPH",
-          text: "Agent 02 reads the Confluence LDS and creates self-contained English Lead tickets + blocked Locale tickets in Jira.",
+          tag: "BEAT 3 / 6 · GATED WORK ITEM GRAPH",
+          text: "Agent 02 reads the Confluence LDS and creates self-contained English Lead work items + blocked translation items in the SharePoint list.",
           focus: { type: "agent", id: "agent-2" },
-          nodes: ["node-sys-confluence", "node-agent-2", "node-sys-jira"],
-          wires: ["w-a1-a2", "w-a2-conf", "w-a2-jira"]
+          nodes: ["node-sys-confluence", "node-agent-2", "node-sys-lists"],
+          wires: ["w-a1-a2", "w-a2-conf", "w-a2-lists"]
         },
         {
           tag: "BEAT 4 / 6 · PAIRED STUDIO BUILD",
-          text: "Agent 03 runs 1 ticket per fresh chat—writing the Confluence Storyboard AND exporting tool-ready packs.",
+          text: "Agent 03 runs 1 work item per fresh chat—writing the Confluence Storyboard AND exporting tool-ready packs.",
           focus: { type: "agent", id: "agent-3" },
           nodes: ["node-agent-3", "node-sys-confluence", "node-sys-rise", "node-sys-synthesia", "node-sys-walkme", "node-sys-workshop"],
           wires: ["w-a2-a3", "w-a3-conf", "w-a3-rise", "w-a3-syn", "w-a3-walk", "w-a3-work"]
         },
         {
           tag: "BEAT 5 / 6 · FRESH QA & LEAD LOCK",
-          text: "Agent 04 audits with fresh eyes first; SME sign-off moves the English Story to Done + lead-locked (the Lead Lock gate).",
+          text: "Agent 04 audits with fresh eyes first; SME sign-off moves the English work item to Done + Lead locked (the Lead Lock gate).",
           focus: { type: "stage", id: "stage-7" },
-          nodes: ["node-agent-4", "node-stage-7", "node-sys-jira"],
-          wires: ["w-a3-a4", "w-a4-conf", "w-a4-gate", "w-gate-jira"]
+          nodes: ["node-agent-4", "node-stage-7", "node-sys-lists"],
+          wires: ["w-a3-a4", "w-a4-conf", "w-a4-gate", "w-gate-lists"]
         },
         {
           tag: "BEAT 6 / 6 · PER-PROJECT LOCALIZATION",
@@ -2223,7 +2224,7 @@
             <span class="badge tone-teal">Ecosystem Overview</span>
           </div>
           <h2>How the Pieces Fit</h2>
-          <p class="insp-summary">Four stateless Langdock Agents orchestrate training delivery while Confluence and Jira hold all durable project state.</p>
+          <p class="insp-summary">Four stateless Langdock Agents orchestrate training delivery while Confluence and two SharePoint lists hold all durable project state.</p>
 
           <div class="pillars-stack">
             <div class="pillar-item">
@@ -2232,7 +2233,7 @@
             </div>
             <div class="pillar-item">
               <strong>2. Stateless Chats, Shared Memory</strong>
-              <span>Confluence acts as the Git repo; Jira links tickets and enforces gates.</span>
+              <span>Confluence acts as the Git repo; SharePoint lists track work items and enforce gates.</span>
             </div>
             <div class="pillar-item">
               <strong>3. Paired Studio Packs</strong>
@@ -2240,7 +2241,7 @@
             </div>
             <div class="pillar-item">
               <strong>4. English Lead Lock Gate</strong>
-              <span>English signs off first (Story Done + lead-locked) before chosen project locales unlock.</span>
+              <span>English signs off first (work item Done + Lead locked) before chosen project locales unlock.</span>
             </div>
           </div>
 

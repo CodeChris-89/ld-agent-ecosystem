@@ -9,12 +9,12 @@ Subject Matter Experts rarely have time for open-ended *"Tell me everything abou
 ## Copy-Ready Confluence / Word Template
 
 ```markdown
-# [LND-XXX] SME Discovery & Gap Brief — `<Topic / Module Name>`
+# [CST-XXX] SME Discovery & Gap Brief — `<Topic / Module Name>`
 
 - **Target SME(s):** `<Name / Role>`
 - **Instructional Designer:** `<Name>`
 - **Response Needed By:** `<YYYY-MM-DD>` *(Estimated completion time: ~15 minutes)*
-- **Linked Initiative Spec:** `<Link to [LND-XXX] Learning Design Spec (if started)>`
+- **Linked Initiative Spec:** `<Link to [CST-XXX] Learning Design Spec (if started)>`
 
 ---
 

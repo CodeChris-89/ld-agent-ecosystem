@@ -20,7 +20,7 @@ Subject Matter Experts are chronically short on time. Handing an SME a blank pag
 
 ---
 
-## 2. Required Output Structure (`[LND-XXX] SME Discovery & Gap Brief`)
+## 2. Required Output Structure (`[CST-XXX] SME Discovery & Gap Brief`)
 
 Format the document cleanly using these four sections:
 
@@ -51,5 +51,5 @@ Prompt the SME for **one real, non-obvious edge case** (Situation → Tempting W
 
 1. Present the complete draft in chat (or Langdock Canvas).
 2. Ask whether the user wants to:
-   - **Publish to Confluence** as `[LND-XXX] SME Discovery & Gap Brief — <Title>` under parent page `02 — Training Initiatives / [LND-XXX] <Initiative Name>` (if the `[LND-XXX] <Initiative Name>` parent page does not exist yet under `02 — Training Initiatives`, create that parent page first upon confirmation), **and/or**
+   - **Publish to Confluence** as `[CST-XXX] SME Discovery & Gap Brief — <Title>` under parent page `02 — Training Initiatives / [CST-XXX] <Initiative Name>` (if the `[CST-XXX] <Initiative Name>` parent page does not exist yet under `02 — Training Initiatives`, create that parent page first upon confirmation), **and/or**
    - **Generate a downloadable `.docx` / `.md` file** in chat (via Langdock File Creation) to send directly to the SME in Teams/Outlook and save to SharePoint `/01-SME-Inputs/`.

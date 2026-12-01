@@ -33,7 +33,7 @@ Use **native Rise blocks** for clean structural chunking and **1–2 Signature C
 ## 3. Structuring Documents for Rise 360 Magic Import + Code Block Insertion Manifest
 
 When exporting the **Magic Import `.docx` / `.md` file**, follow these structural rules so Rise AI parses native lessons cleanly while custom `Code` Blocks slot in seamlessly afterward:
-1. **Strip Internal Metadata & Raw Code from Magic Import:** Exclude `[BO-1]`, `[Alt-text:]`, `[Reviewer Note:]`, `[INSERT CODE BLOCK]`, and raw HTML/JS from `[JIRA-KEY]-Rise-Magic-Import.docx`—Rise AI otherwise turns tags/code into learner paragraphs! Keep metadata and Appendix HTML source in the **Confluence Storyboard** and standalone `.html` files only.
+1. **Strip Internal Metadata & Raw Code from Magic Import:** Exclude `[BO-1]`, `[Alt-text:]`, `[Reviewer Note:]`, `[INSERT CODE BLOCK]`, and raw HTML/JS from `[CST-XXX-NN]-Rise-Magic-Import.docx`—Rise AI otherwise turns tags/code into learner paragraphs! Keep metadata and Appendix HTML source in the **Confluence Storyboard** and standalone `.html` files only.
 2. **Strict Heading Hierarchy:**
    - `# Course Title` (Document Title)
    - `## Lesson 1: <Action-Oriented Title>` (Creates Lesson boundary)
@@ -45,7 +45,7 @@ When exporting the **Magic Import `.docx` / `.md` file**, follow these structura
 
    | Block ID | Downloadable `.html` File | Insert in Rise Lesson & Anchor Heading | Rise `Continue` Divider Setting |
    | :--- | :--- | :--- | :--- |
-   | `B2.2` | `[LND-103]-B2.2-Quote-Redline.html` | Lesson 2, immediately below `### Inspect the Draft Quote` | Add `Continue` block → **Complete Block Directly Above** (`"Continue to Debrief"`) |
+   | `B2.2` | `[CST-001-02]-B2.2-Quote-Redline.html` | Lesson 2, immediately below `### Inspect the Draft Quote` | Add `Continue` block → **Complete Block Directly Above** (`"Continue to Debrief"`) |
 
 ---
 

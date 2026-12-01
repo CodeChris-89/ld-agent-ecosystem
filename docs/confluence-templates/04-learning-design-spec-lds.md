@@ -2,7 +2,7 @@
 
 Adapted from Matt Pocock’s `/to-spec` skill.
 
-The **Learning Design Specification (LDS)** is the **single contract** connecting stakeholders, SMEs, Jira tickets (`@to-jira-tickets`), modality implementation (`@implement-*`), quality assurance (`@qa-review`), and localization (`@localize-pack`).
+The **Learning Design Specification (LDS)** is the **single contract** connecting stakeholders, SMEs, work items (`@to-work-items`), modality implementation (`@implement-*`), quality assurance (`@qa-review`), and localization (`@localize-pack`).
 
 > **Spec Discipline Rule:** Someone reading this page with **zero memory of prior chat sessions** must be able to build every deliverable, review whether a storyboard is right or wrong, and localize it accurately without guessing.
 
@@ -11,12 +11,12 @@ The **Learning Design Specification (LDS)** is the **single contract** connectin
 ## Copy-Ready Confluence Page Template
 
 ```markdown
-# [LND-XXX] Learning Design Specification (LDS) — `<Initiative / Program Title>`
+# [CST-XXX] Learning Design Specification (LDS) — `<Initiative / Program Title>`
 
 | Metadata Field | Value |
 | :--- | :--- |
-| **Spec Status** | `Draft` \| `In Stakeholder/SME Review` \| `Approved (Locked for Ticket Breakdown)` |
-| **Jira Epic** | `<LND-XXX>` |
+| **Spec Status** | `Draft` \| `In Stakeholder/SME Review` \| `Approved (Locked for Work Item Breakdown)` |
+| **Initiative Key** | `<CST-XXX>` (row in `L&D Initiatives`) |
 | **Business Sponsor / Approver** | `<Name, Role>` |
 | **Lead SME(s)** | `<Name(s)>` |
 | **Instructional Designer** | `<Name>` |
@@ -24,7 +24,7 @@ The **Learning Design Specification (LDS)** is the **single contract** connectin
 | **Project Target Languages** | `<None (English Only) \| Select per project from: German (de-DE), Dutch (nl-NL), Swedish (sv-SE), Polish (pl-PL), Czech (cs-CZ), Romanian (ro-RO), Italian (it-IT)>` |
 | **Target Launch Date** | `<YYYY-MM-DD>` |
 | **Linked Glossary & ADRs** | `<Link to Domain Glossary>` \| `<LD-ADR IDs if any>` |
-| **SharePoint Source Folder** | `</Sites/LD-Production/Initiatives/LND-XXX/>` |
+| **SharePoint Source Folder** | `</Sites/LD-Production/Initiatives/CST-XXX/>` |
 
 ---
 
@@ -128,11 +128,11 @@ Every module component and assessment item must trace to at least one numbered B
 
 ---
 
-## 8. Jira Deliverables & Traceability Index (Populated by Agent 2 `@to-jira-tickets`)
+## 8. Work Items & Traceability Index (Populated by Agent 2 `@to-work-items`)
 
-| Deliverable ID | Modality / Type | Jira Issue Key & Summary | Language Scope | Blocked By (Lead Lock: `Done` + `lead-locked`) | Canonical Confluence Storyboard / Pack Title |
+| Deliverable ID | Modality / Type | Work Item Key & Title | Language Scope | Blocked By (Lead Lock: `Done` + `Lead locked`) | Canonical Confluence Storyboard / Pack Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `DEL-01` | `Synthesia` | `<[LND-102] [DEL-01][Synthesia] Executive Why & Process Overview (Lead EN)>` | `lang:lead-en` | `Epic [LND-101] LDS Approved` | `[LND-102] Executive Why & Process Overview — Synthesia Script` |
-| `DEL-02` | `Rise 360` | `<[LND-103] [DEL-02][Rise] Mastering CPQ Judgment & Exceptions (Lead EN)>` | `lang:lead-en` | `Epic [LND-101] LDS Approved` | `[LND-103] Mastering CPQ Judgment & Exceptions — Rise 360 Storyboard` |
-| `DEL-02-LOC` | `Localization` | `<[LND-106] [DEL-02][Localization] Mastering CPQ Judgment (de-DE, pl-PL)>` | `lang:de-DE`, `lang:pl-PL` | `Blocked by [LND-103] reaching Done + lead-locked` | `[LND-106] Mastering CPQ Judgment — Localization Pack (<Locale>)` |
+| `DEL-01` | `Synthesia` | `<CST-001-01 [DEL-01][Synthesia] Executive Why & Process Overview (Lead EN)>` | `en` | `Initiative CST-001: LDS Approved` | `[CST-001-01] Executive Why & Process Overview — Synthesia Script` |
+| `DEL-02` | `Rise 360` | `<CST-001-02 [DEL-02][Rise] Mastering CPQ Judgment & Exceptions (Lead EN)>` | `en` | `Initiative CST-001: LDS Approved` | `[CST-001-02] Mastering CPQ Judgment & Exceptions — Rise 360 Storyboard` |
+| `DEL-02-LOC` | `Localization` | `<CST-001-05 [DEL-02][Localization] Mastering CPQ Judgment (de-DE, pl-PL)>` | `de-DE`, `pl-PL` | `Blocked by CST-001-02 (Done + Lead locked)` | `[CST-001-05] Mastering CPQ Judgment — Localization Pack (<Locale>)` |
 ```

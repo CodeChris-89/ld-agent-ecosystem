@@ -17,7 +17,7 @@ Because Langdock chats are stateless across sessions and teammates, **terminolog
 1. Before drafting a Learning Design Spec, Storyboard, Script, QA Audit, or Localization Pack, **search Confluence** for:
    - `00 — L&D Ecosystem Config Index` (to confirm Space & Language settings)
    - `Global Corporate Glossary & DNT Registry`
-   - Any domain- or initiative-specific Glossary & `Learning Design Decision Log` under `01 — Domain Glossaries & Decision Logs` or `02 — Training Initiatives/[JIRA-KEY]`.
+   - Any domain- or initiative-specific Glossary & `Learning Design Decision Log` under `01 — Domain Glossaries & Decision Logs` or `02 — Training Initiatives/[CST-XXX]`.
 2. Enforce existing **Canonical Lead Terms (`en`)** and **never** use listed *Deprecated / Forbidden Synonyms*.
 
 ---
@@ -46,7 +46,7 @@ Do **not** log an `LD-ADR` for routine instructional formatting. Propose an `LD-
 
 ### Required `LD-ADR` Structure
 - **ID & Title:** `LD-ADR-XXX: [Action-Oriented Decision Title]`
-- **Status & Metadata:** `Proposed | Accepted`, Date, Linked Jira Epic (`[LND-XXX]`), Deciders (ID + Sponsor/SME).
+- **Status & Metadata:** `Proposed | Accepted`, Date, Linked Initiative (`[CST-XXX]`), Deciders (ID + Sponsor/SME).
 - **Context & Problem:** 2–4 sentences explaining what forced the choice.
 - **Options Considered:** Brief bullets comparing realistic alternatives.
 - **Decision:** 1–2 direct sentences stating what we will and will not build.

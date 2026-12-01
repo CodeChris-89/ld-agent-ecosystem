@@ -15,7 +15,7 @@ In L&D, **do not write an LD-ADR for routine formatting choices**. Write an LD-A
 ```markdown
 # Learning Design Decision Log (LD-ADRs)
 
-> Append new records at the top (newest first). Reference specific decisions by ID (e.g., `LD-ADR-004`) inside Learning Design Specs and Jira tickets.
+> Append new records at the top (newest first). Reference specific decisions by ID (e.g., `LD-ADR-004`) inside Learning Design Specs and work items.
 
 ---
 
@@ -23,7 +23,7 @@ In L&D, **do not write an LD-ADR for routine formatting choices**. Write an LD-A
 
 - **Date:** `<YYYY-MM-DD>`
 - **Status:** `Proposed` | `Accepted` | `Superseded by LD-ADR-XXX`
-- **Initiative / Jira Epic:** `<[LND-XXX] Initiative Name>`
+- **Initiative:** `<[CST-XXX] Initiative Name>`
 - **Deciders:** `<Instructional Designer, Business Sponsor, Lead SME>`
 
 ### Context & Problem
