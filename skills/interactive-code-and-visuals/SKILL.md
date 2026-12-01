@@ -17,7 +17,7 @@ Turns Instructional Design concepts into **playable, localization-ready, zero-de
    - Keep iteration fast: refine the workplace scenario, interactivity feel, and visual clarity first; worry about Confluence Storyboard packaging only when the ID is ready to lock it into an LDS or work item.
 2. **Mode B — Deliverable Execution Mode (Embedded Block or Standalone Job Aid (`Modality` = `Job aid`)):**
    - **Embedded Asset:** Called alongside `implement-rise` (as a Rise 360 native **Code Block**) or `implement-workshop` (as a live VILT/ILT Interactive Case Board or Facilitator Activity Tool).
-   - **Standalone `DEL-*` Job Aid (Modality `Job aid`):** Executes a dedicated work item (`[LND-XXX-NN]`) to ship a Zero-Course or Post-Training **Interactive / Printable Job Aid** (`[LND-XXX-NN] <Title> — Interactive Job Aid Blueprint` on Confluence + downloadable `[LND-XXX-NN]-Job-Aid.html`).
+   - **Standalone `DEL-*` Job Aid (Modality `Job aid`):** Executes a dedicated work item (`[CST-XXX-NN]`) to ship a Zero-Course or Post-Training **Interactive / Printable Job Aid** (`[CST-XXX-NN] <Title> — Interactive Job Aid Blueprint` on Confluence + downloadable `[CST-XXX-NN]-Job-Aid.html`).
 
 ---
 
@@ -67,7 +67,7 @@ When moving from Canvas prototyping to Confluence commit (Two-Step Commit Protoc
 
 1. **For Embedded Blocks (Inside a Rise Storyboard or Workshop Blueprint):**
    - **In the Main Lesson/Session Table (For SMEs):** Render a concise, code-free **Interactive Block Spec Card** listing: `Archetype`, `Traces to BO-*`, `Learner Prompt & Inputs`, `Exact Business Logic / Formula / States`, `All Learner Feedback Copy`, and `Completion Trigger`.
-   - **In the Storyboard Appendix (For Agent 4 QA & Localization):** Append the exact canonical `.html` source code inside a clearly labeled **Appendix: Canonical Interactive Code Assets (`[LND-XXX-NN]-<BlockID>.html`)** code block at the bottom of the Confluence Storyboard **and** export the downloadable `.html` file in chat (for SharePoint `/02-Authoring-Packs/` and direct paste into Rise's `Code` block).
-2. **For Standalone Job Aid Deliverables (`Modality` = `Job aid`) (`[LND-XXX-NN] <Title> — Interactive Job Aid Blueprint`):**
-   - Include the **Universal Storyboard Header Block** (`Deliverable ID & Modality: DEL-XX — Interactive Job Aid`), **Decision / Reference Logic Table** for SME sign-off, **Print & Hosting Guide** (SharePoint / Confluence / Rise embed), and the **Appendix Canonical HTML Source** + downloadable `[LND-XXX-NN]-Job-Aid.html` file in chat.
+   - **In the Storyboard Appendix (For Agent 4 QA & Localization):** Append the exact canonical `.html` source code inside a clearly labeled **Appendix: Canonical Interactive Code Assets (`[CST-XXX-NN]-<BlockID>.html`)** code block at the bottom of the Confluence Storyboard **and** export the downloadable `.html` file in chat (for SharePoint `/02-Authoring-Packs/` and direct paste into Rise's `Code` block).
+2. **For Standalone Job Aid Deliverables (`Modality` = `Job aid`) (`[CST-XXX-NN] <Title> — Interactive Job Aid Blueprint`):**
+   - Include the **Universal Storyboard Header Block** (`Deliverable ID & Modality: DEL-XX — Interactive Job Aid`), **Decision / Reference Logic Table** for SME sign-off, **Print & Hosting Guide** (SharePoint / Confluence / Rise embed), and the **Appendix Canonical HTML Source** + downloadable `[CST-XXX-NN]-Job-Aid.html` file in chat.
    - Remind the ID to run `@qa-review` in **Agent 4** before SME sign-off (`Done` + `Lead locked`).

@@ -13,7 +13,7 @@ Why this page is critical:
 ```markdown
 # [Domain / Initiative Name] — Multilingual Glossary & DNT Registry
 
-- **Scope:** `<Global Corporate | Product/System Name | Initiative Key [LND-XXX]>`
+- **Scope:** `<Global Corporate | Product/System Name | Initiative Key [CST-XXX]>`
 - **System UI Localization Status:** `<UI is English-only globally | UI is localized per user locale | Mixed (specify)>`
 - **Owner / SME Approver:** `<Name>`
 - **Last Verified:** `<YYYY-MM-DD>`

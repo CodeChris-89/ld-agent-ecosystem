@@ -1577,15 +1577,15 @@
       stages: [
         {
           id: "stage-1", step: "01", phase: "discovery", title: "Project Init & SME Docs", owner: "Agent 01",
-          io: "Intake → LND-XXX row + Hub",
-          summary: "Agent 01 runs `@init-project` to check Confluence and the `L&D Initiatives` list for overlapping training, creates the canonical initiative row (`LND-XXX`), scaffolds the Confluence Initiative Hub, and pre-reads SME files.",
+          io: "Intake → CST-XXX row + Hub",
+          summary: "Agent 01 runs `@init-project` to check Confluence and the `L&D Initiatives` list for overlapping training, creates the canonical initiative row (`CST-XXX`), scaffolds the Confluence Initiative Hub, and pre-reads SME files.",
           agents: ["agent-1"], skills: ["init-project", "grill-discovery", "pedagogy-and-brand-voice"], systems: ["sys-sharepoint", "sys-lists", "sys-confluence"],
           rules: [
             "Check Confluence & the L&D Initiatives list first for overlapping existing initiatives.",
-            "Create `LND-XXX` initiative row + Confluence Hub (`02 — Training Initiatives`) via Two-Step Commit.",
+            "Create `CST-XXX` initiative row + Confluence Hub (`02 — Training Initiatives`) via Two-Step Commit.",
             "Pre-read SharePoint or uploaded files before asking discovery questions."
           ],
-          prompt: "Initialize a new training project (@init-project) from this stakeholder ask — check overlaps, mint [LND-XXX] + Confluence hub, then kick off @grill-discovery."
+          prompt: "Initialize a new training project (@init-project) from this stakeholder ask — check overlaps, mint [CST-XXX] + Confluence hub, then kick off @grill-discovery."
         },
         {
           id: "stage-2", step: "02", phase: "discovery", title: "Grill & SME Gap Brief", owner: "Agent 01",
@@ -1608,7 +1608,7 @@
             "Every deliverable (`DEL-*`) traces to observable Bloom's verbs (`BO-*`).",
             "Two-Step Commit: preview full LDS in Canvas before writing to Confluence."
           ],
-          prompt: "Draft the Confluence Learning Design Spec (@to-learning-spec) for [LND-001] with English Lead and German + Dutch selected."
+          prompt: "Draft the Confluence Learning Design Spec (@to-learning-spec) for [CST-001] with English Lead and German + Dutch selected."
         },
         {
           id: "stage-4", step: "04", phase: "backlog", title: "Work Item Graph", owner: "Agent 02",
@@ -1619,7 +1619,7 @@
             "Preview the full work item table in chat before creating list items.",
             "Omit translation items completely when the project is English only."
           ],
-          prompt: "Read the approved Confluence LDS for [LND-001] and preview the Lead EN work items, selected translation items, and Blocked-by dependencies."
+          prompt: "Read the approved Confluence LDS for [CST-001] and preview the Lead EN work items, selected translation items, and Blocked-by dependencies."
         },
         {
           id: "stage-5", step: "05", phase: "build", title: "Paired Studio Build", owner: "Agent 03",
@@ -1630,7 +1630,7 @@
             "Bake +30% character headroom and <=135 WPM spoken pacing into English Lead.",
             "Quote UI strings (`\"Submit\"`) to protect against case inflection; zero text baked into PNGs."
           ],
-          prompt: "Pick up work item LND-001-02 (Articulate Rise 360 Lead EN): draft the Confluence Block Storyboard and export the stripped Magic-Import .docx."
+          prompt: "Pick up work item CST-001-02 (Articulate Rise 360 Lead EN): draft the Confluence Block Storyboard and export the stripped Magic-Import .docx."
         },
         {
           id: "stage-6", step: "06", phase: "qaloc", title: "Fresh-Eyes QA Audit", owner: "Agent 04",
@@ -1641,7 +1641,7 @@
             "Separate authoring (Agent 03) from QA (Agent 04) to catch drafting blindspots.",
             "Fix all `Blockers` before building in Rise/Synthesia/WalkMe or inviting SMEs."
           ],
-          prompt: "Run a fresh-context @qa-review on Confluence Storyboard [LND-001-02] against parent LDS [LND-001] and our Glossary."
+          prompt: "Run a fresh-context @qa-review on Confluence Storyboard [CST-001-02] against parent LDS [CST-001] and our Glossary."
         },
         {
           id: "stage-7", step: "07", phase: "qaloc", isGate: true, title: "EN Lead Locked Gate", owner: "Human + SharePoint list",
@@ -1652,7 +1652,7 @@
             "English (`en`) is ALWAYS the mandatory Lead Language.",
             "Never run `@localize-pack` before the English work item is `Done` + `Lead locked`—eliminates multi-language SME rework."
           ],
-          prompt: "Verify whether all English Lead work items of initiative LND-001 are Done with Lead locked = Yes and are ready for localization."
+          prompt: "Verify whether all English Lead work items of initiative CST-001 are Done with Lead locked = Yes and are ready for localization."
         },
         {
           id: "stage-8", step: "08", phase: "qaloc", title: "Localize & Retro", owner: "Agent 04",
@@ -1663,7 +1663,7 @@
             "Execute 1 target language per turn so tables never truncate.",
             "Enforce UTF-8 diacritics (Romanian `ș/ț`, Polish `ą/ę/ł`, Czech `ř/ů`, Swedish `å/ä/ö`)."
           ],
-          prompt: "English Lead work item LND-001-02 is Lead Locked. Generate @localize-pack one language per turn for German (de-DE) and Polish (pl-PL)."
+          prompt: "English Lead work item CST-001-02 is Lead Locked. Generate @localize-pack one language per turn for German (de-DE) and Polish (pl-PL)."
         }
       ],
 
@@ -1676,11 +1676,11 @@
           systems: ["sys-confluence", "sys-sharepoint", "sys-lists"],
           rules: [
             "Confluence: Read & Write Initiative Hub, Briefs & LDS Pages (Two-Step Preview)",
-            "SharePoint list: Create/Update initiative row `LND-XXX` (`@init-project`) + handoff notes",
+            "SharePoint list: Create/Update initiative row `CST-XXX` (`@init-project`) + handoff notes",
             "SharePoint / M365: Read raw SME slides, SOPs & transcripts"
           ],
           file: "agents/01-learning-strategist-and-spec-architect.md",
-          prompt: "Initialize a new training project (@init-project) from this stakeholder request — check overlaps, create our LND-XXX initiative row & Confluence hub, then grill me:"
+          prompt: "Initialize a new training project (@init-project) from this stakeholder request — check overlaps, create our CST-XXX initiative row & Confluence hub, then grill me:"
         },
         {
           id: "agent-2", badge: "Agent 02", tone: "tone-slate", phase: "backlog",
@@ -1694,7 +1694,7 @@
             "Enforces Lead Lock (`Done` + `Lead locked`) `Blocked by` gates before localization"
           ],
           file: "agents/02-ld-delivery-and-backlog-lead.md",
-          prompt: "Read the approved Confluence LDS for [LND-001] and preview the Lead EN work items, selected translation items, and Blocked-by dependencies."
+          prompt: "Read the approved Confluence LDS for [CST-001] and preview the Lead EN work items, selected translation items, and Blocked-by dependencies."
         },
         {
           id: "agent-3", badge: "Agent 03", tone: "tone-clay", phase: "build",
@@ -1708,7 +1708,7 @@
             "File Export: Downloadable `.docx` Magic-Import, `.csv`, `.srt` & prompts"
           ],
           file: "agents/03-multimodal-content-studio.md",
-          prompt: "Pick up work item LND-001-01 (Synthesia Lead EN): draft a 2-minute (~270-word) 135-WPM avatar script and Synthesia Studio prompt pack."
+          prompt: "Pick up work item CST-001-01 (Synthesia Lead EN): draft a 2-minute (~270-word) 135-WPM avatar script and Synthesia Studio prompt pack."
         },
         {
           id: "agent-4", badge: "Agent 04", tone: "tone-amber", phase: "qaloc",
@@ -1722,7 +1722,7 @@
             "Propose surgical `SKILL.md` diffs via `@retro-improve-ecosystem`"
           ],
           file: "agents/04-qa-localization-and-retro-auditor.md",
-          prompt: "Run a fresh-context @qa-review on Confluence Storyboard [LND-001-02] against its parent LDS [LND-001] and Glossary."
+          prompt: "Run a fresh-context @qa-review on Confluence Storyboard [CST-001-02] against its parent LDS [CST-001] and Glossary."
         }
       ],
 
@@ -1730,7 +1730,7 @@
         {
           id: "init-project", phase: "discovery", group: "1. Discovery & Spec (Agent 01)", name: "Initialize Training Project",
           pocock: "/setup (Project)", agents: ["agent-1"],
-          summary: "Checks Confluence & the L&D Initiatives list for overlapping modules, creates the canonical `LND-XXX` initiative row, and scaffolds the cross-linked Confluence Initiative Hub.",
+          summary: "Checks Confluence & the L&D Initiatives list for overlapping modules, creates the canonical `CST-XXX` initiative row, and scaffolds the cross-linked Confluence Initiative Hub.",
           rules: ["Catches duplicate training asks before discovery", "Creates only the initiative row; work items stay in Agent 02"],
           file: "skills/init-project/SKILL.md (+ references/initiative-hub-and-list-templates.md)",
           prompt: "Initialize a new training project (@init-project) from this stakeholder ask and kick off @grill-discovery:"
@@ -1757,7 +1757,7 @@
           summary: "Converts settled discovery decisions into the canonical Confluence Learning Design Spec with `BO-*` to `DEL-*` traceability.",
           rules: ["Locks English Lead + project subset of 7 languages", "Two-Step Canvas preview before Confluence publish"],
           file: "skills/to-learning-spec/SKILL.md (+ references/lds-schema.md)",
-          prompt: "Turn our settled discovery decisions and SME answers into the Confluence Learning Design Spec for [LND-001]."
+          prompt: "Turn our settled discovery decisions and SME answers into the Confluence Learning Design Spec for [CST-001]."
         },
         {
           id: "domain-glossary-adr", phase: "discovery", group: "1. Discovery & Spec (Agent 01)", name: "Domain Glossary, DNT & ADRs",
@@ -1781,7 +1781,7 @@
           summary: "Decomposes an approved LDS into self-contained Lead EN work items and `Lead Locked`–gated translation items in the SharePoint list.",
           rules: ["Creates translation items ONLY for selected project languages", "Populates LDS Section 8 traceability table"],
           file: "skills/to-work-items/SKILL.md (+ references/work-item-dependency-rules.md)",
-          prompt: "Preview the Lead EN work items, selected translation items, and Blocked-by dependencies for LDS [LND-001]."
+          prompt: "Preview the Lead EN work items, selected translation items, and Blocked-by dependencies for LDS [CST-001]."
         },
         {
           id: "ld-status-and-handoff", phase: "backlog", group: "Cross-Cutting Standards", name: "Session Handoff & Status Report",
@@ -1789,15 +1789,15 @@
           summary: "Writes crisp handoff notes on work items with next-session prompts or <220-word stakeholder updates grounded in the live SharePoint lists and Confluence.",
           rules: ["Zero cross-session context loss when switching teammates", "Executive rollups grounded in real work item status"],
           file: "skills/ld-status-and-handoff/SKILL.md",
-          prompt: "Generate a concise weekly stakeholder status update for initiative LND-001 from the live SharePoint lists and Confluence."
+          prompt: "Generate a concise weekly stakeholder status update for initiative CST-001 from the live SharePoint lists and Confluence."
         },
         {
           id: "implement-rise", phase: "build", group: "3. Multimodal Studio (Agent 03)", name: "Implement Articulate Rise 360",
           pocock: "/implement (Rise)", agents: ["agent-3"],
-          summary: "Drafts the Confluence Block Storyboard and exports a stripped `[LND-XXX-NN]-Rise-Magic-Import.docx` + custom `.html` Code Blocks + inline Rise AI prompts.",
+          summary: "Drafts the Confluence Block Storyboard and exports a stripped `[CST-XXX-NN]-Rise-Magic-Import.docx` + custom `.html` Code Blocks + inline Rise AI prompts.",
           rules: ["Strips `[BO-*]` and reviewer tags from Magic-Import `.docx`", "Enforces interactive block variety & tab char caps (`<=28c`)"],
           file: "skills/implement-rise/SKILL.md (+ references/rise-block-and-magic-import-guide.md)",
-          prompt: "Execute work item LND-001-02 (Rise 360 Lead EN): build the Confluence Storyboard and stripped Magic-Import .docx."
+          prompt: "Execute work item CST-001-02 (Rise 360 Lead EN): build the Confluence Storyboard and stripped Magic-Import .docx."
         },
         {
           id: "interactive-code-and-visuals", phase: "build", group: "3. Multimodal Studio (Agent 03)", name: "Interactive Code Blocks & Job Aids",
@@ -1813,7 +1813,7 @@
           summary: "Produces a 135-WPM avatar scene script, phonetic cues, clean `.srt` captions, and Synthesia Studio / PPTX import pack.",
           rules: ["90s–3m target duration; framing shifts every 15–25s", "Separates spoken phonetic spelling from display captions"],
           file: "skills/implement-synthesia/SKILL.md (+ references/synthesia-studio-playbook.md)",
-          prompt: "Execute work item LND-001-01 (Synthesia Lead EN): write a 90-second (~200-word) scene script and Studio pack."
+          prompt: "Execute work item CST-001-01 (Synthesia Lead EN): write a 90-second (~200-word) scene script and Studio pack."
         },
         {
           id: "implement-walkme", phase: "build", group: "3. Multimodal Studio (Agent 03)", name: "Implement WalkMe DAP Blueprint",
@@ -1821,7 +1821,7 @@
           summary: "Designs Smart Walk-Thrus, SmartTips, Launchers, URL/selector hints, character-capped balloons, and behavioral Goals.",
           rules: ["Caps Titles `<=35c` and Bodies `<=110c` for +30% i18n growth", "Exports multi-language prep CSV"],
           file: "skills/implement-walkme/SKILL.md (+ references/walkme-builder-blueprint-guide.md)",
-          prompt: "Execute work item LND-001-03 (WalkMe Lead EN): design a 5-step Smart Walk-Thru + validation SmartTips."
+          prompt: "Execute work item CST-001-03 (WalkMe Lead EN): design a 5-step Smart Walk-Thru + validation SmartTips."
         },
         {
           id: "implement-workshop", phase: "build", group: "3. Multimodal Studio (Agent 03)", name: "Implement Workshop & M365 Kit",
@@ -1829,7 +1829,7 @@
           summary: "Creates a minute-by-minute Run-of-Show (`>=50%` practice) plus `.docx` source files engineered for M365 Copilot PowerPoint/Word.",
           rules: ["Interaction every 10 minutes in VILT", "Uses M365 Copilot `Create presentation from file` for corporate branding"],
           file: "skills/implement-workshop/SKILL.md (+ references/m365-copilot-workshop-prompts.md)",
-          prompt: "Execute work item LND-001-04 (60m VILT Workshop): draft the Run-of-Show and export M365 Copilot source files."
+          prompt: "Execute work item CST-001-04 (60m VILT Workshop): draft the Run-of-Show and export M365 Copilot source files."
         },
         {
           id: "qa-review", phase: "qaloc", group: "4. QA, Locale & Retro (Agent 04)", name: "Fresh-Context Storyboard & i18n QA",
@@ -1837,7 +1837,7 @@
           summary: "Audits storyboards across 6 quality lenses (`Blockers` vs `Improvements`) with concrete rewrites before SME sign-off.",
           rules: ["Verifies `BO-*` practice alignment, WCAG 2.1 AA, DNT & +30% headroom", "Issues clear `Ready for SME Review` verdict"],
           file: "skills/qa-review/SKILL.md (+ references/modality-and-i18n-qa-rubric.md)",
-          prompt: "Audit Confluence Storyboard [LND-001-02] against LDS [LND-001], WCAG 2.1 AA, and our +30% localization rubric."
+          prompt: "Audit Confluence Storyboard [CST-001-02] against LDS [CST-001], WCAG 2.1 AA, and our +30% localization rubric."
         },
         {
           id: "localize-pack", phase: "qaloc", group: "4. QA, Locale & Retro (Agent 04)", name: "Localize Lead-Locked Pack",
@@ -1845,7 +1845,7 @@
           summary: "Translates `Lead Locked` English assets 1 language per turn into project-selected locales (DE, NL, SV, PL, CS, RO, IT).",
           rules: ["Auto-tightens Synthesia scripts if spoken duration grows >18%", "Verifies UTF-8 diacritics & DNT UI compliance"],
           file: "skills/localize-pack/SKILL.md (+ references/localization-workflows-by-tool.md)",
-          prompt: "Work item LND-001-02 is Lead Locked. Generate @localize-pack one language per turn for German (de-DE) and Dutch (nl-NL)."
+          prompt: "Work item CST-001-02 is Lead Locked. Generate @localize-pack one language per turn for German (de-DE) and Dutch (nl-NL)."
         },
         {
           id: "retro-improve-ecosystem", phase: "qaloc", group: "4. QA, Locale & Retro (Agent 04)", name: "Ecosystem Retro & Skill Tuning",
@@ -1853,7 +1853,7 @@
           summary: "Turns SME rework patterns or authoring friction from a completed initiative into concise `Before -> After` diffs for `SKILL.md`.",
           rules: ["Anti-bloat rule: surgical rule updates, never prompt sprawl", "Re-run `validate_and_package.py` after edits"],
           file: "skills/retro-improve-ecosystem/SKILL.md",
-          prompt: "Run @retro-improve-ecosystem on completed initiative LND-001 and propose surgical diffs for our Skills."
+          prompt: "Run @retro-improve-ecosystem on completed initiative CST-001 and propose surgical diffs for our Skills."
         }
       ],
 
@@ -1872,7 +1872,7 @@
           summary: "Acts as the ecosystem's persistent Git-like repository: stores Config Index (`00`), Multilingual Glossaries & ADRs (`01`), LDS Specs, and Storyboards (`02`).",
           rules: [
             "Langdock chats are stateless—every durable decision locks into Confluence.",
-            "Deterministic `[LND-XXX]` / `[LND-XXX-NN]` page prefixes let any Agent locate context immediately.",
+            "Deterministic `[CST-XXX]` / `[CST-XXX-NN]` page prefixes let any Agent locate context immediately.",
             "Canonical human review surface for Sponsors, SMEs, and fresh-context QA."
           ]
         },
@@ -1887,7 +1887,7 @@
         },
         {
           id: "sys-rise", role: "Authoring Modality", tone: "tone-clay", name: "Articulate Rise 360 (+ AI)",
-          summary: "Ingests Agent 03's stripped `[LND-XXX-NN]-Rise-Magic-Import.docx` plus inline Articulate AI Scenario and Quiz prompts.",
+          summary: "Ingests Agent 03's stripped `[CST-XXX-NN]-Rise-Magic-Import.docx` plus inline Articulate AI Scenario and Quiz prompts.",
           rules: [
             "15–20 minute micro-learning ceiling; never >2 consecutive prose blocks.",
             "Exports XLIFF / Articulate Localization cleanly once the English work item is `Done` + `Lead locked`."
@@ -1958,7 +1958,7 @@
       simBeats: [
         {
           tag: "BEAT 1 / 6 · PROJECT INIT & GRILL",
-          text: "Agent 01 runs @init-project to create the LND-XXX initiative row + Confluence Hub, then grills SME inputs in short rounds.",
+          text: "Agent 01 runs @init-project to create the CST-XXX initiative row + Confluence Hub, then grills SME inputs in short rounds.",
           focus: { type: "agent", id: "agent-1" },
           nodes: ["node-sys-sharepoint", "node-agent-1", "node-sys-lists", "node-sys-confluence"],
           wires: ["w-sp-a1", "w-a1-lists", "w-a1-conf"]

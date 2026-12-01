@@ -1,4 +1,4 @@
-# SharePoint Lists Blueprint: Initiatives & Work Items (`LND`)
+# SharePoint Lists Blueprint: Initiatives & Work Items (`CST`)
 
 The kit tracks work in **two SharePoint lists** instead of Jira. In Matt Pocock's `/to-tickets` workflow, tickets are **self-contained, agent-ready work items** with explicit blocking dependencies, so an implementer (or a fresh Langdock Agent session) can pick up one item, follow its Confluence links, and build without reconstructing past chats. A SharePoint list row does the same job.
 
@@ -20,7 +20,7 @@ Create both lists on the L&D SharePoint site (`/Sites/LD-Production`), next to t
 | Column | Type | Notes |
 | :--- | :--- | :--- |
 | `Title` | Single line of text | Training name, e.g. `Opportunity & CPQ Rollout Enablement` |
-| `Key` | Single line of text (unique) | `LND-001`, `LND-002`, … Set by `@init-project` in Agent 1 (next free number). Prefixes every Confluence page title of the initiative. |
+| `Key` | Single line of text (unique) | `CST-001`, `CST-002`, … Set by `@init-project` in Agent 1 (next free number). Prefixes every Confluence page title of the initiative. |
 | `Status` | Choice | `To Do`, `In Progress`, `In Review`, `Done` |
 | `Owner` | Person | Lead Instructional Designer |
 | `Sponsor` | Person | Business sponsor |
@@ -30,7 +30,7 @@ Create both lists on the L&D SharePoint site (`/Sites/LD-Production`), next to t
 | `Needs SME input` | Yes/No | Raw SME material or answers still pending |
 | `Hub (Confluence)` | Hyperlink | Initiative Hub page |
 | `Spec (Confluence)` | Hyperlink | Learning Design Spec (LDS) page |
-| `Folder (SharePoint)` | Hyperlink | `/Sites/LD-Production/Initiatives/LND-XXX/` |
+| `Folder (SharePoint)` | Hyperlink | `/Sites/LD-Production/Initiatives/CST-XXX/` |
 | `Notes` | Multiple lines of text (append changes) | Intake summary, handoff notes |
 
 ### List 2: `L&D Work Items`
@@ -38,7 +38,7 @@ Create both lists on the L&D SharePoint site (`/Sites/LD-Production`), next to t
 | Column | Type | Notes |
 | :--- | :--- | :--- |
 | `Title` | Single line of text | `[DEL-02][Rise] Raise a Purchase Request (Lead EN)` or `[DEL-02][Localization] … (de-DE, pl-PL)` |
-| `Key` | Single line of text (unique) | `LND-XXX-NN`, numbered per initiative: `LND-001-01`, `LND-001-02`, … |
+| `Key` | Single line of text (unique) | `CST-XXX-NN`, numbered per initiative: `CST-001-01`, `CST-001-02`, … |
 | `Initiative` | Lookup → `L&D Initiatives` (show `Key`) | Replaces the parent Epic |
 | `Deliverable ID` | Single line of text | `DEL-02`, or `DEL-02.1` for a slice, or `PATH-01` for a path translation item |
 | `Type` | Choice | `Lead EN`, `Translation` |
@@ -56,7 +56,7 @@ Create both lists on the L&D SharePoint site (`/Sites/LD-Production`), next to t
 | `Seat time (min)` | Number | Max 15 for self-paced e-learning (hard cap 20) |
 | `Assigned to` | Person | |
 | `Due` | Date | |
-| `Storyboard (Confluence)` | Hyperlink | `[LND-XXX-NN] <Title> — <Modality Suffix>` page |
+| `Storyboard (Confluence)` | Hyperlink | `[CST-XXX-NN] <Title> — <Modality Suffix>` page |
 | `Asset link` | Hyperlink | Review 360, Synthesia, WalkMe editor, SharePoint file |
 | `Brief` | Multiple lines of text (plain text) | Self-contained brief (template in section 5) |
 | `Handoff notes` | Multiple lines of text (append changes to existing text) | Session handoffs and blocker notes; SharePoint keeps the history |
@@ -84,7 +84,7 @@ Initiatives and work items have different status sets. Gates live in a mix of th
 
 > **Lead Lock gate:** there is no "Lead Locked" status. An English Lead item is **Lead Locked** when `Status` = `Done` **and** `Lead locked` = Yes. That is the signal that unblocks its translation item. On a work item, `Done` means "signed off"; the initiative's `Done` means "everything is live".
 
-### Initiative (`LND-XXX`, one per training)
+### Initiative (`CST-XXX`, one per training)
 
 ```text
 [To Do] ──► [In Progress] ──► [In Review] ──► [In Progress] ──► [Done]
@@ -93,7 +93,7 @@ Initiatives and work items have different status sets. Gates live in a mix of th
 
 | Initiative Status | Phase | Entry Criteria | Exit Criteria |
 | :--- | :--- | :--- | :--- |
-| **To Do** | Intake | Request initialized via `@init-project` in **Agent 1** (checking Confluence and the lists for overlapping trainings, creating the `L&D Initiatives` row `LND-XXX`, and scaffolding the Confluence `[LND-XXX] <Initiative Title>` hub page). | Assigned to an ID to run `@grill-discovery` (or moved straight to `In Progress` when discovery starts in the same chat). |
+| **To Do** | Intake | Request initialized via `@init-project` in **Agent 1** (checking Confluence and the lists for overlapping trainings, creating the `L&D Initiatives` row `CST-XXX`, and scaffolding the Confluence `[CST-XXX] <Initiative Title>` hub page). | Assigned to an ID to run `@grill-discovery` (or moved straight to `In Progress` when discovery starts in the same chat). |
 | **In Progress** | Discovery & Spec | `@grill-discovery` / `@to-sme-questionnaire` / `@to-learning-spec` active. | Confluence **LDS** drafted and sent to Sponsor + Lead SME. |
 | **In Review** | Spec Approval | LDS (Spec Status `In Review`) with Sponsor + Lead SME. | LDS approved (target languages, UI posture and formality locked); `@to-work-items` run in Agent 2 to create the work items as `Refined`. |
 | **In Progress** | Build & Translate | Work items are being built, reviewed and translated. | Every work item of the initiative is `Done` and `Published` = Yes. |
@@ -169,11 +169,11 @@ Every work item created by `@to-work-items` gets this brief, so **Agent 3** or *
 
 ```markdown
 ## Context & Canonical Pointers
-- Initiative: LND-XXX <Initiative Title>
+- Initiative: CST-XXX <Initiative Title>
 - Confluence LDS: <URL>
 - Deliverable ID in LDS: <DEL-02>
 - Glossary & DNT: <URL>
-- SharePoint folder: /Sites/LD-Production/Initiatives/LND-XXX/
+- SharePoint folder: /Sites/LD-Production/Initiatives/CST-XXX/
 
 ## Scope
 - Modality: <Rise 360 | Interactive Job Aid | Synthesia | WalkMe | Workshop | Localization Pack>
@@ -185,13 +185,13 @@ Every work item created by `@to-work-items` gets this brief, so **Agent 3** or *
 - Seat time: <e.g., 12 min (max 15 for self-paced e-learning)>
 
 ## Deliverable Contract
-1. Confluence page: [LND-XXX-NN] <Title> — <Rise 360 Storyboard | Interactive Job Aid Blueprint | Synthesia Script | WalkMe Blueprint | Workshop Blueprint | Localization Pack (<Locale>)>
-2. Tool Execution Pack: <e.g., LND-XXX-NN-Rise-Magic-Import.docx + LND-XXX-NN-B*.html Code Blocks & Insertion Manifest, saved to /02-Authoring-Packs/>
+1. Confluence page: [CST-XXX-NN] <Title> — <Rise 360 Storyboard | Interactive Job Aid Blueprint | Synthesia Script | WalkMe Blueprint | Workshop Blueprint | Localization Pack (<Locale>)>
+2. Tool Execution Pack: <e.g., CST-XXX-NN-Rise-Magic-Import.docx + CST-XXX-NN-B*.html Code Blocks & Insertion Manifest, saved to /02-Authoring-Packs/>
 3. Built asset: <Rise course + Review 360 link | SharePoint HTML Job Aid | …> → put the link in `Asset link`
 
 ## Dependencies
 - Blocked by: <keys or none>   (also set in the `Blocked by` column)
-- Blocks: <downstream keys, e.g., translation item LND-XXX-07>
+- Blocks: <downstream keys, e.g., translation item CST-XXX-07>
 
 ## Steps
 - [ ] Prototype signature interactions (Canvas) & draft Storyboard + Execution Pack (Agent 3)
@@ -213,7 +213,7 @@ Every work item created by `@to-work-items` gets this brief, so **Agent 3** or *
 
 Only **Standard** Power Automate connectors are needed (SharePoint, Microsoft Teams), so no Premium licence.
 
-Flow `LND — Unblock translations when English is locked`:
+Flow `CST — Unblock translations when English is locked`:
 
 1. **Trigger:** *When an item or a file is modified* on `L&D Work Items`.
 2. **Condition:** `Type` = `Lead EN`, `Status` = `Done`, `Lead locked` = Yes.

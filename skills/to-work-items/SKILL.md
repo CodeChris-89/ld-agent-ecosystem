@@ -16,7 +16,7 @@ List columns, statuses and gates are defined in `docs/sharepoint-tracker/01-shar
 
 ## 1. Pre-Breakdown Validation Gate
 
-1. Fetch and read the target Confluence LDS page (`[LND-XXX]`), `00 — L&D Ecosystem Config Index`, and the initiative's row in `L&D Initiatives` (by `Key`).
+1. Fetch and read the target Confluence LDS page (`[CST-XXX]`), `00 — L&D Ecosystem Config Index`, and the initiative's row in `L&D Initiatives` (by `Key`).
 2. **Block Premature Breakdown:**
    - Check if the LDS has unresolved `[OPEN BLOCKER]` items or missing `BO-*` / `DEL-*` mappings.
    - If critical design decisions are still unsettled, warn the user: splitting unresolved requirements across multiple Rise, Synthesia, and WalkMe items guarantees inconsistent authoring. Offer to resolve the gap in the LDS first, or create a single discovery work item (`Status` = `Blocked`, `Needs SME input` = Yes).
@@ -35,7 +35,7 @@ Consult `references/work-item-dependency-rules.md` and build the items as follow
 1. **Initiative row** (`L&D Initiatives`, created at intake by `@init-project` in Agent 1): update it with the approved LDS URL in `Spec (Confluence)` and keep `Status` = `In Review` until the work items exist, then set it to `In Progress`. Create the row only if it is missing. Do **not** create a separate "spec" work item; the initiative row holds the LDS approval gate.
 2. **One English Lead work item per `DEL-*` in the LDS** (`Type` = `Lead EN`, `Languages` = `en`):
    - `Title` format: `[DEL-XX][Rise|Synthesia|WalkMe|Workshop|JobAid] <Deliverable Title> (Lead EN)`
-   - `Key`: `LND-XXX-NN`, numbered from the highest existing key of this initiative (start at `-01`).
+   - `Key`: `CST-XXX-NN`, numbered from the highest existing key of this initiative (start at `-01`).
    - `Status` = `Refined` (ready for build). Allowed work item statuses are only `To Do`, `Refined`, `In Progress`, `In Review`, `Blocked`, `Done`.
    - `Modality`: `Rise`, `Synthesia`, `WalkMe`, `Workshop`, or `Job aid`.
    - If the deliverable belongs to a Learning Path in the LDS (Section 4a), set `Path` (e.g., `path-01`) and `Path order`, so the chunks of one training stay grouped on the board.
@@ -48,7 +48,7 @@ Consult `references/work-item-dependency-rules.md` and build the items as follow
 3. **Slice Items for Large Deliverables (Learner-Task Vertical Slices):** When option (b) of the Chunking Check applies, replace the single oversized item with one item per learner task:
    - `Title` format: `[DEL-XX.N][Rise] <Learner Task> (Lead EN)`, numbered in learning-path order (e.g., `[DEL-02.1][Rise] Raise a Purchase Request (Lead EN)`, `[DEL-02.2][Rise] Pick the Right Supplier (Lead EN)`).
    - Each slice is a **vertical slice**: one learner task built end to end (orientation, practice, check, recap and natural break), max 15 minutes, published as its own e-learning with its own completion. Never slice by production step (e.g., "storyboard item" then "build item") or by topic half ("Part 1 / Part 2").
-   - Each slice gets its own `Brief` checklist, its own Storyboard page (`[LND-XXX-NN] <Learner Task> — Rise 360 Storyboard`), and the same `Path`.
+   - Each slice gets its own `Brief` checklist, its own Storyboard page (`[CST-XXX-NN] <Learner Task> — Rise 360 Storyboard`), and the same `Path`.
    - Slices of one path can be built in parallel. Set `Blocked by` between slices only when a later slice reuses an asset from an earlier one (e.g., a shared Code Block or embedded video).
 4. **Translation Items (Only for Languages Selected in the LDS):**
    - Read the exact subset of target languages chosen in the LDS (from `{German de-DE, Dutch nl-NL, Swedish sv-SE, Polish pl-PL, Czech cs-CZ, Romanian ro-RO, Italian it-IT}`). Never create items for unselected languages.
@@ -68,7 +68,7 @@ Consult `references/work-item-dependency-rules.md` and build the items as follow
 Fill every item's `Brief` with the template in `references/work-item-dependency-rules.md` (Section 3):
 - **Canonical Pointers:** Initiative key, Confluence LDS URL, Deliverable ID (`DEL-XX`), Confluence Glossary & DNT URL, SharePoint initiative folder (or chat file download/upload note).
 - **Scope & Traceability:** Modality, Languages, Target Segment, `BO-*` objectives covered, **Learner Task**, **Learning Path & Order** (if any), Target Length/Seat Time (max 15 minutes for self-paced e-learning).
-- **Deliverable Contract:** Exact modality-suffixed Confluence Storyboard title to create (`[LND-XXX-NN] <Title> — Rise 360 Storyboard`, `— Synthesia Script`, `— WalkMe Blueprint`, `— Workshop Blueprint`, `— Interactive Job Aid Blueprint`, or `— Localization Pack (<Locale>)`) + exact downloadable Tool Execution Pack required (including any Signature `.html` Code Blocks / Job Aid files) + where to put the built asset link (`Asset link`).
+- **Deliverable Contract:** Exact modality-suffixed Confluence Storyboard title to create (`[CST-XXX-NN] <Title> — Rise 360 Storyboard`, `— Synthesia Script`, `— WalkMe Blueprint`, `— Workshop Blueprint`, `— Interactive Job Aid Blueprint`, or `— Localization Pack (<Locale>)`) + exact downloadable Tool Execution Pack required (including any Signature `.html` Code Blocks / Job Aid files) + where to put the built asset link (`Asset link`).
 - **Dependencies:** `Blocked by` and `Blocks` keys.
 - **Steps & Acceptance Criteria Checklist** (including the 15-minute seat-time ceiling with a natural break and recap at the end of each e-learning, +30% i18n text headroom / ≤135 WPM voiceover rules, `COPY` JSON string isolation on any custom `.html` Code Blocks/Job Aids, `@qa-review` pass with zero Blockers before SME review, and SME sign-off).
 

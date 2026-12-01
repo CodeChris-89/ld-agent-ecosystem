@@ -16,7 +16,7 @@ When given a work item (`Modality` = `Workshop`) or `DEL-*` Workshop deliverable
 
 ## 1. Pre-Design Context Load
 
-1. Read the **work item** (`[LND-XXX-NN]`), parent **Confluence LDS** (`[LND-XXX]`), and **Confluence Multilingual Glossary & DNT Registry**.
+1. Read the **work item** (`[CST-XXX-NN]`), parent **Confluence LDS** (`[CST-XXX]`), and **Confluence Multilingual Glossary & DNT Registry**.
 2. Confirm format (`Virtual Teams VILT` vs. `In-Person ILT`), cohort size, duration, whether Producer co-host support exists, and whether learners completed pre-work (e.g., a Rise module or Synthesia clip—if pre-work exists, **never waste the first 20 minutes re-lecturing the pre-work!**).
 
 ---
@@ -36,8 +36,8 @@ Consult `references/m365-copilot-workshop-prompts.md` and enforce:
 
 ## 3. Dual Deliverable Output Contract
 
-### Deliverable A: Confluence Workshop Blueprint (`[LND-XXX-NN] <Title> — Workshop Blueprint`)
-1. **Universal Storyboard Header Block (Top of Page):** Markdown table with `Work Item` (`[LND-XXX-NN]`), `Parent LDS` (link to `[LND-XXX]`), `Deliverable ID & Modality` (`DEL-XX — Workshop`), `Traces to Objectives` (`BO-*`), `Draft Status` (`In Authoring` | `Passed @qa-review` | `In SME Review` | `Lead Locked (en)`), `Domain Glossary & DNT` (link), `Authoring Execution Pack` (`[LND-XXX-NN]-Slide-Outline-for-Copilot.docx` & `[LND-XXX-NN]-Participant-Workbook-Source.docx`), and `Live Built Asset / Review URL` (SharePoint Deck URL placeholder).
+### Deliverable A: Confluence Workshop Blueprint (`[CST-XXX-NN] <Title> — Workshop Blueprint`)
+1. **Universal Storyboard Header Block (Top of Page):** Markdown table with `Work Item` (`[CST-XXX-NN]`), `Parent LDS` (link to `[CST-XXX]`), `Deliverable ID & Modality` (`DEL-XX — Workshop`), `Traces to Objectives` (`BO-*`), `Draft Status` (`In Authoring` | `Passed @qa-review` | `In SME Review` | `Lead Locked (en)`), `Domain Glossary & DNT` (link), `Authoring Execution Pack` (`[CST-XXX-NN]-Slide-Outline-for-Copilot.docx` & `[CST-XXX-NN]-Participant-Workbook-Source.docx`), and `Live Built Asset / Review URL` (SharePoint Deck URL placeholder).
 2. **Session Logistics & Prep Checklist:** Duration, Max Cohort Size, Pre-Work Check, Room/Teams Setup (Breakout room configuration, Polls pre-loaded, SharePoint links), Time-Flex Contingency Rule.
 3. **Minute-by-Minute Facilitator Run-of-Show Table:**
    `Clock Time` | `Duration` | `Segment & Slide #` | `Traces to BO-*` | `Facilitator Action & Key Prompts` | `Learner Interaction Mode` | `Producer / Tech Cue`
@@ -45,12 +45,12 @@ Consult `references/m365-copilot-workshop-prompts.md` and enforce:
 
 ### Deliverable B: M365 Copilot PowerPoint, Word & Interactive Activity Pack
 Generate downloadable source files in chat (via Langdock File Creation, which the ID downloads and saves to SharePoint `/02-Authoring-Packs/`) **plus** copy-paste M365 Copilot prompts (per `references/m365-copilot-workshop-prompts.md`):
-1. **`[LND-XXX-NN]-Slide-Outline-for-Copilot.docx` + PowerPoint Copilot Prompt:** Structured slide-by-slide Markdown/Word document where `# Heading 1` = Slide Title (≤45 chars), bullets = Minimal On-Slide Visual/Text (≤30 words), and `Speaker Notes:` = Facilitator Notes—ready for **M365 Copilot in PowerPoint (`Create presentation from file`)** inside your corporate `.potx` template!
-2. **`[LND-XXX-NN]-Participant-Workbook-Source.docx` + Word Copilot Prompt:** Clean participant case briefs, reflection capture tables, and 30-day action commitment worksheet—ready for **M365 Copilot in Word** formatting.
-3. **Optional `[LND-XXX-NN]-Case-Board.html` / Printable Job Aid:** Self-contained single-file HTML/CSS/JS activity board or `@media print` desk reference when included in the session design.
+1. **`[CST-XXX-NN]-Slide-Outline-for-Copilot.docx` + PowerPoint Copilot Prompt:** Structured slide-by-slide Markdown/Word document where `# Heading 1` = Slide Title (≤45 chars), bullets = Minimal On-Slide Visual/Text (≤30 words), and `Speaker Notes:` = Facilitator Notes—ready for **M365 Copilot in PowerPoint (`Create presentation from file`)** inside your corporate `.potx` template!
+2. **`[CST-XXX-NN]-Participant-Workbook-Source.docx` + Word Copilot Prompt:** Clean participant case briefs, reflection capture tables, and 30-day action commitment worksheet—ready for **M365 Copilot in Word** formatting.
+3. **Optional `[CST-XXX-NN]-Case-Board.html` / Printable Job Aid:** Self-contained single-file HTML/CSS/JS activity board or `@media print` desk reference when included in the session design.
 
 ---
 
 ## 4. Two-Step Commit Protocol
 
-Preview the Confluence Blueprint and M365 Copilot Pack in chat/Canvas first. Wait for explicit confirmation before publishing `[LND-XXX-NN] <Title> — Workshop Blueprint` to **Confluence** under `02 — Training Initiatives / [LND-XXX] <Initiative Name>` (creating the `[LND-XXX]` parent page first if missing), exporting the downloadable `.docx` files in chat, and updating the work item in `L&D Work Items` (`Storyboard (Confluence)` link, `Status` = `In Progress`). Instruct the ID to run `@qa-review` in **Agent 4** before SME review.
+Preview the Confluence Blueprint and M365 Copilot Pack in chat/Canvas first. Wait for explicit confirmation before publishing `[CST-XXX-NN] <Title> — Workshop Blueprint` to **Confluence** under `02 — Training Initiatives / [CST-XXX] <Initiative Name>` (creating the `[CST-XXX]` parent page first if missing), exporting the downloadable `.docx` files in chat, and updating the work item in `L&D Work Items` (`Storyboard (Confluence)` link, `Status` = `In Progress`). Instruct the ID to run `@qa-review` in **Agent 4** before SME review.

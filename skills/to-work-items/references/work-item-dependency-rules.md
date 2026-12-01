@@ -15,28 +15,28 @@ Work items live in the SharePoint list **`L&D Work Items`**; each belongs to one
 
 **Statuses:** Initiatives use `To Do` → `In Progress` → `In Review` → `Done`. Work items use `To Do`, `Refined`, `In Progress`, `In Review`, `Blocked`, `Done`. New English Lead items start as `Refined`; new translation items start as `Blocked`. **Lead Lock** = English item `Done` + `Lead locked` = Yes.
 
-**Keys:** initiative `LND-XXX` (e.g., `LND-007`); work items `LND-XXX-NN` (e.g., `LND-007-03`), numbered per initiative.
+**Keys:** initiative `CST-XXX` (e.g., `CST-007`); work items `CST-XXX-NN` (e.g., `CST-007-03`), numbered per initiative.
 
 ---
 
 ## 2. Canonical Dependency Patterns (`Blocked by`)
 
-The initiative row (`LND-XXX`) moves `To Do` (Intake) → `In Progress` (Discovery & Spec) → `In Review` (LDS approval). Once the Confluence LDS is approved, `@to-work-items` creates the work items below (no separate "spec" item):
+The initiative row (`CST-XXX`) moves `To Do` (Intake) → `In Progress` (Discovery & Spec) → `In Review` (LDS approval). Once the Confluence LDS is approved, `@to-work-items` creates the work items below (no separate "spec" item):
 
 ```text
-[Initiative LND-XXX: Confluence LDS Approved]
-   ├── creates ──► LND-XXX-01 [DEL-01][Synthesia] Overview Video (Lead EN)
-   │                 ├── final export before ──► LND-XXX-02 final SCORM publish (noted in both briefs)
-   │                 └── Blocked by of ──► LND-XXX-05 [DEL-01][Localization] Overview Video (<Selected Locales>)
+[Initiative CST-XXX: Confluence LDS Approved]
+   ├── creates ──► CST-XXX-01 [DEL-01][Synthesia] Overview Video (Lead EN)
+   │                 ├── final export before ──► CST-XXX-02 final SCORM publish (noted in both briefs)
+   │                 └── Blocked by of ──► CST-XXX-05 [DEL-01][Localization] Overview Video (<Selected Locales>)
    │
-   ├── creates ──► LND-XXX-02 [DEL-02][Rise] Core Module (Lead EN)
-   │                 └── Blocked by of ──► LND-XXX-06 [DEL-02][Localization] Core Module (<Selected Locales>)
+   ├── creates ──► CST-XXX-02 [DEL-02][Rise] Core Module (Lead EN)
+   │                 └── Blocked by of ──► CST-XXX-06 [DEL-02][Localization] Core Module (<Selected Locales>)
    │
-   ├── creates ──► LND-XXX-03 [DEL-03][WalkMe] In-App Flow (Lead EN)
-   │                 └── Blocked by of ──► LND-XXX-07 [DEL-03][Localization] In-App Flow (<Selected Locales>)
+   ├── creates ──► CST-XXX-03 [DEL-03][WalkMe] In-App Flow (Lead EN)
+   │                 └── Blocked by of ──► CST-XXX-07 [DEL-03][Localization] In-App Flow (<Selected Locales>)
    │
-   └── creates ──► LND-XXX-04 [DEL-04][Workshop] Manager Clinic Kit (Lead EN)
-                     └── Blocked by of ──► LND-XXX-08 [DEL-04][Localization] Manager Clinic Kit (<Selected Locales>)
+   └── creates ──► CST-XXX-04 [DEL-04][Workshop] Manager Clinic Kit (Lead EN)
+                     └── Blocked by of ──► CST-XXX-08 [DEL-04][Localization] Manager Clinic Kit (<Selected Locales>)
 ```
 *(Omit the `[Localization]` items entirely on English-only projects.)*
 
@@ -45,13 +45,13 @@ The initiative row (`LND-XXX`) moves `To Do` (Intake) → `In Progress` (Discove
 A 90-minute request becomes a path of e-learnings of max 15 minutes each, one per learner task. Each chunk item is a vertical slice that can be built and released on its own:
 
 ```text
-[Initiative LND-XXX: Confluence LDS Approved]
-   ├── creates ──► LND-XXX-01 [DEL-02.1][Rise] Raise a Purchase Request (Lead EN)   Path path-01 · 1 · 12 min
-   ├── creates ──► LND-XXX-02 [DEL-02.2][Rise] Pick the Right Supplier (Lead EN)    Path path-01 · 2 · 15 min
-   ├── creates ──► LND-XXX-03 [DEL-02.3][Rise] Route a Policy Exception (Lead EN)   Path path-01 · 3 · 14 min
+[Initiative CST-XXX: Confluence LDS Approved]
+   ├── creates ──► CST-XXX-01 [DEL-02.1][Rise] Raise a Purchase Request (Lead EN)   Path path-01 · 1 · 12 min
+   ├── creates ──► CST-XXX-02 [DEL-02.2][Rise] Pick the Right Supplier (Lead EN)    Path path-01 · 2 · 15 min
+   ├── creates ──► CST-XXX-03 [DEL-02.3][Rise] Route a Policy Exception (Lead EN)   Path path-01 · 3 · 14 min
    │                 (slices build in parallel; set Blocked by between slices only for a shared asset)
-   └── LND-XXX-04 [PATH-01][Localization] Procurement Path (<Selected Locales>)
-                     Blocked by: LND-XXX-01, -02, -03 (each Done + Lead locked)
+   └── CST-XXX-04 [PATH-01][Localization] Procurement Path (<Selected Locales>)
+                     Blocked by: CST-XXX-01, -02, -03 (each Done + Lead locked)
 ```
 
 When the LDS already lists one `DEL-*` per learner task, use the normal `[DEL-XX]` titles with `Path` set. Use `[DEL-XX.N]` slice numbering only when cutting an oversized deliverable in the list (option b of the Chunking Check).
@@ -62,11 +62,11 @@ When the LDS already lists one `DEL-*` per learner task, use the normal `[DEL-XX
 
 ```markdown
 ## Context & Canonical Pointers
-- Initiative: LND-XXX <Initiative Title>
+- Initiative: CST-XXX <Initiative Title>
 - Confluence LDS: <URL>
 - Deliverable ID in LDS: <DEL-XX>
 - Glossary & DNT: <URL>
-- SharePoint folder: /Sites/LD-Production/Initiatives/LND-XXX/ (or upload/download files directly in Langdock chat)
+- SharePoint folder: /Sites/LD-Production/Initiatives/CST-XXX/ (or upload/download files directly in Langdock chat)
 
 ## Scope
 - Modality: <Articulate Rise 360 | Synthesia | WalkMe | Workshop | Interactive Job Aid | Localization Pack>
@@ -78,7 +78,7 @@ When the LDS already lists one `DEL-*` per learner task, use the normal `[DEL-XX
 - Seat time: <length, max 15 min for self-paced e-learning>
 
 ## Deliverable Contract
-1. Confluence page: [LND-XXX-NN] <Title> — <Rise 360 Storyboard | Synthesia Script | WalkMe Blueprint | Workshop Blueprint | Interactive Job Aid Blueprint | Localization Pack (<Locale>)>
+1. Confluence page: [CST-XXX-NN] <Title> — <Rise 360 Storyboard | Synthesia Script | WalkMe Blueprint | Workshop Blueprint | Interactive Job Aid Blueprint | Localization Pack (<Locale>)>
 2. Tool Execution Pack: <downloadable file generated in chat (.docx/.md/.csv/.html) + Code Block Insertion Manifest / inline prompts saved to SharePoint /02-Authoring-Packs/>
 3. Built asset: <Review 360 / Synthesia URL / WalkMe editor flow / SharePoint PPTX or HTML Job Aid> → `Asset link` column
 

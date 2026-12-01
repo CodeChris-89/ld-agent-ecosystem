@@ -15,7 +15,7 @@ Right now, your ecosystem operates with **zero Langdock Workflows** using our **
   1. Receive structured JSON array of approved work items from `to-work-items`.
   2. Create the English Lead items in `L&D Work Items`, then the selected per-project translation items.
   3. Set the `Blocked by` lookups deterministically and move the initiative row to `In Progress`.
-  4. Append the live Work Items & Traceability Index back onto the Confluence LDS page and create `/Sites/LD-Production/Initiatives/[LND-XXX]/` subfolders (`01-SME-Inputs` .. `04-Localized-Packages`) in SharePoint.
+  4. Append the live Work Items & Traceability Index back onto the Confluence LDS page and create `/Sites/LD-Production/Initiatives/[CST-XXX]/` subfolders (`01-SME-Inputs` .. `04-Localized-Packages`) in SharePoint.
 
 ### Workflow 2: `Lead-Lock Localization Unblocker` (SharePoint List Trigger)
 - **Problem Solved:** Automatically prepares localization drafts for the project’s selected target languages the moment an SME signs off an English Lead deliverable.
@@ -30,7 +30,7 @@ Right now, your ecosystem operates with **zero Langdock Workflows** using our **
 - **Problem Solved:** While Instructional Designers already initialize projects interactively in **Agent 1 (`@init-project`)**, this workflow gives external business stakeholders a zero-touch intake form in Microsoft Forms—plus automatic SharePoint folder provisioning—without buying **Copilot Studio**.
 - **Trigger:** New Microsoft Forms submission or a new row in `L&D Initiatives` (status `To Do`).
 - **Steps:**
-  1. Scaffold the Confluence Initiative Hub under `02 — Training Initiatives/[LND-XXX]`, cross-link the new initiative row, and provision `/Initiatives/[LND-XXX]/01-SME-Inputs..04-Localized-Packages/` folders in SharePoint.
+  1. Scaffold the Confluence Initiative Hub under `02 — Training Initiatives/[CST-XXX]`, cross-link the new initiative row, and provision `/Initiatives/[CST-XXX]/01-SME-Inputs..04-Localized-Packages/` folders in SharePoint.
   2. Search Confluence for existing training modules on overlapping topics (flagging potential duplicates automatically!).
   3. Append an initial Triage Brief to the new initiative row's `Notes` (status `To Do`) ready for the assigned ID to open in **Agent 1 (`@grill-discovery`)**.
 

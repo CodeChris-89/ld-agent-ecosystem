@@ -23,7 +23,7 @@ In L&D, **do not write an LD-ADR for routine formatting choices**. Write an LD-A
 
 - **Date:** `<YYYY-MM-DD>`
 - **Status:** `Proposed` | `Accepted` | `Superseded by LD-ADR-XXX`
-- **Initiative:** `<[LND-XXX] Initiative Name>`
+- **Initiative:** `<[CST-XXX] Initiative Name>`
 - **Deciders:** `<Instructional Designer, Business Sponsor, Lead SME>`
 
 ### Context & Problem

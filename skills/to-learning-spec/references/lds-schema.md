@@ -1,14 +1,14 @@
 # Canonical LDS Section Schema (`to-learning-spec` Reference)
 
-Use this checklist and Markdown skeleton when generating `[LND-XXX] Learning Design Specification (LDS)` pages in Confluence:
+Use this checklist and Markdown skeleton when generating `[CST-XXX] Learning Design Specification (LDS)` pages in Confluence:
 
 ```markdown
-# [LND-XXX] Learning Design Specification (LDS) — <Title>
+# [CST-XXX] Learning Design Specification (LDS) — <Title>
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Spec Status** | `Draft` \| `In Stakeholder/SME Review` \| `Approved (Locked for Work Item Breakdown)` |
-| **initiative row** | `<LND-XXX>` |
+| **initiative row** | `<CST-XXX>` |
 | **Business Sponsor / Approver** | `<Name, Role>` |
 | **Lead SME(s)** | `<Name(s)>` |
 | **Instructional Designer** | `<Name>` |
@@ -16,7 +16,7 @@ Use this checklist and Markdown skeleton when generating `[LND-XXX] Learning Des
 | **Project Target Languages** | `<None (English Only) \| Subset from: German (de-DE), Dutch (nl-NL), Swedish (sv-SE), Polish (pl-PL), Czech (cs-CZ), Romanian (ro-RO), Italian (it-IT)>` |
 | **Target Launch Date** | `<YYYY-MM-DD>` |
 | **Linked Glossary & ADRs** | `<Confluence URL>` \| `<LD-ADR IDs>` |
-| **SharePoint Source Folder** | `</Sites/LD-Production/Initiatives/LND-XXX/>` |
+| **SharePoint Source Folder** | `</Sites/LD-Production/Initiatives/CST-XXX/>` |
 
 ## 1. Business Problem & Behavioral Outcome
 - **Current Operational Pain / Change Driver:**
@@ -69,5 +69,5 @@ Use this checklist and Markdown skeleton when generating `[LND-XXX] Learning Des
 ## 8. Work Items & Traceability Index (Populated by Agent 2 `@to-work-items`)
 | Deliverable ID | Modality / Type | Work Item Key & Title | Language Scope | Blocked By (Lead Lock: `Done` + `Lead locked`) | Canonical Confluence Storyboard / Pack Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `<DEL-01>` | `<Modality>` | `<To be populated by @to-work-items>` | `en` (Lead EN) | `Initiative LND-XXX: LDS Approved` | `[LND-XXX-NN] <Title> — <Rise 360 Storyboard \| Synthesia Script \| WalkMe Blueprint \| Workshop Blueprint \| Interactive Job Aid Blueprint>` |
+| `<DEL-01>` | `<Modality>` | `<To be populated by @to-work-items>` | `en` (Lead EN) | `Initiative CST-XXX: LDS Approved` | `[CST-XXX-NN] <Title> — <Rise 360 Storyboard \| Synthesia Script \| WalkMe Blueprint \| Workshop Blueprint \| Interactive Job Aid Blueprint>` |
 ```

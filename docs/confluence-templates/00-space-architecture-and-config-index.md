@@ -22,18 +22,18 @@ LND (Learning & Development Hub)
 │   └── Learning Design Decision Log (LD-ADRs)   <-- Cross-initiative architectural trade-offs
 │
 └── 02 — Training Initiatives
-    └── [LND-XXX] Initiative Name (e.g., "[LND-001] CRM Opportunity Pipeline Rollout") <-- Scaffolded by @init-project
-        ├── [LND-001] Learning Design Specification (LDS) — CRM Opportunity Pipeline <-- Produced by @to-learning-spec
-        ├── [LND-001] SME Discovery & Gap Brief — CRM Opportunity Pipeline           <-- Produced by @to-sme-questionnaire
-        ├── [LND-001-01] Executive Why & Process Overview — Synthesia Script         <-- Produced by @implement-synthesia
-        ├── [LND-001-02] Mastering CPQ Judgment — Rise 360 Storyboard                <-- Produced by @implement-rise
-        ├── [LND-001-03] First-Time Quote Guide — WalkMe Blueprint                   <-- Produced by @implement-walkme
-        ├── [LND-001-04] Deal Coaching Clinic — Workshop Blueprint                   <-- Produced by @implement-workshop
-        ├── [LND-001-02] Mastering CPQ Judgment — QA Review Report                   <-- Produced by @qa-review
-        └── [LND-001-05] Mastering CPQ Judgment — Localization Pack (de-DE)          <-- Produced by @localize-pack
+    └── [CST-XXX] Initiative Name (e.g., "[CST-001] CRM Opportunity Pipeline Rollout") <-- Scaffolded by @init-project
+        ├── [CST-001] Learning Design Specification (LDS) — CRM Opportunity Pipeline <-- Produced by @to-learning-spec
+        ├── [CST-001] SME Discovery & Gap Brief — CRM Opportunity Pipeline           <-- Produced by @to-sme-questionnaire
+        ├── [CST-001-01] Executive Why & Process Overview — Synthesia Script         <-- Produced by @implement-synthesia
+        ├── [CST-001-02] Mastering CPQ Judgment — Rise 360 Storyboard                <-- Produced by @implement-rise
+        ├── [CST-001-03] First-Time Quote Guide — WalkMe Blueprint                   <-- Produced by @implement-walkme
+        ├── [CST-001-04] Deal Coaching Clinic — Workshop Blueprint                   <-- Produced by @implement-workshop
+        ├── [CST-001-02] Mastering CPQ Judgment — QA Review Report                   <-- Produced by @qa-review
+        └── [CST-001-05] Mastering CPQ Judgment — Localization Pack (de-DE)          <-- Produced by @localize-pack
 ```
 
-> **Page Naming & Auto-Parent Rule:** Prefix every initiative parent page, spec, storyboard, QA report, and localization pack title with its **key in brackets**: the initiative key `[LND-XXX]` for initiative-level pages (e.g., `[LND-001] Learning Design Specification (LDS) — <Title>`), and the work item key `[LND-XXX-NN]` for storyboards, QA reports and localization packs (e.g., `[LND-001-02] Mastering CPQ Judgment — Rise 360 Storyboard`). Keys come from the SharePoint lists `L&D Initiatives` and `L&D Work Items`. Always search and resolve Confluence pages by their **exact key prefix**. At project kickoff, **`@init-project` in Agent 1** creates the initiative row (`LND-XXX`) and scaffolds the `[LND-XXX] <Initiative Name>` parent page under `02 — Training Initiatives` (cross-linking both). As a safety fallback, if an Agent ever publishes a child artifact when `[LND-XXX] <Initiative Name>` does not exist yet, the Agent creates that parent page first before publishing the child page.
+> **Page Naming & Auto-Parent Rule:** Prefix every initiative parent page, spec, storyboard, QA report, and localization pack title with its **key in brackets**: the initiative key `[CST-XXX]` for initiative-level pages (e.g., `[CST-001] Learning Design Specification (LDS) — <Title>`), and the work item key `[CST-XXX-NN]` for storyboards, QA reports and localization packs (e.g., `[CST-001-02] Mastering CPQ Judgment — Rise 360 Storyboard`). Keys come from the SharePoint lists `L&D Initiatives` and `L&D Work Items`. Always search and resolve Confluence pages by their **exact key prefix**. At project kickoff, **`@init-project` in Agent 1** creates the initiative row (`CST-XXX`) and scaffolds the `[CST-XXX] <Initiative Name>` parent page under `02 — Training Initiatives` (cross-linking both). As a safety fallback, if an Agent ever publishes a child artifact when `[CST-XXX] <Initiative Name>` does not exist yet, the Agent creates that parent page first before publishing the child page.
 
 ---
 
@@ -53,13 +53,13 @@ Copy the Markdown below into your root Confluence page titled **`00 — L&D Ecos
 | **Confluence Space** | `LND` | `<https://your-org.atlassian.net/wiki/spaces/LND>` |
 | **Initiatives Parent Page** | `02 — Training Initiatives` | Exact Title Lookup: `02 — Training Initiatives` (Optional Page ID: `<CONFLUENCE_PAGE_ID>`) |
 | **Global Glossary & DNT** | `Global Corporate Glossary & DNT Registry` | Exact Title Lookup: `Global Corporate Glossary & DNT Registry` (under `01 — Domain Glossaries & Decision Logs`) |
-| **Initiatives List** | `L&D Initiatives` | `<https://your-org.sharepoint.com/sites/LD-Production/Lists/LD%20Initiatives>` (one row per training, key `LND-XXX`) |
-| **Work Items List** | `L&D Work Items` | `<https://your-org.sharepoint.com/sites/LD-Production/Lists/LD%20Work%20Items>` (one row per deliverable / slice / translation, key `LND-XXX-NN`) |
-| **SharePoint Source Hub** | `L&D-Production` | `/Sites/LD-Production/Initiatives/[LND-XXX]/` *(or direct file upload/download in Langdock Chat)* |
+| **Initiatives List** | `L&D Initiatives` | `<https://your-org.sharepoint.com/sites/LD-Production/Lists/LD%20Initiatives>` (one row per training, key `CST-XXX`) |
+| **Work Items List** | `L&D Work Items` | `<https://your-org.sharepoint.com/sites/LD-Production/Lists/LD%20Work%20Items>` (one row per deliverable / slice / translation, key `CST-XXX-NN`) |
+| **SharePoint Source Hub** | `L&D-Production` | `/Sites/LD-Production/Initiatives/[CST-XXX]/` *(or direct file upload/download in Langdock Chat)* |
 
 ## 2. SharePoint Initiative Folder Convention
 
-For each new initiative row (`[LND-XXX]`), store binary and Office files in SharePoint under:
+For each new initiative row (`[CST-XXX]`), store binary and Office files in SharePoint under:
 - `/01-SME-Inputs/` — Raw SME slide decks, SOP PDFs, Teams SME interview transcripts (`.docx`/`.vtt`)
 - `/02-Authoring-Packs/` — Magic Import `.docx`/`.md` files & custom `.html` Code Blocks for Articulate Rise 360, standalone `.html` Interactive Job Aids, WalkMe CSVs, M365 Copilot `.pptx`/`.docx` source packs
 - `/03-Lead-Exports/` — Signed-off English Lead `.pptx`, `.docx`, `.html` Job Aids, SCORM packages, Synthesia MP4s, Rise XLIFF exports
@@ -87,7 +87,7 @@ For each new initiative row (`[LND-XXX]`), store binary and Office files in Shar
 | Modality | Tool Version / Tier | Agent Output Format (Handoff Contract) |
 | :--- | :--- | :--- |
 | **Interactive eLearning** | Articulate Rise 360 (Magic Import + AI Assistant + Native HTML `Code` Blocks) | Confluence Block Storyboard (with Appendix `.html`) + Magic-Import `.md`/`.docx` + Zero-CDN `.html` Code Blocks & Insertion Manifest + Rise AI Prompt Pack |
-| **Interactive / Printable Job Aid** | Standalone Zero-CDN HTML/CSS/JS + `@media print` (Modality `Job aid`) | Confluence Interactive Job Aid Blueprint (SME Logic + Appendix `.html`) + Downloadable `[LND-XXX-NN]-Job-Aid.html` |
+| **Interactive / Printable Job Aid** | Standalone Zero-CDN HTML/CSS/JS + `@media print` (Modality `Job aid`) | Confluence Interactive Job Aid Blueprint (SME Logic + Appendix `.html`) + Downloadable `[CST-XXX-NN]-Job-Aid.html` |
 | **AI Video** | Synthesia (Browser Studio, no API) | Confluence Scene Script Table (~135 WPM) + Synthesia AI Assistant & PPTX-Import Prompt Pack |
 | **Digital Adoption (DAP)** | WalkMe | Confluence Technical & UX Step Blueprint (URL/Screen rules, UI element hints, capped balloon copy, Goals) |
 | **Live / Virtual ILT** | Microsoft PowerPoint, Word & Teams (with M365 Copilot) | Confluence Run-of-Show + Facilitator/Participant Guides + Optional `.html` Case Board + M365 Copilot PPT/Word Prompt Pack |

@@ -16,7 +16,7 @@ When given a work item (`Modality` = `Synthesia`) or a `DEL-*` Synthesia compone
 
 ## 1. Pre-Scripting Context Load
 
-1. Read the **work item** (`[LND-XXX-NN]`), parent **Confluence LDS** (`[LND-XXX]`), and **Confluence Multilingual Glossary & DNT Registry** (paying special attention to **Section 3: Phonetics & Avatar Pronunciation Dictionary**!).
+1. Read the **work item** (`[CST-XXX-NN]`), parent **Confluence LDS** (`[CST-XXX]`), and **Confluence Multilingual Glossary & DNT Registry** (paying special attention to **Section 3: Phonetics & Avatar Pronunciation Dictionary**!).
 2. Confirm target duration (sweet spot: **90 seconds to 3 minutes**; hard cap: **4 minutes**).
 3. Check whether this video stands alone or embeds inside an **Articulate Rise 360** lesson so the opening hook and closing CTA bridge naturally into the surrounding lesson without redundant intros.
 
@@ -42,8 +42,8 @@ Consult `references/synthesia-studio-playbook.md` and enforce:
 
 ## 3. Dual Deliverable Output Contract
 
-### Deliverable A: Confluence Video Storyboard (`[LND-XXX-NN] <Title> — Synthesia Script`)
-- **Universal Storyboard Header Block (Top of Page):** Markdown table containing `Work Item` (`[LND-XXX-NN]`), `Parent LDS` (link to `[LND-XXX]`), `Deliverable ID & Modality` (`DEL-XX — Synthesia`), `Traces to Objectives` (`BO-*`), `Draft Status` (`In Authoring` | `Passed @qa-review` | `In SME Review` | `Lead Locked (en)`), `Domain Glossary & DNT` (link), `Authoring Execution Pack` (inline Studio prompt pack / `.docx` slide source), and `Live Built Asset / Review URL` (Synthesia Share link placeholder), plus Duration & Total Word Count (@ 135 WPM), Avatar Persona & Voice Style, and Aspect Ratio (`16:9`).
+### Deliverable A: Confluence Video Storyboard (`[CST-XXX-NN] <Title> — Synthesia Script`)
+- **Universal Storyboard Header Block (Top of Page):** Markdown table containing `Work Item` (`[CST-XXX-NN]`), `Parent LDS` (link to `[CST-XXX]`), `Deliverable ID & Modality` (`DEL-XX — Synthesia`), `Traces to Objectives` (`BO-*`), `Draft Status` (`In Authoring` | `Passed @qa-review` | `In SME Review` | `Lead Locked (en)`), `Domain Glossary & DNT` (link), `Authoring Execution Pack` (inline Studio prompt pack / `.docx` slide source), and `Live Built Asset / Review URL` (Synthesia Share link placeholder), plus Duration & Total Word Count (@ 135 WPM), Avatar Persona & Voice Style, and Aspect Ratio (`16:9`).
 - **Scene-by-Scene Production Table:**
   | Scene # & Est. Time | Layout & Avatar Framing | Spoken Narration Script (with `[pause]` cues) | Phonetic / Diction Notes | On-Screen Text Layer (≤35 chars) | Visual / Screen Capture / Animation Cue & Alt Context |
 - **Clean Closed-Caption / Transcript Block:** Phonetic-free display text so exported `.srt`/`.vtt` captions spell acronyms (`SOX 404`, `QBR`) properly rather than phonetically (`Socks four-oh-four`).
@@ -53,10 +53,10 @@ Provide **both** rapid build pathways (documented in `references/synthesia-studi
 1. **Pathway 1 — Native Synthesia Studio AI Scaffold + Scene Paste Sheet:**
    - Ready-to-paste prompt for Synthesia's **AI Video Assistant** (setting scene count, corporate template, layout rhythm, and tone), followed by clean **Scene 1..N Copy-Paste Script Blocks** (with phonetic spellings applied) ready to paste directly into Synthesia's script box per scene.
 2. **Pathway 2 — M365 Copilot PowerPoint → Synthesia `.pptx` Import Pack *(Best for Custom Corporate Layouts)*:**
-   - A downloadable `[LND-XXX-NN]-Synthesia-Slide-Source.docx` outline (generated in chat via File Creation) + M365 Copilot prompt so PowerPoint generates a clean `.pptx` where **every slide's Speaker Notes contain the exact Scene Narration**—when imported into Synthesia (`Import PowerPoint`), Synthesia automatically creates every scene and pre-fills every voiceover script in seconds!
+   - A downloadable `[CST-XXX-NN]-Synthesia-Slide-Source.docx` outline (generated in chat via File Creation) + M365 Copilot prompt so PowerPoint generates a clean `.pptx` where **every slide's Speaker Notes contain the exact Scene Narration**—when imported into Synthesia (`Import PowerPoint`), Synthesia automatically creates every scene and pre-fills every voiceover script in seconds!
 
 ---
 
 ## 4. Two-Step Commit Protocol
 
-Preview the complete Scene Table and Execution Pack in chat/Canvas first. Wait for explicit user confirmation before creating/updating `[LND-XXX-NN] <Title> — Synthesia Script` under **Confluence** `02 — Training Initiatives / [LND-XXX] <Initiative Name>` (creating the `[LND-XXX]` parent page first if missing) and updating the work item in `L&D Work Items` (`Storyboard (Confluence)` link, `Status` = `In Progress`). Instruct the ID to run `@qa-review` in **Agent 4** before sending to SMEs.
+Preview the complete Scene Table and Execution Pack in chat/Canvas first. Wait for explicit user confirmation before creating/updating `[CST-XXX-NN] <Title> — Synthesia Script` under **Confluence** `02 — Training Initiatives / [CST-XXX] <Initiative Name>` (creating the `[CST-XXX]` parent page first if missing) and updating the work item in `L&D Work Items` (`Storyboard (Confluence)` link, `Status` = `In Progress`). Instruct the ID to run `@qa-review` in **Agent 4** before sending to SMEs.

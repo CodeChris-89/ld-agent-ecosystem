@@ -4,7 +4,7 @@ Use Langdock for instructional design and M365 Copilot inside native **PowerPoin
 
 ---
 
-## 1. How to Structure `[LND-XXX-NN]-Slide-Outline-for-Copilot.docx`
+## 1. How to Structure `[CST-XXX-NN]-Slide-Outline-for-Copilot.docx`
 
 M365 Copilot’s **`Create presentation from [file]`** parses Word Heading styles directly into slide boundaries. Format the exported `.docx` file strictly with this hierarchy:
 
@@ -21,7 +21,7 @@ Include customized versions of these exact prompts in Deliverable B:
 
 ### A. M365 Copilot in PowerPoint (Open Corporate `.potx` Template First!)
 ```text
-Create a presentation from /[LND-XXX-NN]-Slide-Outline-for-Copilot.docx using the layouts in this template.
+Create a presentation from /[CST-XXX-NN]-Slide-Outline-for-Copilot.docx using the layouts in this template.
 Follow these strict formatting rules:
 1. Create exactly one slide per Heading 1 section in the source document.
 2. Keep on-slide text concise (maximum 3 short bullets or a clean 2-column/process layout per slide—never crowd slides with paragraphs).

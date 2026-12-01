@@ -15,7 +15,7 @@ The **Learning Design Specification (LDS)** in Confluence is the single contract
 ## 1. Pre-Flight Readiness Check
 
 Before drafting the LDS:
-1. Read Confluence `00 — L&D Ecosystem Config Index`, relevant `Domain Glossaries`, `LD-ADRs`, and any `[LND-XXX] SME Discovery & Gap Brief`.
+1. Read Confluence `00 — L&D Ecosystem Config Index`, relevant `Domain Glossaries`, `LD-ADRs`, and any `[CST-XXX] SME Discovery & Gap Brief`.
 2. **Refuse to Hallucinate Policy or Scope:** If critical prerequisites are missing (e.g., no observable behavioral objective, unknown audience, or unresolved modality conflicts), stop and ask 2–3 targeted clarifying questions—or mark explicit **`[OPEN BLOCKER — Owner: <Name>]`** callouts rather than inventing rules.
 
 ---
@@ -23,7 +23,7 @@ Before drafting the LDS:
 ## 2. Required LDS Structure
 
 Follow the exact schema in `references/lds-schema.md`:
-1. **Metadata Table:** Spec Status (`Draft` | `In Review` | `Approved`), Initiative Key (`[LND-XXX]`), Sponsor, Lead SME, ID, **Lead Language (`English (en)` — always fixed)**, **Project Target Languages** (`None — English Only` or per-project subset selected from `German`, `Dutch`, `Swedish`, `Polish`, `Czech`, `Romanian`, `Italian`), Launch Date, Glossary/ADR links, SharePoint Folder path.
+1. **Metadata Table:** Spec Status (`Draft` | `In Review` | `Approved`), Initiative Key (`[CST-XXX]`), Sponsor, Lead SME, ID, **Lead Language (`English (en)` — always fixed)**, **Project Target Languages** (`None — English Only` or per-project subset selected from `German`, `Dutch`, `Swedish`, `Polish`, `Czech`, `Romanian`, `Italian`), Launch Date, Glossary/ADR links, SharePoint Folder path.
 2. **Business Problem & Behavioral Outcome:** Change driver, target Kirkpatrick L4 KPI, and explicit **Non-Training Dependencies / Out of Scope**.
 3. **Audience Persona & Context:** Segments, headcount/regions, prior knowledge, device/time constraints.
 4. **Measurable Learning Objectives (`BO-1`, `BO-2`, ...):** Active Bloom's verb + condition + criterion, paired with the *Real-World Mistake Addressed* and *Verification Method*. (Zero "understand" or "know" verbs!)
@@ -39,5 +39,5 @@ Follow the exact schema in `references/lds-schema.md`:
 ## 3. Two-Step Commit Protocol (Confluence Write Gate)
 
 1. Draft the complete LDS in chat / Canvas first and highlight any new Glossary terms or `LD-ADR` records that should be saved alongside it.
-2. State the exact target Confluence parent page (`02 — Training Initiatives / [LND-XXX] <Initiative Name>`) and page title (`[LND-XXX] Learning Design Specification (LDS) — <Title>`). Note that if the `[LND-XXX] <Initiative Name>` parent page does not exist yet under `02 — Training Initiatives`, you will create that parent page first upon confirmation.
+2. State the exact target Confluence parent page (`02 — Training Initiatives / [CST-XXX] <Initiative Name>`) and page title (`[CST-XXX] Learning Design Specification (LDS) — <Title>`). Note that if the `[CST-XXX] <Initiative Name>` parent page does not exist yet under `02 — Training Initiatives`, you will create that parent page first upon confirmation.
 3. Wait for explicit confirmation (e.g., *"Publish LDS to Confluence"*) before calling Confluence create/update actions. Once published, return the live Confluence URL.

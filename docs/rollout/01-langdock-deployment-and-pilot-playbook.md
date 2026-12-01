@@ -33,7 +33,7 @@ Create Agents 1–4 using the exact specs in `agents/01-*.md` through `agents/04
 1. Paste Name, Description, and System Instructions.
 2. Attach each Agent's listed **Skills** in the `Skills` row (remember: workspace chat skills do *not* auto-carry into Agent chats unless explicitly attached on the Agent!).
 3. Attach Confluence `00 — L&D Ecosystem Config Index` and `01 — Domain Glossaries & Decision Logs` as **Knowledge Bases**.
-4. Toggle exact **Confluence** and **SharePoint** integration actions (SharePoint list actions to create, read and update list items on **Agent 1** for the initiative row `LND-XXX` and on **Agent 2** for work items; read and update only on **Agents 3 and 4**), plus built-in tools (`Canvas`, `Create & work with files`, `Search meetings`).
+4. Toggle exact **Confluence** and **SharePoint** integration actions (SharePoint list actions to create, read and update list items on **Agent 1** for the initiative row `CST-XXX` and on **Agent 2** for work items; read and update only on **Agents 3 and 4**), plus built-in tools (`Canvas`, `Create & work with files`, `Search meetings`).
 
 ---
 
@@ -42,7 +42,7 @@ Create Agents 1–4 using the exact specs in `agents/01-*.md` through `agents/04
 Do **not** roll out all 5 modalities across 10 projects on Day 1. Pick **one real upcoming blended initiative** (English Lead + 1–2 selected project languages from `{German, Dutch, Swedish, Polish, Czech, Romanian, Italian}`, e.g., *Rise 360 with 1–2 Signature HTML Code Blocks + Synthesia + Takeaway Interactive Job Aid in English Lead + `de-DE` & `pl-PL`*) and walk it end-to-end:
 
 ### Day-by-Day Flow on Your Pilot Module
-1. **Project Init & Discovery (`Agent 1`):** Drop raw stakeholder notes + SharePoint SME decks into Agent 1 → run `@init-project` to check Confluence and `L&D Initiatives` for overlapping training, create initiative row `LND-001`, and scaffold the cross-linked Confluence Initiative Hub under `02 — Training Initiatives` → continue straight into 2–3 rounds of `@grill-discovery` (confirming English Lead, selected project languages, Pedagogical Lesson Blueprints, and Signature Interaction opportunities) → export `@to-sme-questionnaire` for async SME validation → publish `[LND-001] Learning Design Spec` and Glossary/DNT rows to Confluence. *(Optional: test a quick interactive concept in Agent 3's Sandbox Prototype Mode in Canvas anytime!)*
+1. **Project Init & Discovery (`Agent 1`):** Drop raw stakeholder notes + SharePoint SME decks into Agent 1 → run `@init-project` to check Confluence and `L&D Initiatives` for overlapping training, create initiative row `CST-001`, and scaffold the cross-linked Confluence Initiative Hub under `02 — Training Initiatives` → continue straight into 2–3 rounds of `@grill-discovery` (confirming English Lead, selected project languages, Pedagogical Lesson Blueprints, and Signature Interaction opportunities) → export `@to-sme-questionnaire` for async SME validation → publish `[CST-001] Learning Design Spec` and Glossary/DNT rows to Confluence. *(Optional: test a quick interactive concept in Agent 3's Sandbox Prototype Mode in Canvas anytime!)*
 2. **Backlog (`Agent 2`):** Point Agent 2 at the approved Confluence LDS → inspect preview table → confirm `@to-work-items` creation (verifying every translation item is `Blocked` by its English Lead item).
 3. **Authoring (`Agent 3` — Fresh Chat per Work Item):**
    - Open a fresh chat in Agent 3 for `DEL-01` (Synthesia, Lead EN) → publish Confluence Script + paste into Synthesia Studio.

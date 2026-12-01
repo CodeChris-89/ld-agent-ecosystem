@@ -147,7 +147,7 @@ document.title = COPY.pageTitle;
 
 **Why this matters:**
 1. `@qa-review` audits that zero English sentences are hardcoded outside `COPY` and that `DNT` UI strings match the Confluence Glossary.
-2. `@localize-pack` translates **only** `COPY` (one target language per turn, preserving UTF-8 diacritics including Polish `ą/ę/ł/ś/ż`, Czech `č/ě/ř/ů/ž`, and Romanian comma-below `ș/ț`) and exports a ready-to-paste `[LND-XXX-NN]-[LOCALE]-<BlockID>.html` file with zero risk of breaking JavaScript logic.
+2. `@localize-pack` translates **only** `COPY` (one target language per turn, preserving UTF-8 diacritics including Polish `ą/ę/ł/ś/ż`, Czech `č/ě/ř/ů/ž`, and Romanian comma-below `ș/ț`) and exports a ready-to-paste `[CST-XXX-NN]-[LOCALE]-<BlockID>.html` file with zero risk of breaking JavaScript logic.
 
 ---
 

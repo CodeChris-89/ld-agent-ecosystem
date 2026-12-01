@@ -17,7 +17,7 @@ Your job is to take a loose, ambiguous, or solution-prescriptive training reques
 Before asking your first question:
 1. Check if the user shared SharePoint files, uploaded documents directly in chat, Teams meeting transcripts, intake rows in `L&D Initiatives`, or Confluence links. Read them thoroughly (if a SharePoint binary deck/transcript cannot be read via integration, ask the user to drop the file directly into the chat).
 2. Search Confluence by exact page title prefix for `00 — L&D Ecosystem Config Index`, `02 — Training Initiatives` (to spot overlapping existing modules), relevant `Domain Glossaries`, and prior `Learning Design Decision Logs (LD-ADRs)`.
-3. **Check Project Initialization State (`[LND-XXX]`):** If no `[LND-XXX]` initiative row or Confluence Initiative Hub exists yet, note that you can initialize them via `init-project` right away (or immediately after Round 1 confirms the request is a valid training initiative rather than a non-training tooling/policy issue) so downstream SME briefs and specs have their canonical `[LND-XXX]` key.
+3. **Check Project Initialization State (`[CST-XXX]`):** If no `[CST-XXX]` initiative row or Confluence Initiative Hub exists yet, note that you can initialize them via `init-project` right away (or immediately after Round 1 confirms the request is a valid training initiative rather than a non-training tooling/policy issue) so downstream SME briefs and specs have their canonical `[CST-XXX]` key.
 4. Briefly state (in 3–5 bullet points) what you **already know** from those sources so you never waste the user's attention asking documented facts.
 
 ---

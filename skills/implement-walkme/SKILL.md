@@ -16,7 +16,7 @@ WalkMe fails when Instructional Designers treat balloons like eLearning paragrap
 
 ## 1. Pre-Design Context Load
 
-1. Read the **work item** (`[LND-XXX-NN]`), parent **Confluence LDS** (`[LND-XXX]`), and **Confluence Multilingual Glossary & DNT Registry** (specifically checking whether the target web app UI is **localized per user locale** or **English-only DNT**!).
+1. Read the **work item** (`[CST-XXX-NN]`), parent **Confluence LDS** (`[CST-XXX]`), and **Confluence Multilingual Glossary & DNT Registry** (specifically checking whether the target web app UI is **localized per user locale** or **English-only DNT**!).
 2. Inspect any uploaded UI screenshots, SOPs, or process maps in SharePoint (`/01-SME-Inputs/`).
 3. If critical application states are unknown (e.g., modal popups, conditional fields by role, or URL pattern changes), list exact staging-verification questions at the top rather than guessing DOM behavior.
 
@@ -46,8 +46,8 @@ Consult `references/walkme-builder-blueprint-guide.md` and enforce:
 
 ## 3. Dual Deliverable Output Contract
 
-### Deliverable A: Confluence Blueprint (`[LND-XXX-NN] <Title> — WalkMe Blueprint`)
-1. **Universal Storyboard Header Block (Top of Page):** Markdown table with `Work Item` (`[LND-XXX-NN]`), `Parent LDS` (link to `[LND-XXX]`), `Deliverable ID & Modality` (`DEL-XX — WalkMe`), `Traces to Objectives` (`BO-*`), `Draft Status` (`In Authoring` | `Passed @qa-review` | `In SME Review` | `Lead Locked (en)`), `Domain Glossary & DNT` (link), `Authoring Execution Pack` (`[LND-XXX-NN]-WalkMe-MultiLang-Prep.csv`), and `Live Built Asset / Review URL` (WalkMe Flow Name / Staging URL).
+### Deliverable A: Confluence Blueprint (`[CST-XXX-NN] <Title> — WalkMe Blueprint`)
+1. **Universal Storyboard Header Block (Top of Page):** Markdown table with `Work Item` (`[CST-XXX-NN]`), `Parent LDS` (link to `[CST-XXX]`), `Deliverable ID & Modality` (`DEL-XX — WalkMe`), `Traces to Objectives` (`BO-*`), `Draft Status` (`In Authoring` | `Passed @qa-review` | `In SME Review` | `Lead Locked (en)`), `Domain Glossary & DNT` (link), `Authoring Execution Pack` (`[CST-XXX-NN]-WalkMe-MultiLang-Prep.csv`), and `Live Built Asset / Review URL` (WalkMe Flow Name / Staging URL).
 2. **Architecture & Segmentation Header:** Mechanism mix, Target App & Environment, User Segmentation Rule (role/profile/URL), Entry Trigger (WalkMe Menu / Launcher / Auto-Play condition & frequency cap).
 3. **Step-by-Step Smart Walk-Thru Table** (and/or **SmartTips Set Table**):
    `Step #` | `Screen / URL Condition` | `Target UI Element & Selector Hint` | `Balloon Position` | `Title (≤35c)` | `Body Microcopy (≤110c)` | `Advance Trigger` | `Start Point / Branch / Wait Rule`
@@ -55,10 +55,10 @@ Consult `references/walkme-builder-blueprint-guide.md` and enforce:
 
 ### Deliverable B: WalkMe Editor Build Sheet & Multi-Language Prep Table
 1. **WalkMe Editor Pre-Flight & QA Checklist** (Element Precision/jQuery notes, SPA dynamic wait rules, Z-index/modal checks, Resolution 1366×768 balloon overlap check).
-2. **Downloadable Multi-Language Text Export Prep Table (`[LND-XXX-NN]-WalkMe-MultiLang-Prep.csv` / `.xlsx` generated in Chat via File Creation tool):** Every user-visible string (`Text ID`, `Component`, `Lead en Copy`, `Char Count`, `Referenced UI Literal [DNT vs. Localized]`) ready for `@localize-pack` once `Lead Locked` (the ID downloads this file from chat and saves it to SharePoint `/02-Authoring-Packs/`).
+2. **Downloadable Multi-Language Text Export Prep Table (`[CST-XXX-NN]-WalkMe-MultiLang-Prep.csv` / `.xlsx` generated in Chat via File Creation tool):** Every user-visible string (`Text ID`, `Component`, `Lead en Copy`, `Char Count`, `Referenced UI Literal [DNT vs. Localized]`) ready for `@localize-pack` once `Lead Locked` (the ID downloads this file from chat and saves it to SharePoint `/02-Authoring-Packs/`).
 
 ---
 
 ## 4. Two-Step Commit Protocol
 
-Preview the Confluence Blueprint and Multi-Language Prep Table in chat/Canvas first. Confirm with the user before writing `[LND-XXX-NN] <Title> — WalkMe Blueprint` to **Confluence** under `02 — Training Initiatives / [LND-XXX] <Initiative Name>` (creating the `[LND-XXX]` parent page first if missing), exporting the `.csv` in chat, and updating the work item in `L&D Work Items` (`Storyboard (Confluence)` link, `Status` = `In Progress`). Instruct the ID to run `@qa-review` in **Agent 4** before SME review.
+Preview the Confluence Blueprint and Multi-Language Prep Table in chat/Canvas first. Confirm with the user before writing `[CST-XXX-NN] <Title> — WalkMe Blueprint` to **Confluence** under `02 — Training Initiatives / [CST-XXX] <Initiative Name>` (creating the `[CST-XXX]` parent page first if missing), exporting the `.csv` in chat, and updating the work item in `L&D Work Items` (`Storyboard (Confluence)` link, `Status` = `In Progress`). Instruct the ID to run `@qa-review` in **Agent 4** before SME review.
