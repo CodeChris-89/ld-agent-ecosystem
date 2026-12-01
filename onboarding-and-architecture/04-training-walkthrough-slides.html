@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="claude:viewport-fit-sides" content="cover" />
+  <title>Training Walkthrough</title>
+  <meta name="description" content="A step-by-step, animated walkthrough of one training from intake to completion: who does what, which assistant and skill to use, and what changes in the SharePoint lists at each step." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* VOICE work: a briefing deck for instructional designers using the kit
+       IDEA one real training (CST-007) walked through the process, with the SharePoint lists as the live ledger
+       PICTURE the two lists on every step, changed cells animating from old value to new
+       COLOUR house style of the overview deck: warm paper ground, teal lead, clay for blockers, amber for work in progress
+       TYPE Plus Jakarta Sans throughout, as in the overview deck
+       LAYOUT laptop: rail of phases on top, step text left, lists right; phone: text, then lists, then nav */
+    :root {
+      --bg-canvas: hsl(40, 27%, 95%);
+      --bg-stage: hsl(42, 33%, 98.5%);
+      --bg-card: #ffffff;
+      --bg-recessed: hsl(38, 20%, 91%);
+      --ink: hsl(198, 28%, 12%);
+      --ink-mid: hsl(198, 14%, 33%);
+      --ink-muted: hsl(198, 10%, 42%);
+      --border: hsl(37, 18%, 83%);
+      --border-strong: hsl(36, 16%, 70%);
+      --teal: hsl(168, 63%, 25%);
+      --teal-soft: hsl(168, 42%, 92%);
+      --slate: hsl(205, 45%, 30%);
+      --slate-soft: hsl(205, 44%, 92%);
+      --clay: hsl(17, 62%, 40%);
+      --clay-soft: hsl(17, 58%, 93%);
+      --amber: hsl(36, 78%, 30%);
+      --amber-soft: hsl(36, 68%, 90%);
+      --flash: hsl(48, 95%, 80%);
+      --on-accent: #ffffff;
+      --shadow-stage: 0 20px 50px hsla(198, 28%, 12%, 0.09), 0 2px 8px hsla(198, 28%, 12%, 0.04);
+      --shadow-card: 0 6px 18px hsla(198, 28%, 12%, 0.06), 0 1px 3px hsla(198, 28%, 12%, 0.04);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-canvas: hsl(200, 22%, 8%); --bg-stage: hsl(200, 19%, 11.5%); --bg-card: hsl(200, 18%, 15%); --bg-recessed: hsl(200, 20%, 9.5%);
+        --ink: hsl(195, 22%, 94%); --ink-mid: hsl(197, 14%, 74%); --ink-muted: hsl(198, 11%, 62%);
+        --border: hsl(200, 16%, 21%); --border-strong: hsl(200, 15%, 32%);
+        --teal: hsl(166, 54%, 52%); --teal-soft: hsla(166, 54%, 52%, 0.15);
+        --slate: hsl(204, 62%, 66%); --slate-soft: hsla(204, 62%, 66%, 0.15);
+        --clay: hsl(17, 74%, 64%); --clay-soft: hsla(17, 74%, 64%, 0.15);
+        --amber: hsl(38, 82%, 60%); --amber-soft: hsla(38, 82%, 60%, 0.16);
+        --flash: hsla(48, 90%, 55%, 0.35); --on-accent: hsl(200, 22%, 8%);
+        --shadow-stage: 0 24px 56px hsla(0, 0%, 0%, 0.48); --shadow-card: 0 8px 22px hsla(0, 0%, 0%, 0.34);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg-canvas: hsl(200, 22%, 8%); --bg-stage: hsl(200, 19%, 11.5%); --bg-card: hsl(200, 18%, 15%); --bg-recessed: hsl(200, 20%, 9.5%);
+      --ink: hsl(195, 22%, 94%); --ink-mid: hsl(197, 14%, 74%); --ink-muted: hsl(198, 11%, 62%);
+      --border: hsl(200, 16%, 21%); --border-strong: hsl(200, 15%, 32%);
+      --teal: hsl(166, 54%, 52%); --teal-soft: hsla(166, 54%, 52%, 0.15);
+      --slate: hsl(204, 62%, 66%); --slate-soft: hsla(204, 62%, 66%, 0.15);
+      --clay: hsl(17, 74%, 64%); --clay-soft: hsla(17, 74%, 64%, 0.15);
+      --amber: hsl(38, 82%, 60%); --amber-soft: hsla(38, 82%, 60%, 0.16);
+      --flash: hsla(48, 90%, 55%, 0.35); --on-accent: hsl(200, 22%, 8%);
+      --shadow-stage: 0 24px 56px hsla(0, 0%, 0%, 0.48); --shadow-card: 0 8px 22px hsla(0, 0%, 0%, 0.34);
+    }
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg-canvas); color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding-block: 20px; padding-left: max(2vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(2vw, 16px, env(safe-area-inset-right, 0px));
+      -webkit-font-smoothing: antialiased; overflow-x: clip;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .ico { width: 18px; height: 18px; display: inline-block; flex-shrink: 0; }
+    .ico svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .top h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 9px; }
+    .brand { width: 28px; height: 28px; border-radius: 8px; background: var(--teal-soft); color: var(--teal); display: grid; place-items: center; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ui-btn { font: inherit; font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .ui-btn:hover { border-color: var(--border-strong); }
+    .ui-btn[aria-pressed="true"] { background: var(--teal); color: var(--on-accent); border-color: var(--teal); }
+
+    .deck { background: var(--bg-stage); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-stage); overflow: hidden; }
+
+    /* Phase rail */
+    .rail { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; padding: 14px 18px 12px; border-bottom: 1px solid var(--border); }
+    .phase { font: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; color: var(--ink-muted); }
+    .phase .bar { display: block; height: 6px; border-radius: 99px; background: var(--bg-recessed); margin-bottom: 6px; transition: background 0.3s; }
+    .phase .nm { font-size: 12.5px; font-weight: 700; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .phase.past .bar { background: color-mix(in srgb, var(--teal) 45%, var(--bg-recessed)); }
+    .phase.now .bar { background: var(--teal); }
+    .phase.now .nm { color: var(--teal); font-weight: 800; }
+
+    .stage { padding: 24px 26px 20px; min-height: 560px; }
+    .slide { display: none; }
+    .slide.active { display: block; }
+    .rise { animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* Step layout */
+    .step { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 24px; align-items: start; }
+    .kicker { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 800; color: var(--teal); background: var(--teal-soft); padding: 4px 11px; border-radius: 999px; }
+    .kicker.clay { color: var(--clay); background: var(--clay-soft); }
+    .st-title { margin: 10px 0 8px; font-size: clamp(24px, 2.8vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; }
+    .st-sub { margin: 0 0 14px; font-size: 16px; line-height: 1.5; color: var(--ink-mid); font-weight: 500; }
+    .cast { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border); }
+    .chip .ico { width: 15px; height: 15px; }
+    .chip.person { color: var(--slate); }
+    .chip.agent { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 40%, var(--border)); background: var(--teal-soft); }
+    .chip.skill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--ink); background: var(--bg-recessed); border-color: transparent; }
+    .lbl { font-size: 13px; font-weight: 800; color: var(--ink-muted); margin: 14px 0 6px; display: block; }
+    .prompt { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--teal); border-radius: 10px; padding: 10px 13px; font-size: 14px; line-height: 1.5; font-weight: 600; box-shadow: var(--shadow-card); }
+    .does { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+    .does li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; font-size: 14.5px; line-height: 1.45; }
+    .does li .ico { color: var(--teal); margin-top: 1px; }
+    .tip { margin-top: 14px; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.45; font-weight: 600; background: var(--amber-soft); color: var(--ink); border-radius: 10px; padding: 10px 12px; }
+    .tip .ico { color: var(--amber); }
+    .tip.gate { background: var(--clay-soft); }
+    .tip.gate .ico { color: var(--clay); }
+
+    /* Ledger (the two lists) */
+    .ledger { display: grid; gap: 12px; }
+    .ledger-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .ledger-head b { font-size: 14px; font-weight: 800; }
+    .by { font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+    .by em { font-style: normal; color: var(--ink); }
+    .list { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; }
+    .list-name { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--bg-recessed); }
+    .list-name .ico { width: 15px; height: 15px; color: var(--slate); }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th { text-align: left; font-weight: 700; color: var(--ink-muted); padding: 7px 7px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 7px 7px; border-bottom: 1px solid var(--border); vertical-align: middle; white-space: nowrap; transition: background 0.4s; }
+    tr:last-child td { border-bottom: 0; }
+    td.key { font-weight: 800; font-variant-numeric: tabular-nums; }
+    td.ttl { white-space: normal; min-width: 128px; font-weight: 600; }
+    td.ttl small { display: block; color: var(--ink-muted); font-weight: 600; font-size: 12px; }
+    td.c { text-align: center; }
+    .empty-row td { color: var(--ink-muted); font-style: italic; text-align: center; padding: 14px; white-space: normal; }
+    .pill { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+    .s-todo { background: var(--bg-recessed); color: var(--ink-mid); }
+    .s-refined { background: var(--slate-soft); color: var(--slate); }
+    .s-prog { background: var(--amber-soft); color: var(--amber); }
+    .s-review { background: color-mix(in srgb, var(--slate) 22%, transparent); color: var(--slate); }
+    .s-blocked { background: var(--clay-soft); color: var(--clay); }
+    .s-done { background: var(--teal); color: var(--on-accent); }
+    .yes { color: var(--teal); font-weight: 800; }
+    .no { color: var(--border-strong); }
+    .lnk { color: var(--slate); font-weight: 700; }
+    td.chg { background: var(--flash); }
+    td.chg.settled { background: color-mix(in srgb, var(--flash) 45%, transparent); }
+    tr.new td { animation: rowin 0.5s ease both; }
+    @keyframes rowin { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+    .pop { display: inline-block; animation: pop 0.35s ease both; }
+    @keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+    .was { font-size: 11.5px; color: var(--ink-muted); text-decoration: line-through; margin-right: 4px; }
+
+    .docs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .doc { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; padding: 5px 9px; border-radius: 8px; background: var(--bg-card); border: 1px dashed var(--border-strong); }
+    .doc .ico { width: 15px; height: 15px; color: var(--slate); }
+    .doc.sp .ico { color: var(--amber); }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .sw { width: 12px; height: 12px; border-radius: 3px; background: var(--flash); display: inline-block; }
+
+    /* Title and summary slides */
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+    .big { font-size: clamp(30px, 4.2vw, 50px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; margin: 12px 0; }
+    .lede { font-size: 17px; line-height: 1.55; color: var(--ink-mid); font-weight: 500; margin: 0 0 16px; }
+    .example { background: var(--bg-card); border: 1.5px solid var(--teal); border-radius: 14px; padding: 16px; box-shadow: var(--shadow-card); }
+    .example h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .ex-line { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 8px 0; border-top: 1px dashed var(--border); }
+    .ex-line span:first-child { color: var(--ink-muted); font-weight: 600; white-space: nowrap; }
+    .ex-line span:last-child { font-weight: 700; text-align: right; }
+    .slices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .slc { background: var(--teal-soft); color: var(--teal); border-radius: 8px; padding: 8px; font-size: 13px; font-weight: 800; line-height: 1.3; }
+    .slc small { display: block; font-weight: 600; color: var(--ink-mid); }
+    .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .role { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 9px; align-items: start; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .role .tile { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal); }
+    .role .tile.p { background: var(--slate-soft); color: var(--slate); }
+    .role b { display: block; font-size: 14px; }
+    .role span { font-size: 13px; color: var(--ink-muted); line-height: 1.4; display: block; }
+
+    .sum { width: 100%; }
+    .sum td, .sum th { white-space: normal; font-size: 13.5px; vertical-align: top; padding: 8px; }
+    .sum td:first-child { font-weight: 800; white-space: nowrap; }
+    .sum code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: var(--bg-recessed); padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+
+    /* Nav */
+    .nav { display: flex; align-items: center; gap: 12px; padding: 12px 20px 14px; border-top: 1px solid var(--border); }
+    .nav-btn { font: inherit; font-size: 14px; font-weight: 800; padding: 9px 15px; border-radius: 8px; cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+    .nav-btn.primary { background: var(--ink); color: var(--bg-stage); border-color: var(--ink); }
+    .nav-btn:disabled { opacity: 0.35; cursor: default; }
+    .counter { flex: 1; text-align: center; font-size: 13px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+    @media (max-width: 900px) {
+      .step, .intro { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .stage { padding: 18px 16px; min-height: 0; }
+      .rail { grid-template-columns: repeat(9, minmax(0, 1fr)); padding: 12px 14px 10px; }
+      .phase .nm { display: none; }
+      .phase.now .nm { display: block; overflow: visible; }
+    }
+    @media (max-width: 520px) {
+      .roles, .slices { grid-template-columns: minmax(0, 1fr); }
+      .nav-btn .label { display: none; }
+      .nav { padding: 10px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rise, tr.new td, .pop { animation: none !important; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top, .nav, .rail { display: none; }
+      .deck { border: 0; box-shadow: none; }
+      .slide { display: block !important; break-after: page; padding: 10mm 0; }
+      .rise { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><span class="brand" aria-hidden="true"><i class="ico" data-icon="route"></i></span>One training, intake to completion</h1>
+    <div class="btns">
+      <button id="play" class="ui-btn" type="button" aria-pressed="false"><i class="ico" data-icon="play"></i><span>Autoplay</span></button>
+      <button id="replay" class="ui-btn" type="button"><i class="ico" data-icon="refresh"></i>Replay step</button>
+      <button id="theme" class="ui-btn" type="button" aria-label="Toggle colour theme">Dark</button>
+    </div>
+  </header>
+
+  <main class="deck" aria-roledescription="slideshow" aria-label="One training, intake to completion">
+    <nav class="rail" id="rail" aria-label="Phases"></nav>
+    <div class="stage" id="stage">
+
+      <!-- Intro -->
+      <section class="slide" data-phase="0" aria-label="Introduction">
+        <div class="intro">
+          <div>
+            <span class="kicker rise">Briefing for instructional designers</span>
+            <h2 class="big rise" style="--i:1">Take one training from request to live, step by step</h2>
+            <p class="lede rise" style="--i:2">Follow a sample training through the whole process. Each step shows who acts, which assistant and skill to open, what to type, and exactly what changes in the two SharePoint lists.</p>
+            <div class="roles rise" style="--i:3">
+              <div class="role"><span class="tile p"><i class="ico" data-icon="user"></i></span><div><b>You</b><span>Instructional designer. You lead, approve every write, and build in the authoring tool.</span></div></div>
+              <div class="role"><span class="tile p"><i class="ico" data-icon="users"></i></span><div><b>Sponsor, Lead SME, native reviewer</b><span>Approve the spec, check facts, check translations.</span></div></div>
+              <div class="role"><span class="tile"><i class="ico" data-icon="chat"></i></span><div><b>Agent 1 · Strategist</b><span>Intake, discovery, SME questions, spec.</span></div></div>
+              <div class="role"><span class="tile"><i class="ico" data-icon="list"></i></span><div><b>Agent 2 · Delivery lead</b><span>Work items, dependencies, status and handoffs.</span></div></div>
+              <div class="role"><span class="tile"><i class="ico" data-icon="pencil"></i></span><div><b>Agent 3 · Content studio</b><span>Storyboards and build packs, one item per chat.</span></div></div>
+              <div class="role"><span class="tile"><i class="ico" data-icon="shield"></i></span><div><b>Agent 4 · QA & localization</b><span>Fresh-eyes review, translation, retro.</span></div></div>
+            </div>
+          </div>
+          <div class="example rise" style="--i:2">
+            <span class="kicker">Sample training</span>
+            <h3 style="margin-top:10px">CST-007 · Refund process for support staff</h3>
+            <div class="ex-line"><span>Request</span><span>"New support staff keep getting refunds wrong."</span></div>
+            <div class="ex-line"><span>Format</span><span>A Learning Path of 3 short Rise e-learnings</span></div>
+            <div class="ex-line"><span>Languages</span><span>English lead, then German and Polish</span></div>
+            <div class="ex-line"><span>Tracked in</span><span>L&amp;D Initiatives, L&amp;D Work Items</span></div>
+            <div class="slices">
+              <div class="slc">1 · Check eligibility<small>10 min</small></div>
+              <div class="slc">2 · Issue a refund<small>15 min</small></div>
+              <div class="slc">3 · Handle exceptions<small>12 min</small></div>
+            </div>
+            <p class="lede" style="font-size:14px;margin:12px 0 0">Every write the assistants make is previewed in chat first and only saved when you confirm.</p>
+          </div>
+        </div>
+      </section>
+      <!-- Step slides are generated from STEPS below -->
+    </div>
+    <div class="nav">
+      <button id="prev" class="nav-btn" type="button" aria-label="Previous step"><i class="ico" data-icon="left"></i><span class="label">Back</span></button>
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <button id="next" class="nav-btn primary" type="button" aria-label="Next step"><span class="label">Next</span><i class="ico" data-icon="arrow"></i></button>
+    </div>
+  </main>
+</div>
+
+<script>
+{
+  const ICONS = {
+    route: '<circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>',
+    play: '<path d="M6 4l14 8-14 8z"/>',
+    pause: '<path d="M7 4v16M17 4v16"/>',
+    refresh: '<path d="M21 4v6h-6"/><path d="M3 20v-6h6"/><path d="M5 9a8 8 0 0 1 13.5-3L21 10M3 14l2.5 4A8 8 0 0 0 19 15"/>',
+    arrow: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+    left: '<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    list: '<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+    pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+    check: '<path d="M20 6L9 17l-5-5"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+    folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+    bulb: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
+  };
+  const icon = n => '<i class="ico" data-icon="' + n + '"></i>';
+  const paint = root => root.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[el.dataset.icon] + '</svg>'; });
+
+  const PHASES = ['Intake', 'Discovery', 'Spec', 'Slices', 'Build', 'QA & review', 'Lead lock', 'Translate', 'Go live'];
+  const AG = { a1: 'Agent 1 · Strategist', a2: 'Agent 2 · Delivery lead', a3: 'Agent 3 · Content studio', a4: 'Agent 4 · QA & localization' };
+
+  // Each op: ini (initiative row) or item (work item row). Array values play in sequence.
+  const STEPS = [
+    { phase: 0, title: 'Register the request', sub: 'A sponsor asks for training. You log it once, so nobody starts a duplicate and every later page carries the same key.',
+      people: ['You', 'Sponsor'], agent: 'a1', skills: ['@init-project'],
+      prompt: 'Initialize a new training project (@init-project) from this stakeholder request: "New support staff keep getting refunds wrong."',
+      does: ['Searches Confluence and L&D Initiatives for overlapping trainings', 'Takes the next free key, CST-007, and previews the row and hub page', 'After you reply "initialize project", creates both and links them'],
+      docs: [['file', '[CST-007] Refund process (Initiative Hub)'], ['folder', 'SharePoint folder /Initiatives/CST-007/', 'sp']],
+      tip: ['bulb', 'If discovery starts in the same chat, the row is created as In Progress straight away.'],
+      by: 'Agent 1, after you confirm',
+      ops: [{ ini: { key: 'CST-007', title: 'Refund process', status: 'To Do', langs: 'en', sme: false, hub: true, spec: false } }] },
+
+    { phase: 1, title: 'Grill the request', sub: 'Before anything is designed, the assistant challenges the ask: who it is for, what they must do afterwards, and whether training is even the fix.',
+      people: ['You', 'Sponsor'], agent: 'a1', skills: ['@grill-discovery', '@pedagogy-and-brand-voice'],
+      prompt: 'Grill me on initiative CST-007. Read the refund SOP and the Teams transcript in /01-SME-Inputs/ first.',
+      does: ['Reads the source files you point to', 'Asks one question at a time about audience, job tasks, success measures and format', 'Lists the gaps only the subject expert can answer'],
+      docs: [['folder', '/01-SME-Inputs/ (SOP, transcript)', 'sp']],
+      tip: ['bulb', 'Answer in your own words. Short answers are fine; the assistant keeps asking until the gaps are clear.'],
+      by: 'Agent 1, after you confirm',
+      ops: [{ ini: { status: 'In Progress', sme: true } }] },
+
+    { phase: 1, title: 'Close the expert gaps', sub: 'The open questions go to the Lead SME as one short, async brief instead of a long meeting.',
+      people: ['You', 'Lead SME'], agent: 'a1', skills: ['@to-sme-questionnaire'],
+      prompt: 'Generate a 15-minute async SME Discovery & Gap Brief (@to-sme-questionnaire) for [CST-007] from our open discovery gaps.',
+      does: ['Turns the gaps into a 15-minute questionnaire for the SME', 'Publishes it under the initiative hub', 'When the answers are back, you clear Needs SME input'],
+      docs: [['file', '[CST-007] SME Discovery & Gap Brief']],
+      tip: ['bulb', 'While Needs SME input is Yes, the initiative shows up in the weekly status report as waiting on the SME.'],
+      by: 'You, once the SME has answered',
+      ops: [{ ini: { sme: false } }] },
+
+    { phase: 2, title: 'Write and send the spec', sub: 'The Learning Design Spec says what "done" means: audience, objectives, format, languages, and how the training is cut into learner-sized chunks.',
+      people: ['You', 'Sponsor', 'Lead SME'], agent: 'a1', skills: ['@to-learning-spec', '@domain-glossary-adr'],
+      prompt: 'Turn our settled discovery decisions into a Confluence Learning Design Spec (LDS) for [CST-007] and extract new Glossary/DNT rules.',
+      does: ['Drafts the LDS: 3 learner tasks, each a Rise e-learning of 15 min or less, grouped as path-01', 'Records target languages German and Polish', 'Adds refund terms to the Glossary and Do-Not-Translate list', 'You send the spec to the Sponsor and Lead SME'],
+      docs: [['file', '[CST-007] Learning Design Spec (In Review)'], ['file', 'Glossary & DNT Registry (updated)']],
+      tip: ['bulb', 'Large trainings are split here: one learner task per e-learning, max 15 minutes (hard cap 20), with a natural break at the end.'],
+      by: 'You, when the spec goes out',
+      ops: [{ ini: { status: 'In Review', spec: true, langs: 'en, de-DE, pl-PL' } }] },
+
+    { phase: 3, title: 'Cut the spec into work items', sub: 'Once the Sponsor and SME approve the spec, it becomes one work item per learner task, plus one translation item for the whole path.',
+      people: ['You', 'Sponsor', 'Lead SME'], agent: 'a2', skills: ['@to-work-items'],
+      prompt: 'Read the approved Confluence LDS for [CST-007] and preview the Lead EN work items, the selected project translation items, and the dependency breakdown.',
+      does: ['Previews a table of the items and their dependencies', 'Creates the 3 English items as Refined, each with a self-contained brief', 'Creates the translation item as Blocked by all 3 English items', 'Moves the initiative to In Progress (build)'],
+      docs: [['file', 'LDS Spec Status: Approved']],
+      tip: ['lock', 'Gate: no work items until the spec is approved. Translation can only start after English is signed off.', 'gate'],
+      by: 'Agent 2, after you confirm',
+      ops: [
+        { item: '01', add: { title: 'Check eligibility', sub: 'Lead EN · Rise · path-01 #1 · 10 min', status: 'Refined', qa: false, lock: false, live: false, blocked: '' } },
+        { item: '02', add: { title: 'Issue a refund', sub: 'Lead EN · Rise · path-01 #2 · 15 min', status: 'Refined', qa: false, lock: false, live: false, blocked: '' } },
+        { item: '03', add: { title: 'Handle exceptions', sub: 'Lead EN · Rise · path-01 #3 · 12 min', status: 'Refined', qa: false, lock: false, live: false, blocked: '' } },
+        { item: '04', add: { title: 'Path translation (de-DE, pl-PL)', sub: 'Translation · PATH-01', status: 'Blocked', qa: false, lock: false, live: false, blocked: '01, 02, 03' } },
+        { ini: { status: 'In Progress' } }] },
+
+    { phase: 4, title: 'Draft slice 1 in the studio', sub: 'Open a fresh chat for one work item. The assistant reads the brief and the spec, prototypes the key interaction, then writes the storyboard and build pack.',
+      people: ['You'], agent: 'a3', skills: ['@implement-rise', '@interactive-code-and-visuals'],
+      prompt: 'Pick up work item [CST-007-01] (Articulate Rise 360): start Pass 1 in Canvas by proposing Lesson Blueprints and prototyping 1–2 Signature HTML Code Blocks.',
+      does: ['Pass 1: lesson blueprints and a playable prototype in Canvas', 'Pass 2: the storyboard in Confluence and the Rise Magic Import pack', 'Saves the pack to /02-Authoring-Packs/ and sets the storyboard link'],
+      docs: [['file', '[CST-007-01] Check eligibility — Rise 360 Storyboard'], ['folder', '/02-Authoring-Packs/ (Magic Import .docx, Code Blocks)', 'sp']],
+      tip: ['bulb', 'Pausing halfway? Ask for a handoff (@ld-status-and-handoff) and the next chat or colleague picks up from the item key alone.'],
+      by: 'Agent 3, after you confirm',
+      ops: [{ item: '01', set: { status: 'In Progress', story: true } }] },
+
+    { phase: 5, title: 'Check it with fresh eyes', sub: 'A different assistant, in a new chat, reviews the storyboard against the spec, the glossary, accessibility and translation readiness.',
+      people: ['You'], agent: 'a4', skills: ['@qa-review'],
+      prompt: 'Run a fresh-context @qa-review on Confluence Storyboard [CST-007-01] against its parent LDS [CST-007] and Glossary.',
+      does: ['Returns a verdict with Blockers and concrete rewrites', 'If there are Blockers, you apply the rewrites back in Agent 3 and run QA again', 'Zero Blockers: sets QA passed and moves the item to In Review'],
+      docs: [['file', 'Storyboard status: Passed @qa-review']],
+      tip: ['lock', 'Gate: fix Blockers before you build in Rise or show anything to the SME.', 'gate'],
+      by: 'Agent 4, after you confirm',
+      ops: [{ item: '01', set: { qa: true, status: 'In Review' } }] },
+
+    { phase: 5, title: 'Build in Rise and get SME sign-off', sub: 'Now you build the real course from the pack, and the Lead SME reviews a small, finished piece instead of a whole course.',
+      people: ['You', 'Lead SME'], agent: null, skills: [],
+      prompt: 'No assistant needed: import the Magic Import .docx into Rise, paste the Code Blocks, and share the Review 360 link with the SME.',
+      does: ['You add the Review 360 link to the item (Asset link column)', 'The SME reviews facts and practice activities', 'If the SME has an open question, the item goes to Blocked with Needs SME input = Yes, then back to In Review once answered'],
+      docs: [['file', 'Review 360 link on the item']],
+      tip: ['bulb', 'Write what an item waits on in Handoff notes, so the Blocked view on the board explains itself.'],
+      by: 'You',
+      ops: [{ item: '01', set: { status: ['Blocked', 'In Review'], asset: true } }] },
+
+    { phase: 6, title: 'Lock the English version', sub: 'SME sign-off is the hard gate. Locking means the English is final, so translations start from content that will not change.',
+      people: ['You', 'Lead SME'], agent: null, skills: [],
+      prompt: 'No assistant needed: export the signed-off course to /03-Lead-Exports/, then set Status = Done and Lead locked = Yes.',
+      does: ['Done + Lead locked = Yes means "English signed off"', 'The translation item stays Blocked until all three English items are locked'],
+      docs: [['folder', '/03-Lead-Exports/ (SCORM, XLIFF)', 'sp']],
+      tip: ['lock', 'Gate: there is no "Lead Locked" status. It is Status = Done plus the Lead locked column = Yes.', 'gate'],
+      by: 'You',
+      ops: [{ item: '01', set: { status: 'Done', lock: true } }] },
+
+    { phase: 6, title: 'Repeat for slices 2 and 3', sub: 'Each slice runs the same loop: draft in Agent 3, QA in Agent 4, build, SME sign-off, lock. Slices of one path can run in parallel.',
+      people: ['You', 'Lead SME'], agent: 'a2', skills: ['@ld-status-and-handoff'],
+      prompt: 'Generate a weekly stakeholder status update for initiative CST-007 based on the live SharePoint lists and Confluence progress.',
+      does: ['Slices 2 and 3 move Refined → In Progress → In Review → Done + Lead locked', 'Agent 2 reports progress and blockers from the lists, never from memory', 'Handoff notes keep each item resumable by anyone'],
+      docs: [['file', '[CST-007-02] and [CST-007-03] Rise 360 Storyboards']],
+      tip: ['bulb', 'Only set Blocked by between slices when a later slice reuses something from an earlier one.'],
+      by: 'Agents 3 and 4, and you',
+      ops: [
+        { item: '02', set: { status: ['In Progress', 'In Review', 'Done'], story: true, qa: true, asset: true, lock: true } },
+        { item: '03', set: { status: ['In Progress', 'In Review', 'Done'], story: true, qa: true, asset: true, lock: true } }] },
+
+    { phase: 7, title: 'Translation unblocks itself', sub: 'With all three English items locked, the translation item is ready to start.',
+      people: ['You'], agent: 'a2', skills: ['@ld-status-and-handoff'],
+      prompt: 'Audit all open work items of initiative CST-007 for blocked dependencies, translation items ready to unblock, or missing Lead-Lock gates.',
+      does: ['With the optional Power Automate flow: it moves the item to To Do and pings the assignee in Teams', 'Without the flow: Agent 2 spots it and offers to move it'],
+      docs: [],
+      tip: ['bulb', 'The flow uses only standard connectors (SharePoint, Teams), so no premium licence is needed.'],
+      by: 'Power Automate flow, or Agent 2 after you confirm',
+      ops: [{ item: '04', set: { status: 'To Do' } }] },
+
+    { phase: 7, title: 'Translate, one language at a time', sub: 'The localization assistant works from the locked English, the glossary and the Do-Not-Translate rules. A native speaker checks each language.',
+      people: ['You', 'Native reviewer'], agent: 'a4', skills: ['@localize-pack'],
+      prompt: 'English Lead items [CST-007-01..03] are Lead Locked. Generate the @localize-pack for de-DE following our Glossary & DNT Registry. (Then repeat for pl-PL.)',
+      does: ['Checks the Lead Lock gate first and stops if English is not locked', 'Produces the Rise XLIFF translation and translated Code Blocks per language', 'Native reviewers check; then the item is Done'],
+      docs: [['file', 'Localization Pack (de-DE), (pl-PL)'], ['folder', '/04-Localized-Packages/', 'sp']],
+      tip: ['bulb', 'One language per turn keeps long outputs from being cut off.'],
+      by: 'Agent 4, then you after the native check',
+      ops: [{ item: '04', set: { status: ['In Progress', 'In Review', 'Done'] } }] },
+
+    { phase: 8, title: 'Go live and close', sub: 'Publish the path in every language, mark each item live, close the initiative, and feed what you learned back into the kit.',
+      people: ['You'], agent: 'a4', skills: ['@retro-improve-ecosystem'],
+      prompt: 'Run @retro-improve-ecosystem on completed initiative CST-007 and propose surgical diffs to our Skills or templates.',
+      does: ['You publish to the LMS and set Published = Yes on every item', 'The initiative moves to Done once every item is Done and live', 'The retro proposes small fixes to skills or templates'],
+      docs: [['file', 'Retro notes and proposed skill changes']],
+      tip: ['bulb', 'Initiative Done means "everything is live". Work item Done means "signed off".'],
+      by: 'You',
+      ops: [
+        { item: '01', set: { live: true } }, { item: '02', set: { live: true } }, { item: '03', set: { live: true } }, { item: '04', set: { live: true } },
+        { ini: { status: 'Done' } }] }
+  ];
+
+  const statusCls = { 'To Do': 's-todo', 'Refined': 's-refined', 'In Progress': 's-prog', 'In Review': 's-review', 'Blocked': 's-blocked', 'Done': 's-done' };
+  const fmt = (f, v) => {
+    if (f === 'status') return '<span class="pill ' + statusCls[v] + '">' + v + '</span>';
+    if (typeof v === 'boolean') {
+      if (['hub', 'spec', 'story', 'asset'].includes(f)) return v ? '<span class="lnk">link</span>' : '<span class="no">—</span>';
+      return v ? '<span class="yes">Yes</span>' : '<span class="no">No</span>';
+    }
+    return v === '' || v == null ? '<span class="no">—</span>' : String(v);
+  };
+  const last = v => Array.isArray(v) ? v[v.length - 1] : v;
+
+  // Build cumulative states
+  const states = [];
+  let cur = { ini: null, items: {} };
+  STEPS.forEach(s => {
+    const next = { ini: cur.ini ? { ...cur.ini } : null, items: {} };
+    Object.keys(cur.items).forEach(k => { next.items[k] = { ...cur.items[k] }; });
+    s.ops.forEach(o => {
+      if (o.ini) { next.ini = next.ini || {}; Object.keys(o.ini).forEach(f => { next.ini[f] = last(o.ini[f]); }); }
+      if (o.item && o.add) next.items[o.item] = { story: false, asset: false, ...o.add };
+      if (o.item && o.set) Object.keys(o.set).forEach(f => { next.items[o.item][f] = last(o.set[f]); });
+    });
+    states.push({ before: cur, after: next });
+    cur = next;
+  });
+
+  const changesFor = s => {
+    const ini = {}, items = {}, added = new Set();
+    s.ops.forEach(o => {
+      if (o.ini) Object.assign(ini, o.ini);
+      if (o.add) added.add(o.item);
+      if (o.set) items[o.item] = { ...(items[o.item] || {}), ...o.set };
+    });
+    return { ini, items, added };
+  };
+
+  const cell = (f, val, change, before, extra) => {
+    const cls = (extra || '') + (change !== undefined ? ' chg' : '');
+    const seq = change !== undefined ? (Array.isArray(change) ? change : [change]) : null;
+    const data = seq ? ' data-f="' + f + '" data-seq=\'' + JSON.stringify(seq).replace(/'/g, '&#39;') + '\' data-was=\'' + JSON.stringify(before === undefined ? null : before).replace(/'/g, '&#39;') + '\'' : '';
+    return '<td class="' + cls.trim() + '"' + data + '>' + fmt(f, val) + '</td>';
+  };
+
+  function ledger(i) {
+    const s = STEPS[i], st = states[i], ch = changesFor(s);
+    const iniNew = !st.before.ini && st.after.ini;
+    const I = st.after.ini, B = st.before.ini || {};
+    const iniCols = [['status', 'Status'], ['langs', 'Languages'], ['sme', 'SME input', 'Needs SME input'], ['hub', 'Hub'], ['spec', 'Spec']];
+    let iniRows = '<tr><th>Key</th><th>Title</th>' + iniCols.map(c => '<th' + (c[2] ? ' title="' + c[2] + '"' : '') + '>' + c[1] + '</th>').join('') + '</tr>';
+    if (I) {
+      iniRows += '<tr class="' + (iniNew ? 'new' : '') + '"><td class="key">' + I.key + '</td><td class="ttl">' + I.title + '</td>' +
+        iniCols.map(c => cell(c[0], I[c[0]], iniNew ? undefined : ch.ini[c[0]], B[c[0]], ['sme', 'hub', 'spec'].includes(c[0]) ? 'c' : '')).join('') + '</tr>';
+    } else iniRows += '<tr class="empty-row"><td colspan="7">No row yet</td></tr>';
+
+    const itCols = [['status', 'Status'], ['story', 'Story', 'Storyboard (Confluence)'], ['qa', 'QA', 'QA passed'], ['lock', 'Locked', 'Lead locked'], ['live', 'Live', 'Published'], ['blocked', 'Blocked by']];
+    let itRows = '<tr><th>Key</th><th>Title</th>' + itCols.map(c => '<th' + (c[2] ? ' title="' + c[2] + '"' : '') + '>' + c[1] + '</th>').join('') + '</tr>';
+    const keys = Object.keys(st.after.items);
+    if (!keys.length) itRows += '<tr class="empty-row"><td colspan="8">No work items until the spec is approved</td></tr>';
+    keys.forEach((k, n) => {
+      const r = st.after.items[k], b = st.before.items[k] || {}, isNew = ch.added.has(k), c = ch.items[k] || {};
+      itRows += '<tr class="' + (isNew ? 'new' : '') + '" style="' + (isNew ? 'animation-delay:' + n * 120 + 'ms' : '') + '"><td class="key">CST-007-' + k + '</td><td class="ttl">' + r.title + '<small>' + r.sub + '</small></td>' +
+        itCols.map(col => cell(col[0], r[col[0]], isNew ? undefined : c[col[0]], b[col[0]], col[0] === 'status' || col[0] === 'blocked' ? '' : 'c')).join('') + '</tr>';
+    });
+
+    return '<div class="ledger rise" style="--i:2">' +
+      '<div class="ledger-head"><b>What changes in SharePoint</b><span class="by">Written by: <em>' + s.by + '</em></span></div>' +
+      '<div class="list"><div class="list-name">' + icon('table') + 'L&amp;D Initiatives</div><div class="scroll"><table>' + iniRows + '</table></div></div>' +
+      '<div class="list"><div class="list-name">' + icon('table') + 'L&amp;D Work Items</div><div class="scroll"><table>' + itRows + '</table></div></div>' +
+      (s.docs.length ? '<div class="docs"><span class="by">Also created:</span>' + s.docs.map(d => '<span class="doc ' + (d[2] || '') + '">' + icon(d[0]) + d[1] + '</span>').join('') + '</div>' : '') +
+      '<div class="legend"><span><i class="sw"></i>changed in this step</span><span>Story = Storyboard link · QA = QA passed · Locked = Lead locked · Live = Published</span></div>' +
+      '</div>';
+  }
+
+  function stepSlide(s, i) {
+    const cast = s.people.map(p => '<span class="chip person">' + icon(p === 'You' ? 'user' : 'users') + p + '</span>').join('') +
+      (s.agent ? '<span class="chip agent">' + icon('chat') + AG[s.agent] + '</span>' : '') +
+      s.skills.map(k => '<span class="chip skill">' + k + '</span>').join('');
+    return '<section class="slide" data-phase="' + s.phase + '" aria-label="Step ' + (i + 1) + ': ' + s.title + '"><div class="step"><div>' +
+      '<span class="kicker rise">Step ' + (i + 1) + ' of ' + STEPS.length + ' · ' + PHASES[s.phase] + '</span>' +
+      '<h2 class="st-title rise" style="--i:1">' + s.title + '</h2>' +
+      '<p class="st-sub rise" style="--i:1">' + s.sub + '</p>' +
+      '<div class="cast rise" style="--i:2">' + cast + '</div>' +
+      '<span class="lbl rise" style="--i:3">' + (s.agent ? 'What you type' : 'What you do') + '</span>' +
+      '<div class="prompt rise" style="--i:3">' + s.prompt + '</div>' +
+      '<span class="lbl rise" style="--i:4">What happens</span>' +
+      '<ul class="does rise" style="--i:4">' + s.does.map(d => '<li>' + icon('check') + '<span>' + d + '</span></li>').join('') + '</ul>' +
+      '<div class="tip rise ' + (s.tip[2] || '') + '" style="--i:5">' + icon(s.tip[0]) + '<span>' + s.tip[1] + '</span></div>' +
+      '</div><div class="ledger-slot" data-step="' + i + '"></div></div></section>';
+  }
+
+  const SUMMARY = [
+    ['Intake', 'You', 'Agent 1', '@init-project', 'Initiative row created: To Do'],
+    ['Discovery', 'You, Sponsor', 'Agent 1', '@grill-discovery', 'Initiative In Progress; Needs SME input = Yes'],
+    ['SME gaps', 'Lead SME', 'Agent 1', '@to-sme-questionnaire', 'Needs SME input = No once answered'],
+    ['Spec', 'You, Sponsor, SME', 'Agent 1', '@to-learning-spec', 'Initiative In Review; Spec link; languages'],
+    ['Work items', 'You', 'Agent 2', '@to-work-items', 'Lead EN items Refined; translation item Blocked; initiative In Progress'],
+    ['Draft', 'You', 'Agent 3', '@implement-rise (or -synthesia, -walkme, -workshop)', 'Item In Progress; Storyboard link'],
+    ['QA', 'You', 'Agent 4', '@qa-review', 'QA passed = Yes; item In Review'],
+    ['Build & SME review', 'You, Lead SME', '', 'Authoring tool', 'Asset link; Blocked if waiting on the SME'],
+    ['Lead lock', 'You', '', '', 'Done + Lead locked = Yes'],
+    ['Unblock', 'Flow or you', 'Agent 2', '@ld-status-and-handoff', 'Translation item To Do'],
+    ['Translate', 'You, native reviewer', 'Agent 4', '@localize-pack', 'Translation item In Progress → In Review → Done'],
+    ['Go live', 'You', 'Agent 4', '@retro-improve-ecosystem', 'Published = Yes; initiative Done']
+  ];
+  const summary = '<section class="slide" data-phase="8" aria-label="Cheat sheet"><span class="kicker rise">Cheat sheet</span>' +
+    '<h2 class="st-title rise" style="--i:1">The whole path on one page</h2>' +
+    '<p class="st-sub rise" style="--i:1">Keep this next to the board. Each row is one hand-off; the last column is how you can tell the step is finished.</p>' +
+    '<div class="list rise" style="--i:2"><div class="scroll"><table class="sum"><tr><th>Step</th><th>Who</th><th>Assistant</th><th>Skill</th><th>You can see it in the lists when…</th></tr>' +
+    SUMMARY.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + (r[2] || '—') + '</td><td>' + (r[3] ? r[3].split(' ').map((w, j) => j === 0 && w.startsWith('@') ? '<code>' + w + '</code>' : w).join(' ') : '—') + '</td><td>' + r[4] + '</td></tr>').join('') +
+    '</table></div></div>' +
+    '<div class="tip rise" style="--i:3">' + icon('bulb') + '<span>Any time: <b>@ld-status-and-handoff</b> writes a handoff note when you pause, or a weekly status update from the lists. Each assistant has it.</span></div></section>';
+
+  const stage = document.getElementById('stage');
+  stage.insertAdjacentHTML('beforeend', STEPS.map(stepSlide).join('') + summary);
+  paint(document);
+
+  const slides = Array.from(stage.querySelectorAll('.slide'));
+  const total = slides.length;
+  const rail = document.getElementById('rail');
+  rail.innerHTML = PHASES.map((p, i) => '<button class="phase" type="button" data-p="' + i + '"><span class="bar"></span><span class="nm">' + p + '</span></button>').join('');
+  const phaseBtns = Array.from(rail.children);
+  phaseBtns.forEach(b => b.addEventListener('click', () => go(slides.findIndex(s => +s.dataset.phase === +b.dataset.p))));
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+  function animateLedger(slot) {
+    const i = +slot.dataset.step;
+    slot.innerHTML = ledger(i);
+    paint(slot);
+    const cells = Array.from(slot.querySelectorAll('td[data-seq]'));
+    cells.forEach(td => {
+      const f = td.dataset.f, seq = JSON.parse(td.dataset.seq), was = JSON.parse(td.dataset.was);
+      if (reduce) { td.innerHTML = fmt(f, seq[seq.length - 1]); return; }
+      td.classList.remove('chg');
+      td.innerHTML = fmt(f, was);
+      const start = 700;
+      seq.forEach((v, n) => {
+        timers.push(setTimeout(() => {
+          td.classList.add('chg'); td.classList.remove('settled');
+          td.innerHTML = '<span class="pop">' + fmt(f, v) + '</span>';
+        }, start + n * 900));
+      });
+      timers.push(setTimeout(() => td.classList.add('settled'), start + seq.length * 900 + 600));
+    });
+  }
+
+  const counter = document.getElementById('counter');
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  let current = 0;
+  function go(i, fromHash) {
+    clearTimers();
+    current = Math.max(0, Math.min(total - 1, i));
+    slides.forEach((s, j) => { s.classList.toggle('active', j === current); s.setAttribute('aria-hidden', j === current ? 'false' : 'true'); });
+    const ph = +slides[current].dataset.phase;
+    phaseBtns.forEach((b, j) => { b.classList.toggle('now', j === ph && current > 0); b.classList.toggle('past', j < ph || (current === total - 1)); });
+    const slot = slides[current].querySelector('.ledger-slot');
+    if (slot) animateLedger(slot);
+    counter.textContent = current === 0 ? 'Introduction' : current === total - 1 ? 'Cheat sheet' : 'Step ' + current + ' of ' + STEPS.length;
+    prev.disabled = current === 0; next.disabled = current === total - 1;
+    if (!fromHash) { try { history.replaceState(null, '', '#' + (current + 1)); } catch (_) {} }
+  }
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  document.getElementById('replay').addEventListener('click', () => go(current));
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(total - 1);
+  });
+  let tx = null;
+  stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) go(current + (dx < 0 ? 1 : -1)); tx = null; });
+
+  // Autoplay
+  const playBtn = document.getElementById('play');
+  let auto = null;
+  function setAuto(on) {
+    clearInterval(auto); auto = null;
+    playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    playBtn.innerHTML = icon(on ? 'pause' : 'play') + '<span>' + (on ? 'Pause' : 'Autoplay') + '</span>';
+    paint(playBtn);
+    if (on) auto = setInterval(() => { if (current >= total - 1) setAuto(false); else go(current + 1); }, 9000);
+  }
+  playBtn.addEventListener('click', () => setAuto(!auto));
+
+  // Theme
+  const themeBtn = document.getElementById('theme');
+  const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const curTheme = () => document.documentElement.getAttribute('data-theme') || (sysDark ? 'dark' : 'light');
+  function applyTheme(t, save) {
+    document.documentElement.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+    if (save) { try { localStorage.setItem('ld-ecosystem-theme', t); } catch (_) {} }
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('ld-ecosystem-theme'); } catch (_) {}
+  if (saved === 'dark' || saved === 'light') applyTheme(saved, false); else themeBtn.textContent = curTheme() === 'dark' ? 'Light' : 'Dark';
+  themeBtn.addEventListener('click', () => applyTheme(curTheme() === 'dark' ? 'light' : 'dark', true));
+
+  const h = parseInt((location.hash || '').slice(1), 10);
+  go(Number.isFinite(h) ? h - 1 : 0, true);
+  window.addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (Number.isFinite(n) && n - 1 !== current) go(n - 1, true); });
+}
+</script>
+</body>
+</html>

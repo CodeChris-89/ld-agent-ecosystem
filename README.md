@@ -27,7 +27,8 @@ ld-agent-ecosystem/
 ├── README.md
 ├── onboarding-and-architecture/      # Team Onboarding & Visual Architecture Suite
 │   ├── 01-architecture-map.html      # Visual 3-plane system map of Agents, Memory, Tools & Skills
-│   └── 03-ecosystem-overview-slides.html # Plain-language slideshow for non-technical viewers
+│   ├── 03-ecosystem-overview-slides.html # Plain-language slideshow for non-technical viewers
+│   └── 04-training-walkthrough-slides.html # Step-by-step walkthrough of one training, intake to go-live, with SharePoint list changes
 ├── scripts/
 │   └── validate_and_package.py       # Validates Langdock SKILL.md limits & builds .zip bundles
 ├── docs/
