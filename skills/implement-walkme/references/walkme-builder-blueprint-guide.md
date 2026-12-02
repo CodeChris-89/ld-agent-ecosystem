@@ -10,7 +10,7 @@
 
 ---
 
-## 2. Microcopy Character Budgets (With +30% [G9] `de/pl/ro/it/nl/cs/sv` Headroom)
+## 2. Microcopy Character Budgets (With +30% `de/pl/ro/it/nl/cs/sv` Headroom)
 
 | WalkMe Element | Hard Readability / Layout Limit | Lead (`en`) Safe Target | Good Example (`en`) | Anti-Pattern (`en`) |
 | :--- | :--- | :--- | :--- | :--- |

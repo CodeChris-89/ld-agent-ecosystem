@@ -30,7 +30,6 @@ ld-agent-ecosystem/
 │   ├── 03-ecosystem-overview-slides.html # Plain-language slideshow for non-technical viewers
 │   └── 04-training-walkthrough-slides.html # Step-by-step walkthrough of one training, intake to go-live, with SharePoint list changes
 ├── scripts/
-│   ├── guardrails.py                 # Checks or changes guardrail numbers everywhere (see docs/guardrails.md)
 │   └── validate_and_package.py       # Validates Langdock SKILL.md limits & builds .zip bundles
 ├── docs/
 │   ├── confluence-templates/         # Copy-ready Confluence Space & Page Templates
@@ -78,5 +77,3 @@ python3 scripts/validate_and_package.py
 ```
 
 This checks every skill against Langdock’s documented limits (`name` ≤ 64 chars, `slug` ≤ 100 lowercase/dash chars, `description` ≤ 1,024 chars, `instructions` ≤ 50,000 chars, uncompressed bundle ≤ 20 MB) and outputs upload-ready `.zip` archives into `dist/skills/`.
-
-It also fails if any guardrail number (for example `15 minutes [G1]`) differs from `docs/guardrails.md`, the single table for design limits such as seat time, narration pace and text headroom. To change one everywhere, run `python3 scripts/guardrails.py set G1 12`.

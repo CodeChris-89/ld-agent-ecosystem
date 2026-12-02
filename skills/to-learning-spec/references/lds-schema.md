@@ -32,11 +32,11 @@ Use this checklist and Markdown skeleton when generating `[CST-XXX] Learning Des
 | :--- | :--- | :--- | :--- |
 
 ## 4. Blended Modality Architecture
-| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop` \| `Job aid`) | Learner Task (one per self-paced e-learning) | Learning Path | Target Segment | Est. Seat Time / Length (self-paced max 15 min [G1]) | Traces to Objectives | Embed / Delivery Target |
+| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop` \| `Job aid`) | Learner Task (one per self-paced e-learning) | Learning Path | Target Segment | Est. Seat Time / Length (self-paced max 15 min) | Traces to Objectives | Embed / Delivery Target |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 
-### 4a. Learning Path & Chunk Map (Required when self-paced learning totals more than 15 minutes [G1])
-> Split by learner task, not by topic. Each chunk is completable in one sitting (max 15 min [G1], hard ceiling 20 min [G2]), stands alone with its own completion, and ends at a natural break (recap + "next up").
+### 4a. Learning Path & Chunk Map (Required when self-paced learning totals more than 15 minutes)
+> Split by learner task, not by topic. Each chunk is completable in one sitting (max 15 min, hard ceiling 20 min), stands alone with its own completion, and ends at a natural break (recap + "next up").
 
 | Path ID | Order | Deliverable ID | Learner Task (what they can *do* after this chunk) | Seat Time | Natural Break / Recap at End | Refresher Needed From Earlier Chunk? |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -48,7 +48,7 @@ Use this checklist and Markdown skeleton when generating `[CST-XXX] Learning Des
 ### `DEL-01`: <Title> (<Modality>)
 - **Core Purpose & Pedagogical Blueprint:** *(e.g., Challenge-First, Worked Example -> Faded Practice, Contrastive Cases, Rapid Triage Drill, Live Case Clinic)*
 - **Structure / Lesson / Scene / Step Plan:**
-- **Signature Interactive Code Blocks / SVG Visuals (if Rise, Workshop, or Job Aid):** *(e.g., 1–2 [G14] custom HTML `Code` Blocks or HTML/SVG Visual Explainers where native blocks fall short)*
+- **Signature Interactive Code Blocks / SVG Visuals (if Rise, Workshop, or Job Aid):** *(e.g., 1–2 custom HTML `Code` Blocks or HTML/SVG Visual Explainers where native blocks fall short)*
 - **Visual, Environment, or Media Inputs Needed:**
 - **Modality-Specific Localization Note:** *(including top-of-file `COPY` JSON isolation on any custom `.html` assets)*
 

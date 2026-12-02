@@ -28,7 +28,6 @@ Before proposing any edit to a `SKILL.md` file or Confluence template, apply Mat
 - **Generalizable Pattern → Update the Skill/Template:** E.g., *"Rise Magic Import repeatedly merges sub-bullets unless H3 headers separate blocks"* or *"Legal SMEs always require disclaimer X on external-facing Synthesia videos."*
 - **Initiative-Specific Quirk → Log in Domain Glossary / `LD-ADR` Only:** Never pollute global `SKILL.md` instructions with one-off rules from a single topic that will confuse future unrelated modules!
 - **Prune Dead Weight:** If a checklist step or template field went unused and added friction, propose **deleting** it.
-- **Guardrail Numbers Are One Row:** If evidence says a tagged number (for example `15 minutes [G1]`) is wrong, propose it as *"Set G1 to 12"* with the pilot data behind it and a matching `LD-ADR`. Do not write per-file diffs for it; `python3 scripts/guardrails.py set G1 12` changes every copy.
 
 ---
 

@@ -19,7 +19,7 @@ Keep **English (`en`) Lead** copy within the **Lead (`en`) Safe Target** column 
 
 ## 2. Native Blocks vs. Custom HTML `Code` Blocks Decision Matrix
 
-Use **native Rise blocks** for clean structural chunking and **1–2 [G14] Signature Custom HTML `Code` Blocks** (via `interactive-code-and-visuals`) where native templates flatten real-world cognition:
+Use **native Rise blocks** for clean structural chunking and **1–2 Signature Custom HTML `Code` Blocks** (via `interactive-code-and-visuals`) where native templates flatten real-world cognition:
 
 | Learning Need | Use Native Rise 360 Block When... | Upgrade to Custom Rise `Code` Block When... |
 | :--- | :--- | :--- |

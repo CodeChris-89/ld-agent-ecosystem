@@ -24,12 +24,12 @@ When given a work item (`Modality` = `Workshop`) or `DEL-*` Workshop deliverable
 ## 2. Workshop Pedagogy & Facilitation Rules
 
 Consult `references/m365-copilot-workshop-prompts.md` and enforce:
-1. **≥50% [G12] Active Practice & Calibration:** Live synchronous time is the most expensive seat time in the company. Dedicate at least half of total minutes to role-plays, case clinics, breakout problem-solving, and structured debriefs.
-2. **The VILT 10-Minute Interaction Rule:** In Microsoft Teams VILT sessions, require an observable participant action every **≤10 minutes** [G10] (Teams Poll, simultaneous Chat Waterfall *"Type now, wait for 3-2-1 hit Enter"*, Whiteboard/shared doc annotation, triad breakout, or hot-seat).
+1. **≥50% Active Practice & Calibration:** Live synchronous time is the most expensive seat time in the company. Dedicate at least half of total minutes to role-plays, case clinics, breakout problem-solving, and structured debriefs.
+2. **The VILT 8–10 Minute Interaction Rule:** In Microsoft Teams VILT sessions, require an observable participant action every **≤10 minutes** (Teams Poll, simultaneous Chat Waterfall *"Type now, wait for 3-2-1 hit Enter"*, Whiteboard/shared doc annotation, triad breakout, or hot-seat).
 3. **Script What Facilitators Actually Need:**
    - Do **not** write word-for-word robotic lecture paragraphs for facilitators to read off slides.
    - **Do** write exact: (a) Activity setup instructions, (b) Debrief probing questions, (c) **"Listen For" Coaching Rubrics** (good responses vs. subtle misconceptions to challenge), and (d) Time-recovery flex notes (*"If behind by >5 mins, shorten Debrief #2 from 10m to 5m; never cut Breakout Practice #1"*).
-4. **Slide Minimalism (+30% [G9] Localization Safe):**
+4. **Slide Minimalism (+30% Localization Safe):**
    - Slides anchor visual attention and activity instructions—never act as teleprompters! Cap English Lead slide titles at **≤45 characters** and slide body text at **≤30 words per slide** (max 3 bullets, ≤10 words each) so localized decks (`de-DE`, `pl-PL`, `ro-RO`, `it-IT`, `nl-NL`, `cs-CZ`, `sv-SE`) never overflow corporate `.potx` placeholders.
 
 ---

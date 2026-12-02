@@ -70,7 +70,7 @@ Every module component and assessment item must trace to at least one numbered B
 
 ### 4a. Learning Path & Chunk Map
 
-> Required when self-paced learning for one audience totals more than **15 minutes** [G1]. Split by learner task, not by topic: one e-learning per learner task, max 15 minutes each [G1] (hard ceiling 20 [G2]), each ending at a natural break (recap + "next up") so learners can stop and come back another day. In this example `DEL-02` fits in one 15-minute sitting, so no path is needed. If the sponsor later adds renewals and discount approvals, those become `DEL-06` and `DEL-07` in `PATH-01`, not extra lessons inside `DEL-02`.
+> Required when self-paced learning for one audience totals more than **15 minutes**. Split by learner task, not by topic: one e-learning per learner task, max 15 minutes each (hard ceiling 20), each ending at a natural break (recap + "next up") so learners can stop and come back another day. In this example `DEL-02` fits in one 15-minute sitting, so no path is needed. If the sponsor later adds renewals and discount approvals, those become `DEL-06` and `DEL-07` in `PATH-01`, not extra lessons inside `DEL-02`.
 
 | Path ID | Order | Deliverable ID | Learner Task (what they can *do* after this chunk) | Seat Time | Natural Break / Recap at End | Refresher Needed From Earlier Chunk? |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -85,7 +85,7 @@ Every module component and assessment item must trace to at least one numbered B
 - **Core Message & Hook:**
 - **Scene Breakdown (Target Scene Count & Flow):**
 - **Visual / Screen Capture Needs:**
-- **Localization Notes:** `<e.g., No text baked into background slides; use localized on-screen callouts; 135 WPM English Lead cap [G6] so German/Polish/Romanian/Italian voiceovers fit timing.>`
+- **Localization Notes:** `<e.g., No text baked into background slides; use localized on-screen callouts; 135 WPM English Lead cap so German/Polish/Romanian/Italian voiceovers fit timing.>`
 
 ### `DEL-02`: `<Title>` (`Articulate Rise 360`)
 - **Pedagogical Lesson Blueprint:** `<e.g., Worked Example -> Faded Practice -> Independent Sim>`

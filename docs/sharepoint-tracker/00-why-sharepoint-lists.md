@@ -67,4 +67,4 @@ The key constraint is J1: the agents must be able to **create** items. From Lang
 - **Not chosen: Jira.** Langdock could only update issues, we have no Jira admin rights, and nobody outside L&D needs the work there.
 - **Not chosen: Confluence alone.** No board, owners or reminders.
 
-What stays the same: Confluence holds specs, storyboards and decisions; the breakdown into learner-task slices, the 15-minute cap [G1], translation items and the two-step "preview, then confirm" protocol are unchanged. Only the tracker changes.
+What stays the same: Confluence holds specs, storyboards and decisions; the breakdown into learner-task slices, the 15-minute cap, translation items and the two-step "preview, then confirm" protocol are unchanged. Only the tracker changes.

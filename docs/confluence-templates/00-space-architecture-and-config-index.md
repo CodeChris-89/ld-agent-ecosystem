@@ -88,7 +88,7 @@ For each new initiative row (`[CST-XXX]`), store binary and Office files in Shar
 | :--- | :--- | :--- |
 | **Interactive eLearning** | Articulate Rise 360 (Magic Import + AI Assistant + Native HTML `Code` Blocks) | Confluence Block Storyboard (with Appendix `.html`) + Magic-Import `.md`/`.docx` + Zero-CDN `.html` Code Blocks & Insertion Manifest + Rise AI Prompt Pack |
 | **Interactive / Printable Job Aid** | Standalone Zero-CDN HTML/CSS/JS + `@media print` (Modality `Job aid`) | Confluence Interactive Job Aid Blueprint (SME Logic + Appendix `.html`) + Downloadable `[CST-XXX-NN]-Job-Aid.html` |
-| **AI Video** | Synthesia (Browser Studio, no API) | Confluence Scene Script Table (~135 WPM [G6]) + Synthesia AI Assistant & PPTX-Import Prompt Pack |
+| **AI Video** | Synthesia (Browser Studio, no API) | Confluence Scene Script Table (~135 WPM) + Synthesia AI Assistant & PPTX-Import Prompt Pack |
 | **Digital Adoption (DAP)** | WalkMe | Confluence Technical & UX Step Blueprint (URL/Screen rules, UI element hints, capped balloon copy, Goals) |
 | **Live / Virtual ILT** | Microsoft PowerPoint, Word & Teams (with M365 Copilot) | Confluence Run-of-Show + Facilitator/Participant Guides + Optional `.html` Case Board + M365 Copilot PPT/Word Prompt Pack |
 
@@ -97,17 +97,7 @@ For each new initiative row (`[CST-XXX]`), store binary and Office files in Shar
   - `--font-sans`: `<system-ui, -apple-system, "Segoe UI", Roboto, sans-serif>`
   - **Surface & Code Contract:** Clean light editorial canvas (`#FFFFFF` / `#F8FAFC`), zero external CDNs, 100% of learner/ARIA strings isolated in top-of-file `const COPY = { ... }`, fluid heights (`min-block-size`), and `@media print` support on Job Aids.
 
-## 5. Guardrails (Live Values)
-
-Agents read this table, and its values win over the numbers written in skills. Change a value here to try it during the pilot. Once an `LD-ADR` accepts the change, update `docs/guardrails.md` in the repo (`python3 scripts/guardrails.py set <ID> <value>`) so new skill uploads match. Start by copying the table from `docs/guardrails.md`.
-
-| ID | Guardrail | Value | Unit | Decision |
-| :--- | :--- | :--- | :--- | :--- |
-| G1 | Default max seat time per self-paced e-learning | 15 [G1] | minutes | Starting guess |
-| G2 | Hard ceiling per self-paced e-learning | 20 [G2] | minutes | Starting guess |
-| `…` | *Copy the remaining rows (G3–G14) from `docs/guardrails.md`.* | | | |
-
-## 6. Two-Step Commit Governance Rule (Mandatory for All Agents)
+## 5. Two-Step Commit Governance Rule (Mandatory for All Agents)
 
 Because Langdock Workflows are not active, **no Agent or Skill may create or overwrite a Confluence page or SharePoint list item silently**:
 1. **Preview First:** Output a structured summary/preview of the proposed Confluence update or work item batch in chat.
