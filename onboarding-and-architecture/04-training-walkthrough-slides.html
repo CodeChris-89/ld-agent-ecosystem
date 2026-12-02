@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="claude:viewport-fit-sides" content="cover" />
+  <title>Training Walkthrough</title>
+  <meta name="description" content="An animated, step-by-step walkthrough of one training from intake to go-live: who acts, which assistant and skill to use, and how the SharePoint board moves at each step." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* VOICE work, a briefing deck colleagues click through
+       IDEA a transit line: one training rides nine stations, and the SharePoint board is the departures board that updates at each stop
+       PICTURE cobalt route band with a moving token on top; below it a live board whose cards slide between status columns
+       COLOUR white ground, ink #0b1020, cobalt #1240e0 lead, pale #eef2ff zones, status hues only on the board
+       TYPE Space Grotesk for titles and keys, Inter for text
+       LAYOUT laptop: route band, then step story left and live board right; phone: band, story, board as status rows */
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#ffffff, #0a0d18);
+      --zone: light-dark(#eef2ff, #121735);
+      --zone-2: light-dark(#f6f8ff, #0f1430);
+      --card: light-dark(#ffffff, #161c3d);
+      --ink: light-dark(#0b1020, #eef1ff);
+      --ink-2: light-dark(#3b4366, #b8c0e6);
+      --ink-3: light-dark(#5d6588, #8f98c4);
+      --line: light-dark(#d9def5, #262e5a);
+      --cobalt: light-dark(#1240e0, #6f8cff);
+      --band: light-dark(#1240e0, #16239a);
+      --on-cobalt: #ffffff;
+      --todo: light-dark(#6b7280, #9aa3b8);
+      --refined: light-dark(#4f46e5, #a5b4fc);
+      --prog: light-dark(#b45309, #fbbf24);
+      --review: light-dark(#0e7490, #67e8f9);
+      --blocked: light-dark(#c2410c, #fb923c);
+      --done: light-dark(#047857, #34d399);
+      --glow: light-dark(rgba(18,64,224,.16), rgba(111,140,255,.25));
+    }
+    :root[data-theme=light] { color-scheme: light; }
+    :root[data-theme=dark] { color-scheme: dark; }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    .gut { padding-left: max(4vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(4vw, 16px, env(safe-area-inset-right, 0px)); }
+    .in { max-width: 1280px; margin: 0 auto; }
+    h1, h2, h3, .disp { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -0.02em; line-height: 1.05; margin: 0; }
+    .ico { width: 18px; height: 18px; display: inline-block; flex-shrink: 0; vertical-align: middle; }
+    .ico svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Route band */
+    .band { background: var(--band); color: var(--on-cobalt); padding-block: 14px 22px; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; gap: 10px; }
+    .brand b { background: #fff; color: #1240e0; border-radius: 6px; padding: 1px 7px; font-size: 14px; }
+    .ctl { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cbtn { font: 600 14px Inter, sans-serif; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 7px 14px; min-height: 36px; cursor: pointer; display: inline-flex; gap: 7px; align-items: center; }
+    .cbtn:hover { background: rgba(255,255,255,.22); }
+    .cbtn[aria-pressed=true] { background: #fff; color: #1240e0; }
+    .route { position: relative; margin-top: 18px; height: 64px; }
+    .track { position: absolute; left: 0; right: 0; top: 13px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.25); }
+    .track i { display: block; height: 100%; width: 0; border-radius: 99px; background: #fff; transition: width .8s cubic-bezier(.65,0,.35,1); }
+    .stations { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
+    .stn { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .stn .dot { width: 32px; height: 32px; border-radius: 50%; border: 3px solid rgba(255,255,255,.55); background: var(--band); display: grid; place-items: center; font: 700 13px "Space Grotesk", sans-serif; transition: all .4s; }
+    .stn.past .dot { background: #fff; color: #1240e0; border-color: #fff; }
+    .stn.now .dot { background: #fff; color: #1240e0; border-color: #fff; box-shadow: 0 0 0 7px rgba(255,255,255,.25); }
+    .stn .nm { font-size: 13px; font-weight: 600; opacity: .8; white-space: nowrap; }
+    .stn.now .nm { opacity: 1; font-weight: 700; }
+    .stn:focus-visible .dot { outline: 3px solid #fff; outline-offset: 3px; }
+
+    /* Slides */
+    main { padding-block: 26px 0; }
+    .slide { display: none; }
+    .slide.on { display: block; }
+    .rise { animation: rise .5s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i, 0) * 80ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px; align-items: start; }
+    .num { font: 700 15px "Space Grotesk", sans-serif; color: var(--cobalt); display: flex; gap: 10px; align-items: center; }
+    .num span { background: var(--zone); border-radius: 999px; padding: 3px 11px; }
+    .title { font-size: clamp(30px, 3.4vw, 44px); font-weight: 700; margin: 12px 0 10px; }
+    .sub { color: var(--ink-2); margin: 0 0 18px; font-size: 16.5px; max-width: 60ch; }
+
+    /* Hand-off strip */
+    .hand { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--zone-2); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+    .who { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 74px; text-align: center; }
+    .av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 2px solid var(--line); color: var(--ink-2); }
+    .av .ico { width: 20px; height: 20px; }
+    .who small { font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--ink-2); }
+    .who.agent .av { background: var(--cobalt); border-color: var(--cobalt); color: #fff; box-shadow: 0 0 0 0 var(--glow); animation: pulse 2.2s ease-out infinite; }
+    .who.agent small { color: var(--cobalt); font-weight: 700; }
+    .who.tool .av { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--glow); } 70% { box-shadow: 0 0 0 12px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+    .link { flex: 1; min-width: 40px; height: 2px; background: repeating-linear-gradient(90deg, var(--cobalt) 0 6px, transparent 6px 12px); background-size: 24px 2px; animation: flow 1s linear infinite; margin-bottom: 22px; }
+    @keyframes flow { to { background-position: 24px 0; } }
+    .skills { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; align-self: center; }
+    .sk { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); border: 1px solid var(--line); color: var(--cobalt); border-radius: 8px; padding: 4px 9px; }
+
+    .lbl { display: block; font-size: 13px; font-weight: 700; color: var(--ink-3); margin: 18px 0 8px; }
+    .bubble { position: relative; background: var(--ink); color: var(--bg); border-radius: 16px 16px 16px 4px; padding: 13px 16px; font-size: 15px; line-height: 1.5; min-height: 52px; }
+    .bubble .caret { display: inline-block; width: 2px; height: 1.05em; background: currentColor; vertical-align: -2px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: s; }
+    .steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; font-size: 15px; line-height: 1.45; counter-increment: s; }
+    .steps li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: var(--zone); color: var(--cobalt); font: 700 12.5px "Space Grotesk", sans-serif; display: grid; place-items: center; }
+    .tip { margin-top: 16px; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--zone); font-size: 14.5px; line-height: 1.45; }
+    .tip .ico { color: var(--cobalt); }
+    .tip.gate { background: color-mix(in srgb, var(--blocked) 12%, var(--bg)); }
+    .tip.gate .ico { color: var(--blocked); }
+    .tip b { font-weight: 700; }
+
+    /* Live board */
+    .live { background: var(--zone-2); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
+    .live-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 12px; }
+    .live-h h3 { font-size: 19px; font-weight: 700; display: flex; gap: 8px; align-items: center; }
+    .live-h h3 .rec { width: 9px; height: 9px; border-radius: 50%; background: var(--done); animation: pulse 1.6s infinite; }
+    .by { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+    .by b { color: var(--ink); }
+    .ini { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .ini-top { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+    .ini-top .k { font: 700 15px "Space Grotesk", sans-serif; }
+    .ini-top .k small { font: 500 13px Inter, sans-serif; color: var(--ink-3); margin-left: 6px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fact { font-size: 12.5px; font-weight: 600; background: var(--zone); color: var(--ink-2); border-radius: 7px; padding: 3px 8px; transition: background .4s, color .4s; }
+    .fact.hot { background: var(--cobalt); color: #fff; }
+    .seg { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--zone); border-radius: 10px; padding: 3px; }
+    .seg .th { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 5); border-radius: 8px; background: var(--cobalt); transition: transform .7s cubic-bezier(.65,0,.35,1), opacity .3s; }
+    .seg span { position: relative; text-align: center; font-size: 12.5px; font-weight: 600; padding: 6px 2px; color: var(--ink-3); line-height: 1.2; transition: color .4s; }
+    .seg span.cur { color: #fff; font-weight: 700; }
+    .seg.empty .th { opacity: 0; }
+    .board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+    .col { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px; min-height: 230px; display: flex; flex-direction: column; gap: 6px; }
+    .col-h { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); padding: 3px 3px 4px; white-space: nowrap; }
+    .col-h i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+    .col-h em { font-style: normal; margin-left: auto; color: var(--ink-3); font-weight: 600; }
+    .cards { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card { background: var(--bg); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 9px; padding: 7px 8px; font-size: 12.5px; line-height: 1.3; will-change: transform; }
+    .card .ck { font: 700 13px "Space Grotesk", sans-serif; }
+    .card .ct { font-weight: 600; color: var(--ink); margin: 2px 0 5px; }
+    .card .cw { font-size: 12px; color: var(--blocked); font-weight: 600; margin-bottom: 4px; }
+    .gates { display: flex; gap: 3px; }
+    .gt { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; background: var(--zone); color: var(--ink-3); opacity: .55; transition: all .35s; }
+    .gt .ico { width: 12px; height: 12px; }
+    .gt.on { background: var(--done); color: #fff; opacity: 1; }
+    .gt.flip { animation: pop .45s cubic-bezier(.3,1.6,.5,1); }
+    @keyframes pop { 0% { transform: scale(.4); } 100% { transform: scale(1); } }
+    .card.moving { box-shadow: 0 10px 24px var(--glow); z-index: 2; position: relative; }
+    .card.new { animation: drop .55s cubic-bezier(.3,1.4,.5,1) both; }
+    @keyframes drop { from { opacity: 0; transform: translateY(-16px) scale(.9); } to { opacity: 1; transform: none; } }
+    .none { font-size: 12.5px; color: var(--ink-3); text-align: center; padding: 26px 6px; border: 1.5px dashed var(--line); border-radius: 9px; }
+    .made { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; align-items: center; }
+    .made .by { margin-right: 2px; }
+    .doc { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 5px 9px; animation: drop .5s cubic-bezier(.3,1.4,.5,1) both; animation-delay: calc(1.2s + var(--i, 0) * 150ms); }
+    .doc .ico { width: 15px; height: 15px; color: var(--cobalt); }
+    .doc.sp .ico { color: var(--done); }
+    .key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-size: 12.5px; color: var(--ink-3); font-weight: 500; }
+    .key span { display: inline-flex; align-items: center; gap: 5px; }
+    .key .gt { opacity: 1; width: 18px; height: 18px; }
+
+    /* Intro */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 36px; align-items: center; }
+    .hero h1 { font-size: clamp(38px, 5.2vw, 66px); font-weight: 700; }
+    .hero p { font-size: 18px; color: var(--ink-2); max-width: 54ch; margin: 18px 0 22px; }
+    .go { font: 700 16px Inter, sans-serif; background: var(--cobalt); color: #fff; border: 0; border-radius: 999px; padding: 13px 22px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
+    .ticket { background: var(--zone); border-radius: 22px; padding: 20px; position: relative; overflow: hidden; }
+    .ticket h3 { font-size: 24px; font-weight: 700; margin: 6px 0 14px; }
+    .tk-k { font: 700 13px "Space Grotesk", sans-serif; color: var(--cobalt); }
+    .row { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+    .row span:first-child { color: var(--ink-3); font-weight: 500; white-space: nowrap; }
+    .row span:last-child { font-weight: 600; text-align: right; }
+    .chunks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .chunk { background: var(--card); border-radius: 12px; padding: 10px; border: 1px solid var(--line); }
+    .chunk b { display: block; font: 700 14px "Space Grotesk", sans-serif; }
+    .chunk small { color: var(--ink-3); font-size: 13px; }
+    .meter { height: 6px; border-radius: 99px; background: var(--zone); margin-top: 8px; overflow: hidden; }
+    .meter i { display: block; height: 100%; background: var(--cobalt); border-radius: 99px; width: 0; animation: fill 1s .6s cubic-bezier(.65,0,.35,1) forwards; }
+    @keyframes fill { to { width: var(--w); } }
+    .cast { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 30px; }
+    .castc { border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; }
+    .castc b { display: block; font: 700 15.5px "Space Grotesk", sans-serif; margin-bottom: 2px; }
+    .castc span { font-size: 14px; color: var(--ink-2); line-height: 1.4; }
+    .castc.agent .av { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+
+    /* Cheat sheet */
+    .scroll { overflow-x: auto; }
+    .sheet { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .sheet th { text-align: left; font-size: 13px; color: var(--ink-3); font-weight: 600; padding: 10px; border-bottom: 2px solid var(--ink); }
+    .sheet td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .sheet td:first-child { font: 700 15px "Space Grotesk", sans-serif; white-space: nowrap; }
+    .sheet td:first-child em { font-style: normal; color: var(--cobalt); margin-right: 6px; }
+    .sheet code { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--cobalt); white-space: nowrap; }
+
+    /* Footer nav */
+    .foot { position: sticky; bottom: 0; z-index: 5; margin-top: 28px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .foot .in { display: flex; align-items: center; gap: 12px; }
+    .nb { font: 700 15px Inter, sans-serif; border-radius: 999px; padding: 10px 18px; min-height: 44px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; display: inline-flex; gap: 7px; align-items: center; }
+    .nb.pri { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+    .nb:disabled { opacity: .35; cursor: default; }
+    .prog { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ink-3); }
+    .prog .pb { width: min(320px, 100%); height: 4px; border-radius: 99px; background: var(--zone); overflow: hidden; }
+    .prog .pb i { display: block; height: 100%; background: var(--cobalt); transition: width .5s; }
+
+    @media (max-width: 1000px) {
+      .grid, .hero { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .stn .nm { display: none; }
+      .stn.now .nm { display: block; }
+      .stn .dot { width: 26px; height: 26px; font-size: 12px; }
+      .track { top: 10px; }
+      .route { height: 56px; }
+      .board { grid-template-columns: minmax(0, 1fr); }
+      .seg span { font-size: 12px; }
+      .col { min-height: 0; flex-direction: row; align-items: flex-start; }
+      .col-h { width: 92px; flex-direction: column; align-items: flex-start; white-space: normal; }
+      .col-h em { margin-left: 0; }
+      .cards { flex-direction: row; flex-wrap: wrap; }
+      .card { flex: 1 1 130px; }
+      .none { padding: 10px; flex: 1; }
+      .nb .t { display: none; }
+      .who { width: 64px; }
+      .skills { margin-left: 0; width: 100%; }
+      .chunks, .cast { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .meter i { width: var(--w); }
+    }
+  </style>
+</head>
+<body>
+  <header class="band gut">
+    <div class="in">
+      <div class="bar">
+        <div class="brand"><b>CST</b>One training, intake to go-live</div>
+        <div class="ctl">
+          <button id="play" class="cbtn" type="button" aria-pressed="false"></button>
+          <button id="replay" class="cbtn" type="button"><i class="ico" data-icon="refresh"></i>Replay</button>
+          <button id="theme" class="cbtn" type="button" aria-label="Toggle colour theme"></button>
+        </div>
+      </div>
+      <nav class="route" aria-label="Phases">
+        <div class="track"><i id="trackfill"></i></div>
+        <div class="stations" id="stations"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="gut"><div class="in" id="deck">
+
+    <section class="slide" data-phase="-1" aria-label="Introduction">
+      <div class="hero">
+        <div>
+          <span class="num rise"><span>Briefing for instructional designers</span></span>
+          <h1 class="rise" style="--i:1;margin-top:16px">Ride one training from request to live.</h1>
+          <p class="rise" style="--i:2">Thirteen stops, four assistants, two SharePoint lists. At each stop you see who acts, what to type, and how the board moves.</p>
+          <button class="go rise" style="--i:3" type="button" data-next>Start the walkthrough <i class="ico" data-icon="arrow"></i></button>
+        </div>
+        <div class="ticket rise" style="--i:2">
+          <span class="tk-k">CST-007 · sample training</span>
+          <h3>Refund process for support staff</h3>
+          <div class="row"><span>The ask</span><span>"New support staff keep getting refunds wrong."</span></div>
+          <div class="row"><span>Format</span><span>Learning Path of 3 Rise e-learnings</span></div>
+          <div class="row"><span>Languages</span><span>English first, then German and Polish</span></div>
+          <div class="chunks">
+            <div class="chunk"><b>1 · Check eligibility</b><small>10 min</small><div class="meter"><i style="--w:66%"></i></div></div>
+            <div class="chunk"><b>2 · Issue a refund</b><small>15 min</small><div class="meter"><i style="--w:100%"></i></div></div>
+            <div class="chunk"><b>3 · Handle exceptions</b><small>12 min</small><div class="meter"><i style="--w:80%"></i></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cast">
+        <div class="castc rise" style="--i:3"><span class="av"><i class="ico" data-icon="user"></i></span><div><b>You</b><span>Lead every step, confirm every write, build in Rise.</span></div></div>
+        <div class="castc rise" style="--i:4"><span class="av"><i class="ico" data-icon="users"></i></span><div><b>Sponsor and SME</b><span>Approve the spec, check facts, sign off English.</span></div></div>
+        <div class="castc agent rise" style="--i:5"><span class="av"><i class="ico" data-icon="chat"></i></span><div><b>Agents 1 and 2</b><span>Strategist: intake to spec. Delivery lead: work items, status.</span></div></div>
+        <div class="castc agent rise" style="--i:6"><span class="av"><i class="ico" data-icon="spark"></i></span><div><b>Agents 3 and 4</b><span>Studio: storyboards and packs. Auditor: QA, translation, retro.</span></div></div>
+      </div>
+    </section>
+
+  </div></main>
+
+  <footer class="foot gut">
+    <div class="in">
+      <button id="prev" class="nb" type="button" aria-label="Previous"><i class="ico" data-icon="left"></i><span class="t">Back</span></button>
+      <div class="prog"><span id="counter" aria-live="polite"></span><span class="pb"><i id="pbar"></i></span></div>
+      <button id="next" class="nb pri" type="button" aria-label="Next"><span class="t">Next</span><i class="ico" data-icon="arrow"></i></button>
+    </div>
+  </footer>
+
+<script>
+{
+  const ICONS = {
+    play: '<path d="M7 4l13 8-13 8z"/>', pause: '<path d="M8 4v16M16 4v16"/>',
+    refresh: '<path d="M21 4v6h-6"/><path d="M3 20v-6h6"/><path d="M5 9a8 8 0 0 1 13.5-3L21 10M3 14l2.5 4A8 8 0 0 0 19 15"/>',
+    arrow: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>', left: '<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    spark: '<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
+    list: '<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+    pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+    folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/>',
+    bulb: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+    tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+    flow: '<path d="M4 4h6v6H4zM14 14h6v6h-6z"/><path d="M7 10v4a3 3 0 0 0 3 3h4"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+    moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>'
+  };
+  const I = n => '<i class="ico" data-icon="' + n + '"></i>';
+  const paint = r => r.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[el.dataset.icon] + '</svg>'; });
+
+  const PHASES = ['Intake', 'Discovery', 'Spec', 'Slices', 'Build', 'QA & review', 'Lead lock', 'Translate', 'Go live'];
+  const AGENTS = { a1: ['chat', 'Agent 1 Strategist'], a2: ['list', 'Agent 2 Delivery'], a3: ['pencil', 'Agent 3 Studio'], a4: ['shield', 'Agent 4 Auditor'] };
+  const SEGS = ['To Do', 'In Progress · spec', 'In Review', 'In Progress · build', 'Done'];
+  const COLS = [['To Do', 'todo'], ['Refined', 'refined'], ['In Progress', 'prog'], ['In Review', 'review'], ['Blocked', 'blocked'], ['Done', 'done']];
+  const GATES = [['story', 'file', 'Storyboard linked'], ['qa', 'shield', 'QA passed'], ['lock', 'lock', 'Lead locked'], ['live', 'globe', 'Published']];
+
+  const STEPS = [
+    { phase: 0, title: 'Register the request', sub: 'A sponsor asks for training. You log it once, so nobody starts a duplicate and every later page carries the same key.',
+      people: ['You', 'Sponsor'], agent: 'a1', skills: ['@init-project'],
+      prompt: 'Initialize a new training project (@init-project) from this stakeholder request: "New support staff keep getting refunds wrong."',
+      does: ['Searches Confluence and L&D Initiatives for overlapping trainings', 'Takes the next free key, CST-007, and previews the row and hub page', 'After you reply "initialize project", creates both and links them'],
+      docs: [['file', '[CST-007] Initiative Hub'], ['folder', '/Initiatives/CST-007/', 'sp']],
+      tip: ['bulb', 'If discovery starts in the same chat, the row starts as In Progress straight away.'],
+      by: 'Agent 1, after you confirm',
+      ini: { seg: 0, sme: 'No', langs: 'en', hub: 'linked', spec: '—' } },
+    { phase: 1, title: 'Grill the request', sub: 'Before anything is designed, the assistant challenges the ask: who it is for, what they must do afterwards, and whether training is even the fix.',
+      people: ['You', 'Sponsor'], agent: 'a1', skills: ['@grill-discovery', '@pedagogy-and-brand-voice'],
+      prompt: 'Grill me on initiative CST-007. Read the refund SOP and the Teams transcript in /01-SME-Inputs/ first.',
+      does: ['Reads the source files you point to', 'Asks one question at a time: audience, job tasks, success measures, format', 'Lists the gaps only the subject expert can answer'],
+      docs: [['folder', '/01-SME-Inputs/ (SOP, transcript)', 'sp']],
+      tip: ['bulb', 'Short answers are fine. The assistant keeps asking until the gaps are clear.'],
+      by: 'Agent 1, after you confirm', ini: { seg: 1, sme: 'Yes' } },
+    { phase: 1, title: 'Close the expert gaps', sub: 'The open questions go to the Lead SME as one short async brief instead of a long meeting.',
+      people: ['You', 'Lead SME'], agent: 'a1', skills: ['@to-sme-questionnaire'],
+      prompt: 'Generate a 15-minute async SME Discovery & Gap Brief (@to-sme-questionnaire) for [CST-007] from our open discovery gaps.',
+      does: ['Turns the gaps into a 15-minute questionnaire for the SME', 'Publishes it under the initiative hub', 'When the answers are back, you clear Needs SME input'],
+      docs: [['file', '[CST-007] SME Discovery & Gap Brief']],
+      tip: ['bulb', 'While Needs SME input is Yes, the weekly status report lists the initiative as waiting on the SME.'],
+      by: 'You, once the SME has answered', ini: { sme: 'No' } },
+    { phase: 2, title: 'Write and send the spec', sub: 'The Learning Design Spec says what done means: audience, objectives, format, languages, and how the training is cut into learner-sized chunks.',
+      people: ['You', 'Sponsor', 'Lead SME'], agent: 'a1', skills: ['@to-learning-spec', '@domain-glossary-adr'],
+      prompt: 'Turn our settled discovery decisions into a Confluence Learning Design Spec (LDS) for [CST-007] and extract new Glossary/DNT rules.',
+      does: ['Drafts the spec: 3 learner tasks, each a Rise e-learning of 15 min or less, grouped as path-01', 'Records German and Polish as target languages', 'Adds refund terms to the Glossary and Do-Not-Translate list', 'You send the spec to the Sponsor and Lead SME'],
+      docs: [['file', '[CST-007] Learning Design Spec'], ['file', 'Glossary & DNT Registry']],
+      tip: ['bulb', '<b>Chunking happens here.</b> One learner task per e-learning, max 15 minutes (hard cap 20), ending at a natural break.'],
+      by: 'You, when the spec goes out', ini: { seg: 2, spec: 'In Review', langs: 'en · de-DE · pl-PL' } },
+    { phase: 3, title: 'Cut the spec into work items', sub: 'Once the Sponsor and SME approve the spec, it becomes one work item per learner task, plus one translation item for the whole path.',
+      people: ['You', 'Sponsor', 'Lead SME'], agent: 'a2', skills: ['@to-work-items'],
+      prompt: 'Read the approved Confluence LDS for [CST-007] and preview the Lead EN work items, the selected project translation items, and the dependency breakdown.',
+      does: ['Previews the items and their dependencies in a table', 'Creates the 3 English items as Refined, each with a self-contained brief', 'Creates the translation item as Blocked by all 3', 'Moves the initiative into build'],
+      docs: [['file', 'Spec status: Approved']],
+      tip: ['lock', '<b>Gate.</b> No work items until the spec is approved, and no translation until English is signed off.', 'gate'],
+      by: 'Agent 2, after you confirm', ini: { seg: 3, spec: 'Approved' },
+      add: [['01', 'Check eligibility', 'Rise · 10 min', 'Refined'], ['02', 'Issue a refund', 'Rise · 15 min', 'Refined'], ['03', 'Handle exceptions', 'Rise · 12 min', 'Refined'], ['04', 'Path translation', 'de-DE · pl-PL', 'Blocked', '01 · 02 · 03']] },
+    { phase: 4, title: 'Draft slice 1 in the studio', sub: 'Open a fresh chat for one work item. The assistant reads the brief and spec, prototypes the key interaction, then writes the storyboard and build pack.',
+      people: ['You'], agent: 'a3', skills: ['@implement-rise', '@interactive-code-and-visuals'],
+      prompt: 'Pick up work item [CST-007-01] (Articulate Rise 360): start Pass 1 in Canvas by proposing Lesson Blueprints and prototyping 1–2 Signature HTML Code Blocks.',
+      does: ['Pass 1: lesson blueprints and a playable prototype in Canvas', 'Pass 2: storyboard in Confluence plus the Rise Magic Import pack', 'Saves the pack to /02-Authoring-Packs/ and links the storyboard'],
+      docs: [['file', '[CST-007-01] Rise 360 Storyboard'], ['folder', '/02-Authoring-Packs/', 'sp']],
+      tip: ['bulb', 'Pausing halfway? Ask for a handoff with <b>@ld-status-and-handoff</b>; the next chat picks up from the item key alone.'],
+      by: 'Agent 3, after you confirm', items: { '01': { status: ['In Progress'], story: true } } },
+    { phase: 5, title: 'Check it with fresh eyes', sub: 'A different assistant in a new chat reviews the storyboard against the spec, glossary, accessibility and translation readiness.',
+      people: ['You'], agent: 'a4', skills: ['@qa-review'],
+      prompt: 'Run a fresh-context @qa-review on Confluence Storyboard [CST-007-01] against its parent LDS [CST-007] and Glossary.',
+      does: ['Returns a verdict with Blockers and concrete rewrites', 'Blockers? Apply the rewrites in Agent 3 and run QA again', 'Zero Blockers: sets QA passed and moves the item to In Review'],
+      docs: [['file', 'Storyboard: Passed @qa-review']],
+      tip: ['lock', '<b>Gate.</b> Fix Blockers before you build in Rise or show anything to the SME.', 'gate'],
+      by: 'Agent 4, after you confirm', items: { '01': { status: ['In Review'], qa: true } } },
+    { phase: 5, title: 'Build in Rise, SME reviews', sub: 'Now you build the real course from the pack, and the SME reviews one small finished piece instead of a whole course.',
+      people: ['You', 'Lead SME'], agent: null, tool: 'Rise 360', skills: [],
+      prompt: 'Import the Magic Import .docx into Rise, paste the Code Blocks, and share the Review 360 link with the SME.',
+      does: ['You add the Review 360 link to the item', 'The SME reviews facts and practice activities', 'An open SME question sends the item to Blocked (Needs SME input = Yes) until it is answered'],
+      docs: [['file', 'Review 360 link on the item']],
+      tip: ['bulb', 'Write what an item waits on in Handoff notes, so the Blocked view explains itself.'],
+      by: 'You', items: { '01': { status: ['Blocked', 'In Review'] } } },
+    { phase: 6, title: 'Lock the English version', sub: 'SME sign-off is the hard gate. Locking means the English is final, so translations start from content that will not change.',
+      people: ['You', 'Lead SME'], agent: null, tool: 'SharePoint', skills: [],
+      prompt: 'Export the signed-off course to /03-Lead-Exports/, then set Status = Done and Lead locked = Yes.',
+      does: ['Done plus Lead locked = Yes means English is signed off', 'The translation item stays Blocked until all three English items are locked'],
+      docs: [['folder', '/03-Lead-Exports/ (SCORM, XLIFF)', 'sp']],
+      tip: ['lock', '<b>Gate.</b> There is no "Lead Locked" status: it is Done plus the Lead locked column set to Yes.', 'gate'],
+      by: 'You', items: { '01': { status: ['Done'], lock: true } } },
+    { phase: 6, title: 'Repeat for slices 2 and 3', sub: 'Each slice runs the same loop: draft, QA, build, SME sign-off, lock. Slices of one path can run in parallel.',
+      people: ['You', 'Lead SME'], agent: 'a2', skills: ['@ld-status-and-handoff'],
+      prompt: 'Generate a weekly stakeholder status update for initiative CST-007 based on the live SharePoint lists and Confluence progress.',
+      does: ['Slices 2 and 3 travel Refined → In Progress → In Review → Done', 'Agent 2 reports progress and blockers from the lists, never from memory', 'Handoff notes keep each item resumable by anyone'],
+      docs: [['file', '[CST-007-02] and [-03] Storyboards']],
+      tip: ['bulb', 'Only set Blocked by between slices when a later slice reuses something from an earlier one.'],
+      by: 'Agents 3 and 4, and you',
+      items: { '02': { status: ['In Progress', 'In Review', 'Done'], story: true, qa: true, lock: true }, '03': { status: ['In Progress', 'In Review', 'Done'], story: true, qa: true, lock: true } } },
+    { phase: 7, title: 'Translation unblocks', sub: 'With all three English items locked, the translation item is ready to start.',
+      people: ['You'], agent: 'a2', skills: ['@ld-status-and-handoff'],
+      prompt: 'Audit all open work items of initiative CST-007 for blocked dependencies, translation items ready to unblock, or missing Lead-Lock gates.',
+      does: ['With the optional Power Automate flow, the item moves to To Do and the assignee gets a Teams message', 'Without the flow, Agent 2 spots it and offers to move it'],
+      docs: [],
+      tip: ['bulb', 'The flow needs only standard connectors (SharePoint, Teams), so no premium licence.'],
+      by: 'The flow, or Agent 2 after you confirm', items: { '04': { status: ['To Do'], wait: '' } } },
+    { phase: 7, title: 'Translate, one language at a time', sub: 'The localization assistant works from the locked English, the glossary and the Do-Not-Translate rules. A native speaker checks each language.',
+      people: ['You', 'Native reviewer'], agent: 'a4', skills: ['@localize-pack'],
+      prompt: 'English Lead items [CST-007-01..03] are Lead Locked. Generate the @localize-pack for de-DE following our Glossary & DNT Registry. Then repeat for pl-PL.',
+      does: ['Checks the Lead Lock gate first and stops if English is not locked', 'Produces the translated Rise XLIFF and Code Blocks per language', 'Native reviewers check; then the item is Done'],
+      docs: [['file', 'Localization Packs (de-DE, pl-PL)'], ['folder', '/04-Localized-Packages/', 'sp']],
+      tip: ['bulb', 'One language per turn keeps long outputs from being cut off.'],
+      by: 'Agent 4, then you after the native check', items: { '04': { status: ['In Progress', 'In Review', 'Done'] } } },
+    { phase: 8, title: 'Go live and close', sub: 'Publish the path in every language, mark each item live, close the initiative, and feed what you learned back into the kit.',
+      people: ['You'], agent: 'a4', skills: ['@retro-improve-ecosystem'],
+      prompt: 'Run @retro-improve-ecosystem on completed initiative CST-007 and propose surgical diffs to our Skills or templates.',
+      does: ['You publish to the LMS and set Published = Yes on every item', 'The initiative moves to Done once every item is Done and live', 'The retro proposes small fixes to skills or templates'],
+      docs: [['file', 'Retro notes and proposed skill changes']],
+      tip: ['bulb', 'Initiative Done means everything is live. Work item Done means signed off.'],
+      by: 'You', ini: { seg: 4 }, items: { '01': { live: true }, '02': { live: true }, '03': { live: true }, '04': { live: true } } }
+  ];
+
+  // Cumulative states
+  const snaps = [];
+  let st = { ini: null, items: [] };
+  const clone = s => JSON.parse(JSON.stringify(s));
+  STEPS.forEach(s => {
+    const before = clone(st);
+    if (s.ini) st.ini = Object.assign(st.ini || {}, s.ini);
+    (s.add || []).forEach(a => st.items.push({ k: a[0], t: a[1], m: a[2], status: a[3], wait: a[4] || '', story: false, qa: false, lock: false, live: false }));
+    Object.entries(s.items || {}).forEach(([k, ch]) => {
+      const it = st.items.find(x => x.k === k);
+      Object.entries(ch).forEach(([f, v]) => { it[f] = Array.isArray(v) ? v[v.length - 1] : v; });
+    });
+    snaps.push({ before, after: clone(st) });
+  });
+
+  const cardHTML = (it, isNew) => '<div class="card' + (isNew ? ' new' : '') + '" data-k="' + it.k + '" style="--c:var(--' + COLS.find(c => c[0] === it.status)[1] + ')">' +
+    '<div class="ck">007-' + it.k + '</div><div class="ct">' + it.t + '</div>' +
+    (it.wait ? '<div class="cw">waits on ' + it.wait + '</div>' : '<div class="cw" hidden></div>') +
+    '<div class="gates">' + GATES.map(g => '<span class="gt' + (it[g[0]] ? ' on' : '') + '" data-g="' + g[0] + '" title="' + g[2] + '">' + I(g[1]) + '</span>').join('') + '</div></div>';
+
+  function liveHTML(i) {
+    const s = STEPS[i], b = snaps[i].before, a = snaps[i].after;
+    const ini = b.ini;
+    const addKeys = (s.add || []).map(x => x[0]);
+    const board = COLS.map(([name, c]) => {
+      const cards = b.items.filter(it => it.status === name).map(it => cardHTML(it, false)).join('');
+      return '<div class="col" style="--c:var(--' + c + ')" data-col="' + name + '"><div class="col-h"><i></i>' + name + '<em></em></div><div class="cards">' + cards + '</div></div>';
+    }).join('');
+    const facts = ini || a.ini;
+    return '<div class="live rise" style="--i:2">' +
+      '<div class="live-h"><h3><span class="rec"></span>SharePoint, live</h3><span class="by">Written by <b>' + s.by + '</b></span></div>' +
+      '<div class="ini"><div class="ini-top"><span class="k">CST-007<small>L&amp;D Initiatives</small></span>' +
+      '<span class="facts">' + [['langs', 'Languages'], ['sme', 'Needs SME input'], ['hub', 'Hub'], ['spec', 'Spec']].map(([f, l]) => '<span class="fact" data-f="' + f + '">' + l + ': <b>' + (ini && ini[f] !== undefined ? ini[f] : '—') + '</b></span>').join('') + '</span></div>' +
+      '<div class="seg' + (ini ? '' : ' empty') + '" data-seg="' + (ini ? ini.seg : 0) + '"><span class="th"></span>' + SEGS.map((x, j) => '<span data-j="' + j + '">' + x + '</span>').join('') + '</div></div>' +
+      '<div class="ini-top" style="margin:0 0 8px"><span class="k">L&amp;D Work Items</span></div>' +
+      '<div class="board">' + board + '</div>' +
+      '<div class="key">' + GATES.map(g => '<span><span class="gt on">' + I(g[1]) + '</span>' + g[2] + '</span>').join('') + '</div>' +
+      (s.docs.length ? '<div class="made"><span class="by">Also created</span>' + s.docs.map((d, j) => '<span class="doc ' + (d[2] || '') + '" style="--i:' + j + '">' + I(d[0]) + d[1] + '</span>').join('') + '</div>' : '') +
+      '</div>';
+  }
+
+  function stepHTML(s, i) {
+    const people = s.people.map(p => '<div class="who"><span class="av">' + I(p === 'You' ? 'user' : 'users') + '</span><small>' + p + '</small></div>').join('');
+    const actor = s.agent ? '<div class="who agent"><span class="av">' + I(AGENTS[s.agent][0]) + '</span><small>' + AGENTS[s.agent][1] + '</small></div>'
+      : '<div class="who tool"><span class="av">' + I('tool') + '</span><small>' + s.tool + '</small></div>';
+    return '<section class="slide" data-phase="' + s.phase + '" aria-label="Step ' + (i + 1) + ': ' + s.title + '"><div class="grid"><div>' +
+      '<span class="num rise"><span>Stop ' + (i + 1) + ' of ' + STEPS.length + '</span>' + PHASES[s.phase] + '</span>' +
+      '<h2 class="title rise" style="--i:1">' + s.title + '</h2><p class="sub rise" style="--i:1">' + s.sub + '</p>' +
+      '<div class="hand rise" style="--i:2">' + people + '<span class="link" aria-hidden="true"></span>' + actor +
+      (s.skills.length ? '<div class="skills">' + s.skills.map(k => '<span class="sk">' + k + '</span>').join('') + '</div>' : '') + '</div>' +
+      '<span class="lbl rise" style="--i:3">' + (s.agent ? 'You type' : 'You do') + '</span><div class="bubble rise" style="--i:3" data-text="' + s.prompt.replace(/"/g, '&quot;') + '">' + s.prompt + '</div>' +
+      '<span class="lbl rise" style="--i:4">What happens</span><ol class="steps rise" style="--i:4">' + s.does.map(d => '<li><span>' + d + '</span></li>').join('') + '</ol>' +
+      '<div class="tip rise ' + (s.tip[2] || '') + '" style="--i:5">' + I(s.tip[0]) + '<span>' + s.tip[1] + '</span></div>' +
+      '</div><div class="slot" data-i="' + i + '"></div></div></section>';
+  }
+
+  const SHEET = [
+    ['Intake', 'You, Sponsor', 'Agent 1', '@init-project', 'Initiative row appears: To Do'],
+    ['Discovery', 'You, Sponsor', 'Agent 1', '@grill-discovery', 'Initiative In Progress; Needs SME input = Yes'],
+    ['SME gaps', 'Lead SME', 'Agent 1', '@to-sme-questionnaire', 'Needs SME input back to No'],
+    ['Spec', 'You, Sponsor, SME', 'Agent 1', '@to-learning-spec', 'Initiative In Review; spec linked; languages set'],
+    ['Work items', 'You', 'Agent 2', '@to-work-items', 'English items Refined; translation Blocked; initiative in build'],
+    ['Draft', 'You', 'Agent 3', '@implement-rise', 'Item In Progress; storyboard linked'],
+    ['QA', 'You', 'Agent 4', '@qa-review', 'QA passed; item In Review'],
+    ['Build and review', 'You, Lead SME', 'Rise 360', '', 'Asset link; Blocked while waiting on the SME'],
+    ['Lead lock', 'You', 'SharePoint', '', 'Done + Lead locked'],
+    ['Unblock', 'Flow or you', 'Agent 2', '@ld-status-and-handoff', 'Translation item To Do'],
+    ['Translate', 'You, native reviewer', 'Agent 4', '@localize-pack', 'Translation item Done'],
+    ['Go live', 'You', 'Agent 4', '@retro-improve-ecosystem', 'Published on every item; initiative Done']
+  ];
+  const sheet = '<section class="slide" data-phase="9" aria-label="Cheat sheet"><span class="num rise"><span>Cheat sheet</span></span>' +
+    '<h2 class="title rise" style="--i:1">The whole line on one page</h2><p class="sub rise" style="--i:1">Keep this next to the board. The last column tells you a stop is finished.</p>' +
+    '<div class="scroll rise" style="--i:2"><table class="sheet"><thead><tr><th>Stop</th><th>Who</th><th>Where</th><th>Skill</th><th>Finished when the lists show</th></tr></thead><tbody>' +
+    SHEET.map((r, j) => '<tr><td><em>' + (j + 1) + '</em>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + (r[3] ? '<code>' + r[3] + '</code>' : '—') + '</td><td>' + r[4] + '</td></tr>').join('') +
+    '</tbody></table></div><div class="tip rise" style="--i:3">' + I('bulb') + '<span>Any time: <b>@ld-status-and-handoff</b> writes a handoff note when you pause, or a weekly status update from the lists. Every assistant has it.</span></div></section>';
+
+  const deck = document.getElementById('deck');
+  deck.insertAdjacentHTML('beforeend', STEPS.map(stepHTML).join('') + sheet);
+  const slides = [...deck.querySelectorAll('.slide')];
+  const total = slides.length;
+  const stations = document.getElementById('stations');
+  stations.innerHTML = PHASES.map((p, j) => '<button class="stn" type="button" data-p="' + j + '" aria-label="' + p + '"><span class="dot">' + (j + 1) + '</span><span class="nm">' + p + '</span></button>').join('');
+  const stns = [...stations.children];
+  stns.forEach(b => b.addEventListener('click', () => go(slides.findIndex(s => +s.dataset.phase === +b.dataset.p))));
+  paint(document);
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [], typer = null;
+  const later = (fn, ms) => timers.push(setTimeout(fn, reduce ? 0 : ms));
+  const stopAll = () => { timers.forEach(clearTimeout); timers = []; clearInterval(typer); };
+
+  function setSeg(el, j) {
+    el.classList.remove('empty');
+    el.querySelector('.th').style.transform = 'translateX(' + (j * 100) + '%)';
+    el.querySelectorAll('[data-j]').forEach(x => x.classList.toggle('cur', +x.dataset.j === j));
+  }
+  function counts(slot) { slot.querySelectorAll('.col').forEach(c => { c.querySelector('em').textContent = c.querySelectorAll('.card').length || ''; }); }
+  function moveCard(slot, card, status) {
+    const first = card.getBoundingClientRect();
+    const col = slot.querySelector('[data-col="' + status + '"] .cards');
+    col.appendChild(card);
+    card.style.setProperty('--c', 'var(--' + COLS.find(c => c[0] === status)[1] + ')');
+    const last = card.getBoundingClientRect();
+    card.animate([{ transform: 'translate(' + (first.left - last.left) + 'px,' + (first.top - last.top) + 'px) scale(1.04)' }, { transform: 'none' }], { duration: reduce ? 0 : 650, easing: 'cubic-bezier(.65,0,.35,1)' });
+    card.classList.add('moving'); later(() => card.classList.remove('moving'), 700);
+    counts(slot);
+  }
+
+  function play(slot) {
+    const i = +slot.dataset.i, s = STEPS[i];
+    slot.innerHTML = liveHTML(i); paint(slot); counts(slot);
+    const seg = slot.querySelector('.seg');
+    if (snaps[i].before.ini) setSeg(seg, snaps[i].before.ini.seg);
+    let t = 900;
+    if (s.ini) {
+      later(() => {
+        if (s.ini.seg !== undefined) setSeg(seg, s.ini.seg);
+        Object.entries(s.ini).forEach(([f, v]) => {
+          const el = slot.querySelector('.fact[data-f="' + f + '"]');
+          if (el) { el.querySelector('b').textContent = v; el.classList.add('hot'); later(() => el.classList.remove('hot'), 1600); }
+        });
+      }, t);
+      t += 700;
+    }
+    (s.add || []).forEach((a, j) => later(() => {
+      const it = snaps[i].after.items.find(x => x.k === a[0]);
+      slot.querySelector('[data-col="' + a[3] + '"] .cards').insertAdjacentHTML('beforeend', cardHTML(Object.assign({}, it, { story: false, qa: false, lock: false, live: false }), true));
+      paint(slot); counts(slot);
+    }, t + j * 260));
+    t += (s.add || []).length * 260;
+    Object.entries(s.items || {}).forEach(([k, ch], n) => {
+      const seq = ch.status || [];
+      seq.forEach((v, j) => later(() => moveCard(slot, slot.querySelector('.card[data-k="' + k + '"]'), v), t + n * 300 + j * 1000));
+      const gt = t + n * 300 + Math.max(seq.length - 1, 0) * 1000 + 500;
+      later(() => {
+        const card = slot.querySelector('.card[data-k="' + k + '"]');
+        GATES.forEach(([g]) => { if (ch[g]) { const e = card.querySelector('[data-g="' + g + '"]'); e.classList.add('on', 'flip'); } });
+        if (ch.wait === '') card.querySelector('.cw').hidden = true;
+      }, gt);
+    });
+  }
+
+  function type(b) {
+    const full = b.dataset.text;
+    if (reduce) { b.textContent = full; return; }
+    let n = 0; b.innerHTML = '<span></span><span class="caret"></span>';
+    const sp = b.firstChild;
+    typer = setInterval(() => { n += 3; sp.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(typer); } }, 18);
+  }
+
+  const counter = document.getElementById('counter'), pbar = document.getElementById('pbar');
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  let cur = 0;
+  function go(i, quiet) {
+    stopAll();
+    cur = Math.max(0, Math.min(total - 1, i));
+    slides.forEach((s, j) => { s.classList.toggle('on', j === cur); s.setAttribute('aria-hidden', j !== cur); });
+    const ph = +slides[cur].dataset.phase;
+    stns.forEach((b, j) => { b.classList.toggle('now', j === ph); b.classList.toggle('past', j < ph); });
+    document.getElementById('trackfill').style.width = ph < 0 ? '0' : Math.min(100, (ph + 0.5) / PHASES.length * 100) + '%';
+    const slot = slides[cur].querySelector('.slot'); if (slot) play(slot);
+    const bub = slides[cur].querySelector('.bubble'); if (bub) type(bub);
+    counter.textContent = cur === 0 ? 'Introduction' : cur === total - 1 ? 'Cheat sheet' : 'Stop ' + cur + ' of ' + STEPS.length;
+    pbar.style.width = (cur / (total - 1) * 100) + '%';
+    prev.disabled = cur === 0; next.disabled = cur === total - 1;
+    if (!quiet) { try { history.replaceState(null, '', '#' + (cur + 1)); } catch (_) {} window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
+  }
+  prev.onclick = () => go(cur - 1);
+  next.onclick = () => go(cur + 1);
+  deck.querySelectorAll('[data-next]').forEach(b => b.onclick = () => go(cur + 1));
+  document.getElementById('replay').onclick = () => go(cur, true);
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  });
+
+  const playBtn = document.getElementById('play');
+  let auto = null;
+  function setAuto(on) {
+    clearInterval(auto); auto = null;
+    playBtn.setAttribute('aria-pressed', on);
+    playBtn.innerHTML = I(on ? 'pause' : 'play') + (on ? 'Pause' : 'Autoplay'); paint(playBtn);
+    if (on) auto = setInterval(() => { if (cur >= total - 1) setAuto(false); else go(cur + 1); }, 10000);
+  }
+  playBtn.onclick = () => setAuto(!auto);
+  setAuto(false);
+
+  const themeBtn = document.getElementById('theme');
+  const sysDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = () => document.documentElement.dataset.theme || (sysDark ? 'dark' : 'light');
+  function setTheme(t, save) {
+    if (t) document.documentElement.dataset.theme = t;
+    const d = theme() === 'dark';
+    themeBtn.innerHTML = I(d ? 'sun' : 'moon') + (d ? 'Light' : 'Dark'); paint(themeBtn);
+    if (save) { try { localStorage.setItem('ld-ecosystem-theme', t); } catch (_) {} }
+  }
+  let saved = null; try { saved = localStorage.getItem('ld-ecosystem-theme'); } catch (_) {}
+  setTheme(saved === 'dark' || saved === 'light' ? saved : null, false);
+  themeBtn.onclick = () => setTheme(theme() === 'dark' ? 'light' : 'dark', true);
+
+  const h = parseInt(location.hash.slice(1), 10);
+  go(Number.isFinite(h) ? h - 1 : 0, true);
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (Number.isFinite(n) && n - 1 !== cur) go(n - 1, true); });
+}
+</script>
+</body>
+</html>
