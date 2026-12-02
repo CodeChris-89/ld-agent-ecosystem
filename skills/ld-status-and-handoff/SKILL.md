@@ -38,3 +38,9 @@ Activate Mode B when asked for a progress update, sprint summary, or sponsor rep
    - **In Flight Next:** Bullet list of active build, SME review, or localization items.
    - **Blockers & Decisions Needed from Stakeholders:** `[Owner] — [Decision/Input Needed] — [Impact if delayed past YYYY-MM-DD]`. Write `"None"` if clear.
 3. Keep language plain and outcome-focused (avoid internal L&D jargon like *XLIFF*, *Bloom's taxonomy*, or *SCORM wrapper* when writing for business sponsors).
+
+---
+
+## Next Step
+
+Next: After a handoff, the next session pastes the starter prompt into the agent it names. After a status update, chase the owners listed under *Blockers & Decisions*. Not sure where an item stands? Run `@whats-next` with its key.

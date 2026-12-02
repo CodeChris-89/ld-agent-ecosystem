@@ -60,3 +60,9 @@ Provide **both** rapid build pathways (documented in `references/synthesia-studi
 ## 4. Two-Step Commit Protocol
 
 Preview the complete Scene Table and Execution Pack in chat/Canvas first. Wait for explicit user confirmation before creating/updating `[CST-XXX-NN] <Title> — Synthesia Script` under **Confluence** `02 — Training Initiatives / [CST-XXX] <Initiative Name>` (creating the `[CST-XXX]` parent page first if missing) and updating the work item in `L&D Work Items` (`Storyboard (Confluence)` link, `Status` = `In Progress`). Instruct the ID to run `@qa-review` in **Agent 4** before sending to SMEs.
+
+---
+
+## Next Step
+
+Next: Run a fresh-context `@qa-review` on the script in a new Agent 4 chat. Not sure where an item stands? Run `@whats-next` with its key.

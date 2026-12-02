@@ -77,3 +77,9 @@ Write all learner-facing copy (Rise blocks, Synthesia spoken narration, WalkMe m
    - Provide descriptive functional alt text for every instructional graphic (mark purely decorative visuals as `Alt: ""`; use `role="img"` + `<title>` on informative inline SVGs).
    - Require closed captions/transcripts on every video/audio element.
    - Never rely solely on color (*"Click the green button"*), fixed pixel heights that clip zoomed/translated text, or unassisted drag-and-drop without a keyboard-accessible native HTML alternative (`<button>`, `<input>`, `:focus-visible`, `aria-live="polite"`).
+
+---
+
+## Next Step
+
+Next: This skill sets standards for other skills and has no next step of its own. Go back to the step you were on. Not sure where an item stands? Run `@whats-next` with its key.

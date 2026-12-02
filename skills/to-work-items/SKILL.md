@@ -83,3 +83,9 @@ Never batch-create list items without human inspection:
    Ask *"Reply `create work items` (or specify adjustments to granularity/assignees) to create these items in the SharePoint list L&D Work Items."*
 3. **Create in Dependency Order:** Create all English Lead items first, then the translation items (so their `Blocked by` lookups can point to existing items). Then set the initiative row to `In Progress`.
 4. After creating the items, read them back and show the live keys and links. Then, after user confirmation, populate **Section 8 (`Work Items & Traceability Index`)** on the Confluence LDS page with the keys, item links and canonical Storyboard titles.
+
+---
+
+## Next Step
+
+Next: Pick up the first `Refined` English Lead item in a fresh Agent 3 chat with its `@implement-*` skill (one chat per item). Not sure where an item stands? Run `@whats-next` with its key.

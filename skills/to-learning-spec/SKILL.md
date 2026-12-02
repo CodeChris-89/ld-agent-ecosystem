@@ -41,3 +41,9 @@ Follow the exact schema in `references/lds-schema.md`:
 1. Draft the complete LDS in chat / Canvas first and highlight any new Glossary terms or `LD-ADR` records that should be saved alongside it.
 2. State the exact target Confluence parent page (`02 — Training Initiatives / [CST-XXX] <Initiative Name>`) and page title (`[CST-XXX] Learning Design Specification (LDS) — <Title>`). Note that if the `[CST-XXX] <Initiative Name>` parent page does not exist yet under `02 — Training Initiatives`, you will create that parent page first upon confirmation.
 3. Wait for explicit confirmation (e.g., *"Publish LDS to Confluence"*) before calling Confluence create/update actions. Once published, return the live Confluence URL.
+
+---
+
+## Next Step
+
+Next: Send the LDS to the Sponsor and Lead SME and move the initiative to `In Review`. Once it is approved, cut it into learner-task slices with `@to-work-items` in Agent 2. Not sure where an item stands? Run `@whats-next` with its key.

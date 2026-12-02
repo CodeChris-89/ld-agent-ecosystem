@@ -47,3 +47,9 @@ Follow the exact format for the deliverable's modality in `references/localizati
 ## 3. Linguistic Self-Check & Two-Step Commit
 
 Before presenting each language pack, run an internal check confirming **zero untranslated English leaks** (except intentional `DNT` terms), **zero mistranslated Glossary synonyms**, **accurate UTF-8 diacritics** (especially Polish `ą/ę/ł/ś/ż`, Czech `č/ě/ř/ů/ž`, and Romanian comma-below `ș/ț`), and **100% adherence to hard character/duration caps**. Preview in chat/Canvas and wait for confirmation before publishing to **Confluence** as **`[CST-XXX-NN] <Title> — Localization Pack (<Locale>)`** under `02 — Training Initiatives / [CST-XXX] <Initiative Name>`, exporting downloadable files in chat, and updating the translation item in `L&D Work Items` (`Status`, `Storyboard (Confluence)` link).
+
+---
+
+## Next Step
+
+Next: When every selected language is drafted, move the item to `In Review` for the native-speaker check. Once approved, set `Done`, publish, and set `Published` = Yes. Not sure where an item stands? Run `@whats-next` with its key.

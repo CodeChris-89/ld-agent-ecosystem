@@ -54,3 +54,9 @@ Generate downloadable source files in chat (via Langdock File Creation, which th
 ## 4. Two-Step Commit Protocol
 
 Preview the Confluence Blueprint and M365 Copilot Pack in chat/Canvas first. Wait for explicit confirmation before publishing `[CST-XXX-NN] <Title> — Workshop Blueprint` to **Confluence** under `02 — Training Initiatives / [CST-XXX] <Initiative Name>` (creating the `[CST-XXX]` parent page first if missing), exporting the downloadable `.docx` files in chat, and updating the work item in `L&D Work Items` (`Storyboard (Confluence)` link, `Status` = `In Progress`). Instruct the ID to run `@qa-review` in **Agent 4** before SME review.
+
+---
+
+## Next Step
+
+Next: Run a fresh-context `@qa-review` on the blueprint in a new Agent 4 chat. Not sure where an item stands? Run `@whats-next` with its key.

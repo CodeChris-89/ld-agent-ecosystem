@@ -53,3 +53,9 @@ Prompt the SME for **one real, non-obvious edge case** (Situation → Tempting W
 2. Ask whether the user wants to:
    - **Publish to Confluence** as `[CST-XXX] SME Discovery & Gap Brief — <Title>` under parent page `02 — Training Initiatives / [CST-XXX] <Initiative Name>` (if the `[CST-XXX] <Initiative Name>` parent page does not exist yet under `02 — Training Initiatives`, create that parent page first upon confirmation), **and/or**
    - **Generate a downloadable `.docx` / `.md` file** in chat (via Langdock File Creation) to send directly to the SME in Teams/Outlook and save to SharePoint `/01-SME-Inputs/`.
+
+---
+
+## Next Step
+
+Next: Send the brief to the Lead SME and set `Needs SME input` = Yes on the initiative. When the answers arrive, draft the spec with `@to-learning-spec` in Agent 1. Not sure where an item stands? Run `@whats-next` with its key.

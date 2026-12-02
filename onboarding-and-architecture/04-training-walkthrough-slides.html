@@ -490,7 +490,7 @@
     '<h2 class="title rise" style="--i:1">The whole line on one page</h2><p class="sub rise" style="--i:1">Keep this next to the board. The last column tells you a stop is finished.</p>' +
     '<div class="scroll rise" style="--i:2"><table class="sheet"><thead><tr><th>Stop</th><th>Who</th><th>Where</th><th>Skill</th><th>Finished when the lists show</th></tr></thead><tbody>' +
     SHEET.map((r, j) => '<tr><td><em>' + (j + 1) + '</em>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + (r[3] ? '<code>' + r[3] + '</code>' : '—') + '</td><td>' + r[4] + '</td></tr>').join('') +
-    '</tbody></table></div><div class="tip rise" style="--i:3">' + I('bulb') + '<span>Any time: <b>@ld-status-and-handoff</b> writes a handoff note when you pause, or a weekly status update from the lists. Every assistant has it.</span></div></section>';
+    '</tbody></table></div><div class="tip rise" style="--i:3">' + I('bulb') + '<span>Any time: <b>@ld-status-and-handoff</b> writes a handoff note when you pause, or a weekly status update from the lists. Not sure how to continue? Ask <b>@whats-next</b> with the item key: it reads the lists and tells you the next step, who does it, and what to paste. Every assistant has both.</span></div></section>';
 
   const deck = document.getElementById('deck');
   deck.insertAdjacentHTML('beforeend', STEPS.map(stepHTML).join('') + sheet);

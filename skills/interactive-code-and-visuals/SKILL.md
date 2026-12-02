@@ -71,3 +71,9 @@ When moving from Canvas prototyping to Confluence commit (Two-Step Commit Protoc
 2. **For Standalone Job Aid Deliverables (`Modality` = `Job aid`) (`[CST-XXX-NN] <Title> — Interactive Job Aid Blueprint`):**
    - Include the **Universal Storyboard Header Block** (`Deliverable ID & Modality: DEL-XX — Interactive Job Aid`), **Decision / Reference Logic Table** for SME sign-off, **Print & Hosting Guide** (SharePoint / Confluence / Rise embed), and the **Appendix Canonical HTML Source** + downloadable `[CST-XXX-NN]-Job-Aid.html` file in chat.
    - Remind the ID to run `@qa-review` in **Agent 4** before SME sign-off (`Done` + `Lead locked`).
+
+---
+
+## Next Step
+
+Next: For a work item, run a fresh-context `@qa-review` in a new Agent 4 chat. For a sandbox prototype, there is no next step until a work item exists. Not sure where an item stands? Run `@whats-next` with its key.

@@ -20,12 +20,12 @@ Step-by-step setup guide to stand up the entire L&D Agent & Skill Ecosystem acro
 4. *Optional:* build the Power Automate flow that moves translation items from `Blocked` to `To Do` when their English items are locked (section 6; Standard connectors only).
 5. Add both list URLs to `00 — L&D Ecosystem Config Index`.
 
-### Step 3: Upload the 16 Modular Skills into Langdock (15 mins)
+### Step 3: Upload the 17 Modular Skills into Langdock (15 mins)
 1. Run `python3 scripts/validate_and_package.py` to generate `.zip` archives in `dist/skills/`.
 2. In **Langdock → Skills → Add Skill → Upload a skill**, drag in each `.zip` bundle from `dist/skills/`:
-   - **Single-file skills** (`grill-discovery`, `to-sme-questionnaire`, `ld-status-and-handoff`, `domain-glossary-adr`, `retro-improve-ecosystem`) import their `SKILL.md` metadata and instructions directly.
+   - **Single-file skills** (`grill-discovery`, `to-sme-questionnaire`, `ld-status-and-handoff`, `domain-glossary-adr`, `retro-improve-ecosystem`, `whats-next`) import their `SKILL.md` metadata and instructions directly.
    - **Reference-bundled skills** (`init-project`, `pedagogy-and-brand-voice`, `to-learning-spec`, `to-work-items`, `implement-rise`, `interactive-code-and-visuals`, `implement-synthesia`, `implement-walkme`, `implement-workshop`, `qa-review`, `localize-pack`) import `SKILL.md` **plus** their `references/*.md` rubrics, project hub templates, HTML/SVG starter templates, and prompt playbooks automatically!
-3. Share all 16 Skills with your **Core L&D Group** (`Viewer` for team members, `Editor` for designated Skill Stewards).
+3. Share all 17 Skills with your **Core L&D Group** (`Viewer` for team members, `Editor` for designated Skill Stewards).
    - *Optional Power-User Boost:* Enable `pedagogy-and-brand-voice` and `grill-discovery` in regular chat for L&D team members so `@grill-discovery` is also reachable outside Agents.
 
 ### Step 4: Configure the 4 Langdock Agents (20 mins)

@@ -47,3 +47,9 @@ Stop grilling as soon as the scope, measurable behavioral objectives (`BO-*`), m
 2. **Candidate Glossary & DNT Terms:** New domain terms, deprecated synonyms, or UI literals spotted (ready for `@domain-glossary-adr`).
 3. **Candidate Decision Records (`LD-ADRs`):** Non-obvious modality pushbacks or scope exclusions worth recording.
 4. **Open SME / Sponsor Questions:** Unresolved items ready to hand straight to `@to-sme-questionnaire` (if gaps block the spec) or `@to-learning-spec` (if ready to draft the Confluence LDS).
+
+---
+
+## Next Step
+
+Next: If open questions block the spec, run `@to-sme-questionnaire`. Otherwise draft the spec with `@to-learning-spec`. Both are in Agent 1. Not sure where an item stands? Run `@whats-next` with its key.

@@ -76,3 +76,9 @@ Output a crisp confirmation block containing:
 Then branch based on the user's intent:
 - **Starting Discovery Now (Default in Agent 1):** Immediately launch **Round 1 of `@grill-discovery`** (3–5 frontier questions on the business problem, observable on-the-job behaviors, and audience)—never re-asking facts already captured during `init-project`.
 - **Logging Intake for Later Pickup:** Output a copy-paste starter prompt for when an ID opens Agent 1 to begin discovery on `CST-XXX`.
+
+---
+
+## Next Step
+
+Next: Start discovery with `@grill-discovery` in Agent 1 (in this chat if you're starting now). Not sure where an item stands? Run `@whats-next` with its key.

@@ -57,3 +57,9 @@ Return a direct, high-signal assessment (zero filler praise):
 1. **Preview in Chat First:** Show the complete QA report in chat/Canvas and ask before posting it as a comment on work item `[CST-XXX-NN]` and/or publishing `[CST-XXX-NN] <Title> — QA Review Report` under Confluence `02 — Training Initiatives / [CST-XXX] <Initiative Name>`.
 2. **If `Verdict = Needs Targeted Revisions`:** Keep the work item in `In Progress` (leave `QA passed` = No). Instruct the ID to apply the **Concrete Rewrites** inside **Agent 3** (or Canvas) to update both the Confluence Storyboard and the downloadable Execution Pack (`.docx`/`.csv`) before building inside the authoring tool or inviting SME review.
 3. **If `Verdict = Ready for SME Review` (Zero Blockers):** Upon confirmation, update the Storyboard's `Draft Status` to `Passed @qa-review`, set `QA passed` = Yes on work item `[CST-XXX-NN]` in `L&D Work Items`, and move its `Status` to `In Review` (SME review).
+
+---
+
+## Next Step
+
+Next: On `Needs Targeted Revisions`, apply the rewrites in Agent 3 and run `@qa-review` again. On `Ready for SME Review`, build in the tool, send it for SME review and move the item to `In Review`. Not sure where an item stands? Run `@whats-next` with its key.

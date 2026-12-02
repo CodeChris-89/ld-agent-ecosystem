@@ -59,3 +59,9 @@ Do **not** log an `LD-ADR` for routine instructional formatting. Propose an `LD-
 Never overwrite a Confluence Glossary or Decision Log silently:
 1. **Preview Diff in Chat:** Render a clean Markdown table of the proposed new/updated Glossary rows or the proposed `LD-ADR` block, naming the exact target Confluence page title/URL.
 2. **Wait for Approval:** Ask *"Reply `save to confluence` (or note edits) to append these entries."* Only invoke the Confluence write/update tool after explicit user confirmation.
+
+---
+
+## Next Step
+
+Next: Go back to the step you were on before saving these entries. Not sure where an item stands? Run `@whats-next` with its key.
