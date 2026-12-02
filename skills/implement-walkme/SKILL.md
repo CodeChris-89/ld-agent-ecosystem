@@ -28,9 +28,9 @@ Consult `references/walkme-builder-blueprint-guide.md` and enforce:
 1. **Pick the Lightest Effective WalkMe Mechanism:**
    - **SmartTips (Guidance or Validation):** Prefer over a full Walk-Thru when only 2–4 specific form fields cause errors! Zero extra clicks for the user.
    - **Launcher:** Non-intrusive on-screen button (`?` or `"Guide Me"`) letting users pull help at the moment of need (always prefer Pull over unsolicited Auto-Play!).
-   - **Smart Walk-Thru:** Limit to **4–7 focused steps**. If a workflow spans 15+ steps across modules, split into 2–3 milestone Walk-Thrus chained via Menu/Launchers.
+   - **Smart Walk-Thru:** Limit to **4–7 focused steps** [G8]. If a workflow spans 15+ steps across modules, split into 2–3 milestone Walk-Thrus chained via Menu/Launchers.
    - **ShoutOut:** Reserve strictly for high-priority release announcements or one-time workflow changes—never spam returning users daily!
-2. **Strict Microcopy Character Ceilings (+30% Localization Buffer Built In):**
+2. **Strict Microcopy Character Ceilings (+30% [G9] Localization Buffer Built In):**
    - **Balloon Title:** **≤ 35 characters** (`en`)
    - **Balloon Body:** **≤ 110 characters** (`en`) — 1 imperative action + 1 brief *why* if non-obvious. Never explain what the button already says (*"Click Save to save"* is forbidden!).
    - **Guidance SmartTip Text:** **≤ 120 characters** (`en`)

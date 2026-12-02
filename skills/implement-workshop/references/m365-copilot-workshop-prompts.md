@@ -50,7 +50,7 @@ Transform the participant sections into a clean, fillable Participant Workbook f
 
 ## 3. Standard VILT Interaction Menu (Prevent Lecture Drift)
 
-Rotate across these interaction patterns every ≤10 minutes in the Run-of-Show:
+Rotate across these interaction patterns every ≤10 minutes [G10] in the Run-of-Show:
 - **Chat Waterfall (`2m`):** Everyone types their gut response to a scenario prompt in Teams chat without pressing Enter until `"3-2-1-Go"` (eliminates anchoring bias from the loudest voice).
 - **Teams Poll Diagnostic (`3m`):** Present a tempting workplace mistake; poll options mirror real trade-offs; debrief the split vote immediately.
 - **Triad Breakout Role-Play (`15–20m`):** *Practitioner* (5m attempt) + *Counterpart* (plays realistic pushback brief) + *Observer* (scores 3 concrete behavioral checkboxes from `BO-*`), then rotate or debrief.

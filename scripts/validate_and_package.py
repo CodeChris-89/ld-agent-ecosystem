@@ -16,6 +16,8 @@ import sys
 import zipfile
 from pathlib import Path
 
+import guardrails
+
 ALLOWED_EXTENSIONS = {
     ".md", ".mdx", ".txt", ".py", ".sh", ".js", ".ts", ".json", ".yaml", ".yml",
     ".toml", ".csv", ".sql", ".xml", ".xsd", ".html", ".css", ".svg", ".pdf",
@@ -133,6 +135,10 @@ def validate_skill_dir(skill_dir: Path) -> tuple[list[str], dict[str, str], int]
     return errors, meta, len(body_stripped)
 
 
+# The central guardrail table ships inside this skill's bundle (see docs/guardrails.md).
+GUARDRAILS_SKILL = "pedagogy-and-brand-voice"
+
+
 def package_skill(skill_dir: Path, out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     zip_path = out_dir / f"{skill_dir.name}.zip"
@@ -141,6 +147,8 @@ def package_skill(skill_dir: Path, out_dir: Path) -> Path:
             if file_path.is_file():
                 arcname = Path(skill_dir.name) / file_path.relative_to(skill_dir)
                 zf.write(file_path, arcname.as_posix())
+        if skill_dir.name == GUARDRAILS_SKILL:
+            zf.write(guardrails.TABLE_FILE, f"{skill_dir.name}/references/guardrails.md")
     return zip_path
 
 
@@ -154,7 +162,7 @@ def main() -> int:
         print("No skill directories found under skills/.")
         return 0
 
-    all_errors: list[str] = []
+    all_errors: list[str] = [f"guardrails: {p}" for p in guardrails.check(guardrails.read_table())]
     print(f"{'SKILL SLUG':<28} {'NAME':<36} {'DESC':>6} {'BODY':>7}  BUNDLE")
     print("-" * 98)
 

@@ -53,7 +53,7 @@ Create both lists on the L&D SharePoint site (`/Sites/LD-Production`), next to t
 | `Path` | Single line of text | `path-01` if the item is a chunk of a Learning Path |
 | `Path order` | Number | Position in the path |
 | `Learner task` | Single line of text | The one job task the learner can do afterwards |
-| `Seat time (min)` | Number | Max 15 for self-paced e-learning (hard cap 20) |
+| `Seat time (min)` | Number | Max 15 for [G1] self-paced e-learning (hard cap 20 [G2]) |
 | `Assigned to` | Person | |
 | `Due` | Date | |
 | `Storyboard (Confluence)` | Hyperlink | `[CST-XXX-NN] <Title> — <Modality Suffix>` page |
@@ -200,9 +200,9 @@ Every work item created by `@to-work-items` gets this brief, so **Agent 3** or *
 
 ## Acceptance Criteria
 - [ ] Every mapped BO-* objective is practiced (no passive info dumps)
-- [ ] Seat time within 15 minutes, one learner task, ends at a natural break (recap + "next up") with its own completion
+- [ ] Seat time within 15 minutes [G1], one learner task, ends at a natural break (recap + "next up") with its own completion
 - [ ] Terms and UI strings match the Glossary & DNT Registry; custom .html Code Blocks / Job Aids keep 100% of strings in a top-of-file COPY JSON object
-- [ ] Localization headroom: +30% characters on UI/buttons/balloons; ≤135 WPM voiceover
+- [ ] Localization headroom: +30% [G9] characters on UI/buttons/balloons; ≤135 WPM [G6] voiceover
 - [ ] Fresh-context @qa-review passed with zero Blockers before SME review
 - [ ] SME sign-off recorded before any translation starts
 ```

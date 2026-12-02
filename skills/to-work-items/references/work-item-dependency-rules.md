@@ -42,7 +42,7 @@ The initiative row (`CST-XXX`) moves `To Do` (Intake) → `In Progress` (Discove
 
 ### Large Training Split into a Learning Path (Learner-Task Slices)
 
-A 90-minute request becomes a path of e-learnings of max 15 minutes each, one per learner task. Each chunk item is a vertical slice that can be built and released on its own:
+A 90-minute request becomes a path of e-learnings of max 15 minutes each [G1], one per learner task. Each chunk item is a vertical slice that can be built and released on its own:
 
 ```text
 [Initiative CST-XXX: Confluence LDS Approved]
@@ -75,7 +75,7 @@ When the LDS already lists one `DEL-*` per learner task, use the normal `[DEL-XX
 - Objectives: <BO-1, BO-2>
 - Learner task: <the one job task the learner can do after this e-learning>
 - Learning Path & order: <path-01, chunk 2 of 6 | none>
-- Seat time: <length, max 15 min for self-paced e-learning>
+- Seat time: <length, max 15 min for self-paced [G1] e-learning>
 
 ## Deliverable Contract
 1. Confluence page: [CST-XXX-NN] <Title> — <Rise 360 Storyboard | Synthesia Script | WalkMe Blueprint | Workshop Blueprint | Interactive Job Aid Blueprint | Localization Pack (<Locale>)>
@@ -93,9 +93,9 @@ When the LDS already lists one `DEL-*` per learner task, use the normal `[DEL-XX
 
 ## Acceptance Criteria & QA Gate
 - [ ] All mapped BO-* objectives include active decision/practice (no passive info dumps or cookie-cutter monotony)
-- [ ] Seat time within 15 minutes, one learner task, and ends at a natural break (recap + "next up") with its own completion
+- [ ] Seat time within 15 minutes [G1], one learner task, and ends at a natural break (recap + "next up") with its own completion
 - [ ] Terms and UI strings match the Confluence Glossary & DNT Registry (and any custom .html Code Blocks/Job Aids isolate 100% of strings in a top-of-file COPY JSON object)
-- [ ] Localization headroom respected (+30% char buffer; ≤135 WPM spoken script)
+- [ ] Localization headroom respected (+30% [G9] char buffer; ≤135 WPM [G6] spoken script)
 - [ ] Passed fresh-context @qa-review audit in Agent 4 (`QA passed` = Yes, zero Blockers, before SME review)
 - [ ] SME factual sign-off recorded (`Done` + `Lead locked` = Yes before any selected translation starts)
 ```

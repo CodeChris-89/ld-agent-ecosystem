@@ -33,7 +33,7 @@ Inspect every lesson, scene, step, or workshop segment across all six lenses (de
 3. **`[Modality & Code Asset Fit]`:** Exceeded Rise block char targets or leaked raw HTML/tags into Magic Import `.docx`? External CDN dependencies, purple-gradient AI slop, or nested outer scrollbars inside Appendix `.html` Code Blocks / Job Aids? Synthesia script >140 WPM or static avatar >25s? WalkMe Walk-Thru >7 steps, redundant *"Click Save to save"* copy, or missing WalkMe Goal?
 4. **`[Glossary & Brand]`:** Used deprecated synonyms? Unquoted UI labels? Corporate/L&D clichés (*"Welcome to this exciting course"* / *"In today's fast-paced world"*) or emoji badge spam?
 5. **`[Accessibility]`:** Missing functional alt-text (`role="img"` + `<title>` on informative SVGs), missing closed-caption/phonetic separation, color-only cues, `<div onclick>` instead of native `<button>`/`<input>`, missing `:focus-visible` / `aria-live="polite"` in custom `.html` widgets, or inaccessible drag-and-drop gates?
-6. **`[Localization Readiness]`:** Violated +30% text expansion headroom or used fixed pixel `height` in CSS that clips German/Polish text? Hardcoded learner strings outside top-of-file `const COPY = { ... }` in Appendix `.html` Code Blocks / Job Aids? Idioms/sports metaphors? Text baked inside `.png` graphics? Unmarked `DNT` UI strings?
+6. **`[Localization Readiness]`:** Violated +30% [G9] text expansion headroom or used fixed pixel `height` in CSS that clips German/Polish text? Hardcoded learner strings outside top-of-file `const COPY = { ... }` in Appendix `.html` Code Blocks / Job Aids? Idioms/sports metaphors? Text baked inside `.png` graphics? Unmarked `DNT` UI strings?
 
 ---
 

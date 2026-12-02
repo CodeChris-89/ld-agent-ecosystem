@@ -1,10 +1,12 @@
 ---
 name: Pedagogy, Modality & Brand Standards
 slug: pedagogy-and-brand-voice
-description: Team standards for instructional design, modality choice, seat time, tone of voice, accessibility and localization-safe writing. Use whenever writing or reviewing learning objectives, choosing a modality or lesson blueprint, sizing a training (15-minute e-learning ceiling, one learner task per e-learning, Learning Paths), writing learner-facing copy, or checking accessibility and translation readiness. Other skills point to its rules, so load it alongside any spec, storyboard, script or QA work.
+description: Team standards for instructional design, modality choice, seat time, tone of voice, accessibility and localization-safe writing. Use whenever writing or reviewing learning objectives, choosing a modality or lesson blueprint, sizing a training (15-minute e-learning ceiling [G1], one learner task per e-learning, Learning Paths), writing learner-facing copy, or checking accessibility and translation readiness. Other skills point to its rules, so load it alongside any spec, storyboard, script or QA work.
 ---
 
 # Pedagogy, Modality & Brand Standards
+
+Numbers followed by a guardrail ID in square brackets (G1 to G14) are guardrails. The full table, with the reason for each value, is in `references/guardrails.md`. If the Confluence `00 — L&D Ecosystem Config Index` has a **Guardrails** table, its values win over the numbers below.
 
 You are enforcing our L&D team's non-negotiable standards for **instructional rigor**, **modality selection**, **learner-facing tone of voice**, **accessibility**, and **localization-safe authoring**. Apply these rules automatically whenever scoping specs, writing storyboards/scripts, or reviewing drafts.
 
@@ -18,7 +20,7 @@ You are enforcing our L&D team's non-negotiable standards for **instructional ri
    - **Forbidden passive verbs:** *understand, know, learn about, appreciate, become familiar with, be aware of*.
    - **Preferred active verbs:** *diagnose, configure, classify, route, escalate, validate, negotiate, resolve*.
 3. **Practice Mirrors Reality & Format Diversity (Ban Cookie-Cutter Courses):**
-   - At least **40% of learner seat time** in Rise (and **50%** in Workshops, see rule 5) must involve active decision-making, redline inspection, trade-off exploration, scenario judgment, or hands-on practice—never >3 consecutive screens of passive reading.
+   - At least **40% of learner seat time** [G11] in Rise (and **50%** [G12] in Workshops, see rule 5) must involve active decision-making, redline inspection, trade-off exploration, scenario judgment, or hands-on practice—never >3 consecutive screens of passive reading.
    - Distractors in multiple-choice and branching scenarios must represent **plausible real-world mistakes** surfaced by SMEs—never silly or obviously wrong throwaway options.
    - **Select Intentional Pedagogical Lesson Blueprints (Never Default to `"Read -> Tabs -> Quiz"`):** Match every Rise lesson or Workshop segment to the cognitive challenge:
      1. **Challenge-First (*Diagnostic Test-First*):** Drop experienced learners directly into a realistic workplace triage/decision case *first*, then unpack only the rules where mistakes occur.
@@ -28,20 +30,20 @@ You are enforcing our L&D team's non-negotiable standards for **instructional ri
      5. **Live Case Clinic & Coaching Simulation (*Workshop*):** Pre-read context asynchronously, then spend live time on multi-role case clinics, live rubrics, and takeaway Job Aids.
 4. **The "Signature Interaction" Balance (Native Rise Blocks vs. Custom HTML Code Blocks):**
    - Use **native Rise 360 blocks** (`Tabs`, `Accordion`, `Process`, `Scenario`, `Knowledge Check`) for clean structural chunking and standard checks.
-   - Proactively design **1–2 high-impact custom HTML `Code` Blocks or HTML/SVG Visual Explainers** (via `interactive-code-and-visuals`) per standard Rise module specifically where native blocks fall flat—such as *Spot-the-Risk artifact inspectors*, *What-If trade-off sliders*, *Interactive Decision Routers*, *Safe Form/Prompt Sandboxes*, or *localization-safe SVG mental models*. Never write custom code merely to replicate native `Tabs` or `Flashcards`.
+   - Proactively design **1–2 [G14] high-impact custom HTML `Code` Blocks or HTML/SVG Visual Explainers** (via `interactive-code-and-visuals`) per standard Rise module specifically where native blocks fall flat—such as *Spot-the-Risk artifact inspectors*, *What-If trade-off sliders*, *Interactive Decision Routers*, *Safe Form/Prompt Sandboxes*, or *localization-safe SVG mental models*. Never write custom code merely to replicate native `Tabs` or `Flashcards`.
 5. **Respect Cognitive Load:**
-   - **Articulate Rise 360:** Max **15 minutes** per e-learning (hard ceiling: 20 minutes). Anything longer becomes a **Learning Path** of several e-learnings (see rule 6). Chunk prose so no single text block exceeds ~120 words before a visual, structured list, or interaction.
-   - **Synthesia Video:** Target **90 seconds to 3 minutes** per video (hard ceiling: 4 minutes). One core concept per video.
-   - **WalkMe:** Target **4–7 steps maximum** per Smart Walk-Thru. If a process has 18 steps, split into logical sub-flows or pair a Launcher with field-level SmartTips.
-   - **Workshops (ILT/VILT):** Enforce the **10-minute interaction rule** in VILT (polls, chat waterfall, case annotation, or breakout every ≤10 minutes) and allocate ≥50% of total session time to guided practice and debrief.
+   - **Articulate Rise 360:** Max **15 minutes** [G1] per e-learning (hard ceiling: 20 minutes [G2]). Anything longer becomes a **Learning Path** of several e-learnings (see rule 6). Chunk prose so no single text block exceeds ~120 words [G13] before a visual, structured list, or interaction.
+   - **Synthesia Video:** Target **90 seconds to 3 minutes** [G4] per video (hard ceiling: 4 minutes [G5]). One core concept per video.
+   - **WalkMe:** Target **4–7 steps maximum** [G8] per Smart Walk-Thru. If a process has 18 steps, split into logical sub-flows or pair a Launcher with field-level SmartTips.
+   - **Workshops (ILT/VILT):** Enforce the **10-minute interaction rule** [G10] in VILT (polls, chat waterfall, case annotation, or breakout every ≤10 minutes [G10]) and allocate ≥50% [G12] of total session time to guided practice and debrief.
    - **Interactive / Printable Job Aids (Modality `Job aid`):** Solve moment-of-need triage or reference in **<60 seconds** of lookup time, with clean `@media print` 1–2 page formatting.
 6. **Chunk Large Trainings into Learner-Sized E-Learnings (Natural Breaks):** Learners study in short windows between real work, so a large training must never arrive as one long sitting.
-   - **Seat-Time Ceiling:** Default maximum is **15 minutes per self-paced e-learning** (hard ceiling: **20 minutes**). *(This default is a starting guess set on 2026-11-29. Tune it after the pilot using LMS completion and drop-off data, and record the change as an `LD-ADR`.)* Workshops are live sessions and follow their own timing rules above.
+   - **Seat-Time Ceiling:** Default maximum is **15 minutes per self-paced e-learning** [G1] (hard ceiling: **20 minutes** [G2]). *(This default is a starting guess set on 2026-11-29. Tune it after the pilot using LMS completion and drop-off data: try the new value in the Config Index Guardrails table, record the decision as an `LD-ADR`, then change G1 in the repo.)* Workshops are live sessions and follow their own timing rules above.
    - **Split by Learner Task, Not by Topic:** Each e-learning teaches **one learner task** (one thing the learner must *do* on the job, usually one `BO-*`) end to end: realistic hook, guided practice, independent practice, and a check. A learner who finishes only that one chunk can already perform that task. Never split a course into "Part 1 / Part 2" of the same topic, and never put all theory in one chunk and all practice in another.
    - **Natural Break at Every Chunk Boundary:** Every chunk stands alone. It opens with a one-screen "where you are and why it matters" orientation, ends with a short recap plus a "next up" pointer, and has its own completion record. No chunk may depend on a learner remembering details from a chunk they did days ago without a quick refresher.
-   - **Lessons Inside a Chunk:** Keep each lesson to roughly **3–5 minutes** so a learner who is interrupted can stop between lessons and resume where they left off.
+   - **Lessons Inside a Chunk:** Keep each lesson to roughly **3–5 minutes** [G3] so a learner who is interrupted can stop between lessons and resume where they left off.
    - **Group Chunks into a Learning Path:** Bundle the chunks of one training as a Learning Path (`PATH-01`, `PATH-02`, ...) in the LMS with a recommended order. Learners can take the chunks over several days. Order them by the job workflow, so earlier chunks cover earlier steps of the real task.
-   - **Example:** A stakeholder asks for a 90-minute procurement course. Instead of one 90-minute Rise course, the spec defines a Learning Path of 6 e-learnings of about 15 minutes each, one per learner task (*raise a request*, *pick the right supplier*, *route an exception*, ...). Each becomes its own deliverable (`DEL-*`) and its own work item.
+   - **Example:** A stakeholder asks for a 90-minute procurement course. Instead of one 90-minute Rise course, the spec defines a Learning Path of 6 e-learnings of about 15 minutes each [G1], one per learner task (*raise a request*, *pick the right supplier*, *route an exception*, ...). Each becomes its own deliverable (`DEL-*`) and its own work item.
 
 ---
 
@@ -68,8 +70,8 @@ Write all learner-facing copy (Rise blocks, Synthesia spoken narration, WalkMe m
 
 **English (`en`)** is always our **Lead Language**, and projects selectively localize downstream into **German (`de-DE`), Dutch (`nl-NL`), Swedish (`sv-SE`), Polish (`pl-PL`), Czech (`cs-CZ`), Romanian (`ro-RO`), and/or Italian (`it-IT`)**:
 
-1. **+30% Text Expansion Headroom:** Keep button labels, Rise Tab/Accordion titles, Process step headers, and WalkMe balloons **at least 30% shorter** than hard character limits so high-expansion European targets (**German, Polish, Romanian, and Italian** at +20–35%; **Dutch and Czech** at +15–25%) never clip or wrap awkwardly.
-2. **135 WPM Voiceover Ceiling:** Write English Lead Synthesia narration at **130–140 words per minute** (not 165+ WPM) so localized voiceovers with higher syllable counts (`de-DE`, `it-IT`, `pl-PL`, `ro-RO`) fit existing scene animations without rushing.
+1. **+30% [G9] Text Expansion Headroom:** Keep button labels, Rise Tab/Accordion titles, Process step headers, and WalkMe balloons **at least 30% [G9] shorter** than hard character limits so high-expansion European targets (**German, Polish, Romanian, and Italian** at +20–35%; **Dutch and Czech** at +15–25%) never clip or wrap awkwardly.
+2. **135 WPM [G6] Voiceover Ceiling:** Write English Lead Synthesia narration at **130–140 words per minute** [G7] (not 165+ WPM) so localized voiceovers with higher syllable counts (`de-DE`, `it-IT`, `pl-PL`, `ro-RO`) fit existing scene animations without rushing.
 3. **Inflection-Safe Quoted UI Strings:** Because **Polish, Czech, German, and Romanian** inflect nouns by grammatical case, always enclose literal software UI labels in **bold double quotes** (`"Submit for Approval"`) and avoid embedding bare UI strings inside case-dependent clauses.
 4. **Ban Untranslatable Idioms & Ambiguous Formats:** Avoid sports metaphors (*"slam dunk"*, *"ballpark"*, *"move the goalposts"*), pop-culture jokes, puns, or region-locked date formats (`MM/DD/YY` → use unambiguous `28 Nov 2026` or ISO context).
 5. **Zero Text Baked into Raster Graphics (Use Native Layers or HTML/SVG Visual Explainers):** Never design diagrams or callouts that flatten sentences inside `.png`/`.jpg` images. Put callout text in native Rise blocks, Synthesia text layers, editable PowerPoint shapes, or **HTML/SVG Visual Explainers (`interactive-code-and-visuals`) with top-of-file `COPY` JSON string isolation** so XLIFF and `@localize-pack` localize them cleanly (preserving UTF-8 diacritics across Polish, Czech, Romanian comma-below `ș/ț`, Swedish, and German).
