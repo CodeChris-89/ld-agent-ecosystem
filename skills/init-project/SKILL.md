@@ -1,7 +1,7 @@
 ---
 name: Initialize Training Project (SharePoint + Confluence)
 slug: init-project
-description: Use when initializing, registering, or spinning up a new L&D training project or stakeholder intake request—checks Confluence and the SharePoint list L&D Initiatives for overlapping initiatives, creates the initiative row with the next CST-XXX key, scaffolds the Confluence Initiative Hub page under 02 — Training Initiatives, cross-links both records, and hands off cleanly into @grill-discovery.
+description: Use when a new training request needs a CST-XXX key before discovery: checks the SharePoint list L&D Initiatives and Confluence for overlapping initiatives, creates the initiative row with the next free key, creates the Confluence Initiative Hub page under 02 — Training Initiatives, links both, then hands off to grill-discovery. Also use when a row exists but its hub page is missing. Trigger on "new training request", "register this project", "set up a new initiative", "log this intake". Never creates work items (to-work-items in Agent 2 does that).
 ---
 
 # Initialize Training Project (`init-project`)

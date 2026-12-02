@@ -1,7 +1,7 @@
 ---
 name: What's Next? (Process Guide)
 slug: whats-next
-description: Use when someone is unsure how to continue on a training ("what's next?", "where are we?", "what do I do now?", "which agent do I use?"), names a CST-XXX or CST-XXX-NN key without saying what to do, or asks which of their items need action. Reads the SharePoint lists (L&D Initiatives, L&D Work Items) and the Confluence spec status, places the item on the process route, and gives the one next step, who does it, and a prompt to paste. Read-only.
+description: Use when someone is unsure how to continue on a training ("what's next?", "where are we?", "what do I do now?", "which agent do I use?"), names a CST-XXX or CST-XXX-NN key without saying what to do, or asks which of their items need action. Reads the SharePoint lists (L&D Initiatives, L&D Work Items) and the Confluence spec status, places the item on the process route, and gives the one next step, who does it, and a prompt to paste. Read-only. For a sponsor status report or a handoff note, use ld-status-and-handoff.
 ---
 
 # What's Next? (`whats-next`)
@@ -18,25 +18,25 @@ This skill is **read-only**. It never creates or updates list items or Confluenc
 2. **No key given:** read `L&D Work Items` and `L&D Initiatives` where `Assigned to` / `Owner` = the current user and `Status` ≠ `Done`. List them in one short table (`Key`, `Title`, `Status`, next step in 5 words) sorted by `Due`, and ask which one to look at. If there are none, ask for a key or offer `@init-project` in Agent 1 for a new request.
 3. **Key not found:** say so, and ask the user to check the key. Do not guess.
 
-Columns to read: `Status`, `Type`, `Modality`, `Needs SME input`, `QA passed`, `Lead locked`, `Published`, `Blocked by` (and the status of each linked item), `Storyboard (Confluence)`, `Asset link`, `Handoff notes` (newest entry), `Due`. On the initiative: `Status`, `Spec (Confluence)`, `Languages`, `Target launch`. If `Spec (Confluence)` is set, read the LDS page's `Spec Status`.
+Columns to read: `Status`, `Type`, `Modality`, `Needs SME input`, `QA passed`, `Lead locked`, `Published`, `Blocked by` (and the status of each linked item), `Storyboard (Confluence)`, `Asset link`, `Handoff notes` (newest entry), `Due`. On the initiative: `Status`, `Needs SME input`, `Spec (Confluence)`, `Languages`, `Target launch`, `Notes` (newest entry; initiatives keep handoff notes there). If `Spec (Confluence)` is set, read the LDS page's `Spec Status`.
 
-If the newest `Handoff notes` entry has a next-session prompt, prefer it, and check it still fits the current status.
+If the newest `Handoff notes` entry (or, for an initiative, the newest `Notes` entry) has a next-session prompt, prefer it, and check it still fits the current status.
 
 ---
 
 ## 2. The Route
 
-Initiatives and work items move through nine phases. Place the item in exactly one.
+Initiatives and work items move through nine phases. Place the item in exactly one. A `Blocked` item stays in the phase it was in before it was blocked (check `Handoff notes`).
 
 | # | Phase | Where you are |
 | :--- | :--- | :--- |
 | 1 | Intake | Initiative `To Do`, no spec yet |
-| 2 | Discovery | Initiative `In Progress`, no LDS or LDS `Draft` with open questions |
-| 3 | Spec | Initiative `In Progress`, LDS being drafted |
+| 2 | Discovery | Initiative `In Progress`, no LDS link yet |
+| 3 | Spec | Initiative `In Progress`, LDS `Draft` |
 | 4 | Spec approval | Initiative `In Review` |
 | 5 | Slices | LDS approved, no work items yet |
-| 6 | Build | Lead EN item `Refined`, `In Progress` or `Blocked` |
-| 7 | QA and SME review | Lead EN item `In Progress` waiting on QA, or `In Review` |
+| 6 | Build | Lead EN item `Refined`, or `In Progress` with no storyboard link |
+| 7 | QA and SME review | Lead EN item `In Progress` with a storyboard link, or `In Review` |
 | 8 | Translation | Translation items open |
 | 9 | Publish and retro | Items `Done`, not yet all `Published`; or initiative `Done` |
 

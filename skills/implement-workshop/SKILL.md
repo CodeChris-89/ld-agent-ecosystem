@@ -1,7 +1,7 @@
 ---
 name: Implement Workshop & M365 Copilot Kit
 slug: implement-workshop
-description: Use when designing a live Instructor-Led Training (ILT) or Virtual Workshop (VILT), including Facilitator Run-of-Show, Participant Workbook, interactive HTML case boards/takeaway Job Aids, and M365 Copilot PowerPoint/Word prompts.
+description: Use when designing a live workshop (in-person ILT or Teams VILT) from a Workshop work item (CST-XXX-NN) or a Workshop DEL-* in an approved Learning Design Spec: the minute-by-minute facilitator run-of-show, breakout cases and coaching rubrics, the participant workbook, an optional HTML case board, and M365 Copilot prompts for the PowerPoint deck and Word workbook. Trigger on "workshop", "live session", "facilitator guide", "run of show", "VILT" or a Workshop work item key.
 ---
 
 # Implement Workshop & M365 Copilot Kit (`implement-workshop`)

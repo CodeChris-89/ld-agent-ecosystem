@@ -1,7 +1,7 @@
 ---
 name: Interactive Code Blocks, Visuals & Job Aids
 slug: interactive-code-and-visuals
-description: Use when prototyping or building custom HTML/CSS/JS Code Blocks for Articulate Rise 360, standalone Interactive or Printable Job Aids (Modality: Job aid), interactive Workshop case boards, or localization-safe HTML/SVG visual explainers.
+description: Use when building a self-contained HTML/CSS/JS interactive or an HTML/SVG visual: a custom Code Block for a Rise lesson, a standalone interactive or printable Job Aid (work item Modality = Job aid), a workshop case board, or a quick playable prototype of an interaction in Canvas. Covers six archetypes (redline inspector, decision router, what-if slider, form or prompt sandbox, simulator or self-check, visual explainer), the COPY JSON for translation, accessibility and print styles. Trigger on "job aid", "decision tree", "interactive", "code block", "calculator", "prototype this interaction" or a Job aid work item key.
 ---
 
 # Interactive Code Blocks, Visuals & Job Aids (`interactive-code-and-visuals`)

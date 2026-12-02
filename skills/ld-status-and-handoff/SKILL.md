@@ -1,7 +1,7 @@
 ---
 name: L&D Session Handoff & Status Report
 slug: ld-status-and-handoff
-description: Use when wrapping up a work session for another colleague or future chat ("handoff"), logging progress and open blockers on a work item, or generating a weekly L&D stakeholder status update from the SharePoint lists (L&D Initiatives, L&D Work Items) and Confluence.
+description: Use to write a handoff note when pausing or passing on work ("wrap up", "handoff", "save where we are for tomorrow"), appended to the work item's Handoff notes or the initiative's Notes, or to write a sponsor-ready status update for an initiative from the SharePoint lists (L&D Initiatives, L&D Work Items) and Confluence ("status update", "weekly report", "how is CST-XXX doing?"). For the single next step on one item, use whats-next instead.
 ---
 
 # L&D Session Handoff & Status Report (`ld-status-and-handoff`)
@@ -15,13 +15,13 @@ Combines Matt Pocock’s `/handoff` skill (preserving state cleanly across state
 Activate Mode A inside **Agent 1, Agent 2, Agent 3, or Agent 4** whenever an Instructional Designer pauses an incomplete discovery, backlog, authoring, or QA/localization session, switches tasks, or hands a deliverable to a peer/builder.
 
 ### Required Handoff Output Structure
-1. **Canonical Pointers:** Work item key (`CST-XXX-NN`) + list item link, Confluence LDS URL, Confluence Storyboard/Draft URL (if started), SharePoint folder.
+1. **Canonical Pointers:** Work item key (`CST-XXX-NN`), or the initiative key (`CST-XXX`) before work items exist, + list item link, Confluence LDS URL, Confluence Storyboard/Draft URL (if started), SharePoint folder.
 2. **Settled in This Session:** Bullet list of concrete decisions made, sections drafted, or SME inputs integrated (so the next session never re-asks them).
 3. **Current State vs. Definition of Done:** What is complete vs. what remains unfinished.
 4. **Open Blockers / Pending Human Actions:** Specific questions waiting on SME, Sponsor, Staging UI, or Legal (`[Owner] — [Question/Action]`).
 5. **Exact Next-Session Starter Prompt:** A copy-paste 2–3 sentence prompt the next ID (or yourself tomorrow) can paste into Agent 1, 2, 3, or 4 to resume cleanly from Confluence and the SharePoint lists with zero lost context.
 
-*Two-Step Commit:* Show the handoff note in chat first and ask *"Append this handoff to the `Handoff notes` of `<CST-XXX-NN>`?"* before writing to the list. Append; never overwrite earlier notes.
+*Two-Step Commit:* Show the handoff note in chat first and ask *"Append this handoff to `<key>`?"* before writing to the list. For a work item (`CST-XXX-NN`) append it to `Handoff notes` in `L&D Work Items`. For initiative-level work with no work item yet (intake, discovery, spec), append it to the initiative's `Notes` in `L&D Initiatives`, which has no `Handoff notes` column. Append; never overwrite earlier notes.
 
 ---
 

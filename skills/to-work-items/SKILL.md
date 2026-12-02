@@ -1,7 +1,7 @@
 ---
 name: To Work Items & Dependency Graph
 slug: to-work-items
-description: Use when breaking down an approved Confluence Learning Design Specification (LDS) into rows in the SharePoint list L&D Work Items (one per deliverable or learner-task slice, plus translation items) with Blocked-by dependencies, including cutting large trainings into learner-task slices.
+description: Use when an approved Confluence Learning Design Specification (LDS) should be broken into rows in the SharePoint list L&D Work Items: one English Lead item per deliverable or per learner-task slice (cutting anything over 15 minutes into slices), translation items only for the selected languages, Blocked-by dependencies, and a self-contained brief on each item. Trigger on "create the work items", "break down the spec", "slice this", "set up the backlog", "the LDS is approved". Adds missing items without creating duplicates.
 ---
 
 # To Work Items & Dependency Graph (`to-work-items`)

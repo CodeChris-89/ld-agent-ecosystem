@@ -1,7 +1,7 @@
 ---
 name: L&D Ecosystem Retrospective & Skill Tuning
 slug: retro-improve-ecosystem
-description: Use after launching a training module, completing SME sign-off, or hitting workflow friction to run a retrospective and propose targeted improvements to Langdock Skills, Confluence templates, or Glossaries.
+description: Use after a training launches, after SME sign-off, or when the process caused friction, to run a short retrospective and propose concrete before/after edits to these Langdock skills, the Confluence templates, or the Glossary and decision log. Trigger on "retro", "lessons learned", "what should we change in the skills?", "this keeps going wrong". Keeps one-off quirks out of the skills.
 ---
 
 # L&D Ecosystem Retrospective & Skill Tuning (`retro-improve-ecosystem`)

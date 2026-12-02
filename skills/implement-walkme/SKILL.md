@@ -1,7 +1,7 @@
 ---
 name: Implement WalkMe In-App Guidance Blueprint
 slug: implement-walkme
-description: Use when designing, scripting, or specifying WalkMe in-app guidance (Smart Walk-Thrus, Launchers, SmartTips, ShoutOuts, Validation rules, and WalkMe Goals) from a SharePoint work item or Confluence Learning Design Spec.
+description: Use when designing WalkMe in-app guidance from a WalkMe work item (CST-XXX-NN) or a WalkMe DEL-* in an approved Learning Design Spec: choosing SmartTips, Launchers, Smart Walk-Thrus or ShoutOuts, balloon microcopy within character limits, triggers, start points and WalkMe Goals, plus the Confluence blueprint and the multi-language text table. Trigger on "WalkMe flow", "walk-thru", "in-app guidance", "tooltips for this form" or a WalkMe work item key.
 ---
 
 # Implement WalkMe In-App Guidance Blueprint (`implement-walkme`)

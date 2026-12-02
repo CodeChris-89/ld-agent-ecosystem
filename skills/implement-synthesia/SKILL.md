@@ -1,7 +1,7 @@
 ---
 name: Implement Synthesia Video Script & Pack
 slug: implement-synthesia
-description: Use when writing a Synthesia AI avatar video script, scene-by-scene video storyboard, or Synthesia Studio / PowerPoint-import prompt pack from a SharePoint work item or Confluence Learning Design Spec.
+description: Use when writing a Synthesia AI avatar video from a Synthesia work item (CST-XXX-NN) or a Synthesia DEL-* in an approved Learning Design Spec: the scene-by-scene script at about 135 words per minute, the Confluence video storyboard, clean captions, and the Synthesia Studio or PowerPoint-import pack. Trigger on "write the video script", "Synthesia video", "avatar video", "explainer video" or a Synthesia work item key. Not for translating an approved script (localize-pack).
 ---
 
 # Implement Synthesia Video Script & Pack (`implement-synthesia`)

@@ -1,7 +1,7 @@
 ---
 name: Domain Glossary, DNT & Decision Records
 slug: domain-glossary-adr
-description: Use when defining, checking, or updating domain terminology, product/UI labels, Do-Not-Translate (DNT) localization rules, Synthesia phonetic cues, or Learning Design Decision Records (LD-ADRs) in Confluence.
+description: Use when a term, role name, acronym or software UI label needs one canonical English spelling, a plain definition, a Do-Not-Translate (DNT) rule or a Synthesia pronunciation, or when a real scope or modality trade-off should be recorded as a Learning Design Decision Record (LD-ADR) in Confluence. Trigger on "what do we call X?", "is this in the glossary?", "should this button name be translated?", "log this decision". Not for writing the spec itself (to-learning-spec).
 ---
 
 # Domain Glossary, DNT & Decision Records (`domain-glossary-adr`)

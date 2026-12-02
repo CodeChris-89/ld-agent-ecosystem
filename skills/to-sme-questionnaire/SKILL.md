@@ -1,7 +1,7 @@
 ---
 name: SME Discovery & Gap Questionnaire
 slug: to-sme-questionnaire
-description: Use when turning unresolved domain questions, missing process details, or messy SharePoint/Teams transcripts into a structured SME questionnaire, async SME discovery brief, or live SME interview guide.
+description: Use when open questions that only a subject matter expert can answer block the spec: turns discovery gaps, SOPs, decks and Teams transcripts into a 15-minute async SME Discovery & Gap Brief of 7-10 questions, or a 25-minute live interview guide. Trigger on "questions for the SME", "SME brief", "interview guide", "what do we still need from the expert?".
 ---
 
 # SME Discovery & Gap Questionnaire (`to-sme-questionnaire`)

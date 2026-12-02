@@ -1,7 +1,7 @@
 ---
 name: Grill Discovery & Needs Analysis
 slug: grill-discovery
-description: Use when starting a new training request, kicking off an L&D initiative, challenging a stakeholder request ("we need a course on X"), running a training needs analysis, or aligning on audience, behaviors, and modality mix before writing a spec.
+description: Use at the start of a new training request to interview the instructional designer before any spec exists: challenge "we need a course on X", find the business problem and the on-the-job behaviors, pick the modality mix (Rise, Synthesia, WalkMe, Workshop, Job aid), split anything over 15 minutes into learner-task chunks, and settle audience, SMEs, assessment and target languages. Trigger on "new training request", "stakeholder wants a course", "needs analysis", "kick off discovery", "grill me". Not for registering the initiative (init-project) or writing the LDS (to-learning-spec).
 ---
 
 # Grill Discovery & Needs Analysis (`grill-discovery`)

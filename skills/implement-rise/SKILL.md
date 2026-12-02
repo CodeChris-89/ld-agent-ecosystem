@@ -1,7 +1,7 @@
 ---
 name: Implement Articulate Rise 360 Module
 slug: implement-rise
-description: Use when storyboarding, prototyping, or building an Articulate Rise 360 eLearning course from a SharePoint work item or Confluence Learning Design Spec, combining Pedagogical Lesson Blueprints, Signature HTML Code Blocks / SVG visuals, Magic Import source documents, and Articulate AI Assistant prompts.
+description: Use when building an Articulate Rise 360 e-learning from a Rise work item (CST-XXX-NN) or a Rise DEL-* in an approved Learning Design Spec, or when prototyping a Rise lesson: lesson blueprint, native block choice, 1-2 custom HTML Code Blocks, the Confluence Rise storyboard, the Magic Import .docx, Code Block files and Articulate AI prompts. Trigger on "build the Rise course", "storyboard this module", "draft the e-learning" or a Rise work item key. For a standalone job aid or one Code Block without a course, use interactive-code-and-visuals.
 ---
 
 # Implement Articulate Rise 360 Module (`implement-rise`)
