@@ -1,7 +1,7 @@
 ---
 name: Localize Lead-Locked Module Pack
 slug: localize-pack
-description: Use when translating or localizing a signed-off English Lead training module (Articulate Rise XLIFF/storyboard + HTML Code Blocks, Synthesia script/dubbing, WalkMe Multi-Language table, Workshop deck/workbook, or Interactive Job Aid) into a project's selected languages (German, Dutch, Swedish, Polish, Czech, Romanian, Italian).
+description: Use when translating a signed-off English Lead deliverable (work item Done + Lead locked) into the project's selected languages (German, Dutch, Swedish, Polish, Czech, Romanian, Italian): Rise storyboards and Code Block COPY JSON, Job aid HTML, Synthesia scripts with timing checks, WalkMe multi-language tables, and workshop decks and workbooks, one language per turn. Trigger on "translate", "localize", "German version", "language pack" or a translation work item key. Stops and warns if the English Lead is not locked yet.
 ---
 
 # Localize Lead-Locked Module Pack (`localize-pack`)
@@ -46,4 +46,10 @@ Follow the exact format for the deliverable's modality in `references/localizati
 
 ## 3. Linguistic Self-Check & Two-Step Commit
 
-Before presenting each language pack, run an internal check confirming **zero untranslated English leaks** (except intentional `DNT` terms), **zero mistranslated Glossary synonyms**, **accurate UTF-8 diacritics** (especially Polish `ą/ę/ł/ś/ż`, Czech `č/ě/ř/ů/ž`, and Romanian comma-below `ș/ț`), and **100% adherence to hard character/duration caps**. Preview in chat/Canvas and wait for confirmation before publishing to **Confluence** as **`[CST-XXX-NN] <Title> — Localization Pack (<Locale>)`** under `02 — Training Initiatives / [CST-XXX] <Initiative Name>`, exporting downloadable files in chat, and updating the translation item in `L&D Work Items` (`Status`, `Storyboard (Confluence)` link).
+Before presenting each language pack, run an internal check confirming **zero untranslated English leaks** (except intentional `DNT` terms), **zero mistranslated Glossary synonyms**, **accurate UTF-8 diacritics** (especially Polish `ą/ę/ł/ś/ż`, Czech `č/ě/ř/ů/ž`, and Romanian comma-below `ș/ț`), and **100% adherence to hard character/duration caps**. Preview in chat/Canvas and wait for confirmation before publishing to **Confluence** as **`[CST-XXX-NN] <Title> — Localization Pack (<Locale>)`** under `02 — Training Initiatives / [CST-XXX] <Initiative Name>`, exporting downloadable files in chat, and updating the translation item in `L&D Work Items`: set `Status` = `In Progress` with the first saved language and add the `Storyboard (Confluence)` link; move it to `In Review` only when every selected language is saved.
+
+---
+
+## Next Step
+
+Next: When every selected language is drafted, move the item to `In Review` for the native-speaker check. Once approved, set `Done`, publish, and set `Published` = Yes. Not sure where an item stands? Run `@whats-next` with its key.

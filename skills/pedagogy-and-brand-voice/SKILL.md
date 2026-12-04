@@ -1,7 +1,7 @@
 ---
 name: Pedagogy, Modality & Brand Standards
 slug: pedagogy-and-brand-voice
-description: Use whenever designing learning objectives, choosing training modalities (Articulate Rise, Synthesia, WalkMe, Workshop, or Interactive Job Aid) and pedagogical lesson blueprints, drafting storyboards/scripts/interactive code blocks, or auditing instructional quality, brand tone, accessibility, and localization readiness.
+description: Team standards for instructional design, modality choice, seat time, tone of voice, accessibility and localization-safe writing. Use whenever writing or reviewing learning objectives, choosing a modality or lesson blueprint, sizing a training (15-minute e-learning ceiling, one learner task per e-learning, Learning Paths), writing learner-facing copy, or checking accessibility and translation readiness. Other skills point to its rules, so load it alongside any spec, storyboard, script or QA work.
 ---
 
 # Pedagogy, Modality & Brand Standards
@@ -18,7 +18,7 @@ You are enforcing our L&D team's non-negotiable standards for **instructional ri
    - **Forbidden passive verbs:** *understand, know, learn about, appreciate, become familiar with, be aware of*.
    - **Preferred active verbs:** *diagnose, configure, classify, route, escalate, validate, negotiate, resolve*.
 3. **Practice Mirrors Reality & Format Diversity (Ban Cookie-Cutter Courses):**
-   - At least **40% of learner seat time** in Rise or Workshops must involve active decision-making, redline inspection, trade-off exploration, scenario judgment, or hands-on practice—never >3 consecutive screens of passive reading.
+   - At least **40% of learner seat time** in Rise (and **50%** in Workshops, see rule 5) must involve active decision-making, redline inspection, trade-off exploration, scenario judgment, or hands-on practice—never >3 consecutive screens of passive reading.
    - Distractors in multiple-choice and branching scenarios must represent **plausible real-world mistakes** surfaced by SMEs—never silly or obviously wrong throwaway options.
    - **Select Intentional Pedagogical Lesson Blueprints (Never Default to `"Read -> Tabs -> Quiz"`):** Match every Rise lesson or Workshop segment to the cognitive challenge:
      1. **Challenge-First (*Diagnostic Test-First*):** Drop experienced learners directly into a realistic workplace triage/decision case *first*, then unpack only the rules where mistakes occur.
@@ -77,3 +77,9 @@ Write all learner-facing copy (Rise blocks, Synthesia spoken narration, WalkMe m
    - Provide descriptive functional alt text for every instructional graphic (mark purely decorative visuals as `Alt: ""`; use `role="img"` + `<title>` on informative inline SVGs).
    - Require closed captions/transcripts on every video/audio element.
    - Never rely solely on color (*"Click the green button"*), fixed pixel heights that clip zoomed/translated text, or unassisted drag-and-drop without a keyboard-accessible native HTML alternative (`<button>`, `<input>`, `:focus-visible`, `aria-live="polite"`).
+
+---
+
+## Next Step
+
+Next: This skill sets standards for other skills and has no next step of its own. Go back to the step you were on. Not sure where an item stands? Run `@whats-next` with its key.

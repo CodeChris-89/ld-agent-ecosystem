@@ -1,7 +1,7 @@
 ---
 name: Implement WalkMe In-App Guidance Blueprint
 slug: implement-walkme
-description: Use when designing, scripting, or specifying WalkMe in-app guidance (Smart Walk-Thrus, Launchers, SmartTips, ShoutOuts, Validation rules, and WalkMe Goals) from a SharePoint work item or Confluence Learning Design Spec.
+description: Use when designing WalkMe in-app guidance from a WalkMe work item (CST-XXX-NN) or a WalkMe DEL-* in an approved Learning Design Spec: choosing SmartTips, Launchers, Smart Walk-Thrus or ShoutOuts, balloon microcopy within character limits, triggers, start points and WalkMe Goals, plus the Confluence blueprint and the multi-language text table. Trigger on "WalkMe flow", "walk-thru", "in-app guidance", "tooltips for this form" or a WalkMe work item key.
 ---
 
 # Implement WalkMe In-App Guidance Blueprint (`implement-walkme`)
@@ -62,3 +62,9 @@ Consult `references/walkme-builder-blueprint-guide.md` and enforce:
 ## 4. Two-Step Commit Protocol
 
 Preview the Confluence Blueprint and Multi-Language Prep Table in chat/Canvas first. Confirm with the user before writing `[CST-XXX-NN] <Title> — WalkMe Blueprint` to **Confluence** under `02 — Training Initiatives / [CST-XXX] <Initiative Name>` (creating the `[CST-XXX]` parent page first if missing), exporting the `.csv` in chat, and updating the work item in `L&D Work Items` (`Storyboard (Confluence)` link, `Status` = `In Progress`). Instruct the ID to run `@qa-review` in **Agent 4** before SME review.
+
+---
+
+## Next Step
+
+Next: Run a fresh-context `@qa-review` on the blueprint in a new Agent 4 chat. Not sure where an item stands? Run `@whats-next` with its key.

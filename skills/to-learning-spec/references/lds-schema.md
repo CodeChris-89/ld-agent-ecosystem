@@ -32,7 +32,7 @@ Use this checklist and Markdown skeleton when generating `[CST-XXX] Learning Des
 | :--- | :--- | :--- | :--- |
 
 ## 4. Blended Modality Architecture
-| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop` \| `Job Aid`) | Learner Task (one per self-paced e-learning) | Learning Path | Target Segment | Est. Seat Time / Length (self-paced max 15 min) | Traces to Objectives | Embed / Delivery Target |
+| Deliverable ID | Title | Modality (`Rise` \| `Synthesia` \| `WalkMe` \| `Workshop` \| `Job aid`) | Learner Task (one per self-paced e-learning) | Learning Path | Target Segment | Est. Seat Time / Length (self-paced max 15 min) | Traces to Objectives | Embed / Delivery Target |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 
 ### 4a. Learning Path & Chunk Map (Required when self-paced learning totals more than 15 minutes)

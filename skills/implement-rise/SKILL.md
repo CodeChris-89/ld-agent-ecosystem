@@ -1,7 +1,7 @@
 ---
 name: Implement Articulate Rise 360 Module
 slug: implement-rise
-description: Use when storyboarding, prototyping, or building an Articulate Rise 360 eLearning course from a SharePoint work item or Confluence Learning Design Spec, combining Pedagogical Lesson Blueprints, Signature HTML Code Blocks / SVG visuals, Magic Import source documents, and Articulate AI Assistant prompts.
+description: Use when building an Articulate Rise 360 e-learning from a Rise work item (CST-XXX-NN) or a Rise DEL-* in an approved Learning Design Spec, or when prototyping a Rise lesson: lesson blueprint, native block choice, 1-2 custom HTML Code Blocks, the Confluence Rise storyboard, the Magic Import .docx, Code Block files and Articulate AI prompts. Trigger on "build the Rise course", "storyboard this module", "draft the e-learning" or a Rise work item key. For a standalone job aid or one Code Block without a course, use interactive-code-and-visuals.
 ---
 
 # Implement Articulate Rise 360 Module (`implement-rise`)
@@ -72,3 +72,9 @@ Generate three coordinated build accelerators:
 
 1. Draft and review in chat / Langdock Canvas first.
 2. Confirm with the user before publishing `[CST-XXX-NN] <Title> — Rise 360 Storyboard` to **Confluence** under `02 — Training Initiatives / [CST-XXX] <Initiative Name>` (creating the `[CST-XXX]` parent page first if missing), exporting the downloadable `[CST-XXX-NN]-Rise-Magic-Import.docx` file in chat, and updating the work item in `L&D Work Items` (`Storyboard (Confluence)` link, `Status` = `In Progress`). Instruct the ID to run a fresh-context `@qa-review` in **Agent 4** before sending to SMEs.
+
+---
+
+## Next Step
+
+Next: Run a fresh-context `@qa-review` on the storyboard in a new Agent 4 chat. Not sure where an item stands? Run `@whats-next` with its key.

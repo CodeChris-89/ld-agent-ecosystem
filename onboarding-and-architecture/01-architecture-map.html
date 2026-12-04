@@ -1215,7 +1215,7 @@
           8-Stage Flow <span class="count-pill">8</span>
         </button>
         <button id="tab-skills" class="view-tab" data-view="skills" type="button">
-          Skill Directory <span class="count-pill">16</span>
+          Skill Directory <span class="count-pill">17</span>
         </button>
       </nav>
 
@@ -1553,12 +1553,12 @@
         </div>
       </section>
 
-      <!-- VIEW 3: 16 MODULAR SKILLS DIRECTORY -->
-      <section id="view-skills" class="view-pane" aria-label="16 Modular Langdock Skills">
+      <!-- VIEW 3: 17 MODULAR SKILLS DIRECTORY -->
+      <section id="view-skills" class="view-pane" aria-label="17 Modular Langdock Skills">
         <div class="skills-board">
           <div class="skills-toolbar">
             <div>
-              <strong style="font-size:15px;">16 Uploadable Langdock Skill Bundles</strong>
+              <strong style="font-size:15px;">17 Uploadable Langdock Skill Bundles</strong>
               <span style="font-size:12.5px;color:var(--ink-muted);margin-left:8px;">Packaged in <code>dist/skills/*.zip</code> with bundled <code>references/</code> rubrics</span>
             </div>
             <input id="skill-search-input" class="search-box" type="search" placeholder="Search @skill, modality, or trigger..." aria-label="Filter 16 skills" />
@@ -1672,7 +1672,7 @@
           id: "agent-1", badge: "Agent 01", tone: "tone-teal", phase: "discovery",
           name: "L&D Strategist & Spec Architect",
           summary: "Initializes new initiatives across the SharePoint lists & Confluence (`@init-project`), runs frontier needs-analysis grilling, distills SME docs into 15-minute gap briefs, and publishes Confluence LDS blueprints.",
-          skills: ["init-project", "grill-discovery", "to-sme-questionnaire", "to-learning-spec", "domain-glossary-adr", "pedagogy-and-brand-voice", "ld-status-and-handoff"],
+          skills: ["init-project", "grill-discovery", "to-sme-questionnaire", "to-learning-spec", "domain-glossary-adr", "pedagogy-and-brand-voice", "ld-status-and-handoff", "whats-next"],
           systems: ["sys-confluence", "sys-sharepoint", "sys-lists"],
           rules: [
             "Confluence: Read & Write Initiative Hub, Briefs & LDS Pages (Two-Step Preview)",
@@ -1686,7 +1686,7 @@
           id: "agent-2", badge: "Agent 02", tone: "tone-slate", phase: "backlog",
           name: "L&D Delivery & Backlog Lead",
           summary: "Translates approved Confluence LDS blueprints into dependency-linked English Lead work items and Lead-Locked translation items in SharePoint, plus concise status updates.",
-          skills: ["to-work-items", "ld-status-and-handoff"],
+          skills: ["to-work-items", "ld-status-and-handoff", "whats-next"],
           systems: ["sys-lists", "sys-confluence"],
           rules: [
             "SharePoint list: Create & update work items (with `Blocked by`) after table preview",
@@ -1700,7 +1700,7 @@
           id: "agent-3", badge: "Agent 03", tone: "tone-clay", phase: "build",
           name: "L&D Multimodal Content Studio",
           summary: "Executes one work item per fresh chat to produce paired outputs: a reviewable Confluence Storyboard plus a downloadable Tool-Native Execution Pack.",
-          skills: ["implement-rise", "interactive-code-and-visuals", "implement-synthesia", "implement-walkme", "implement-workshop", "pedagogy-and-brand-voice", "ld-status-and-handoff"],
+          skills: ["implement-rise", "interactive-code-and-visuals", "implement-synthesia", "implement-walkme", "implement-workshop", "pedagogy-and-brand-voice", "ld-status-and-handoff", "whats-next"],
           systems: ["sys-confluence", "sys-lists", "sys-sharepoint", "sys-rise", "sys-synthesia", "sys-walkme", "sys-workshop"],
           rules: [
             "Run 1 work item per fresh chat to keep context razor-sharp",
@@ -1714,7 +1714,7 @@
           id: "agent-4", badge: "Agent 04", tone: "tone-amber", phase: "qaloc",
           name: "L&D QA, Localization & Retro Auditor",
           summary: "Audits storyboards with fresh eyes before SME review, generates post–Lead-Lock localization packs (1 language per turn), and tunes `SKILL.md` files post-launch.",
-          skills: ["qa-review", "localize-pack", "retro-improve-ecosystem", "pedagogy-and-brand-voice", "domain-glossary-adr", "ld-status-and-handoff"],
+          skills: ["qa-review", "localize-pack", "retro-improve-ecosystem", "pedagogy-and-brand-voice", "domain-glossary-adr", "ld-status-and-handoff", "whats-next"],
           systems: ["sys-confluence", "sys-lists", "sys-lang-policy"],
           rules: [
             "Always run `@qa-review` in a fresh session separate from authoring",
@@ -1790,6 +1790,14 @@
           rules: ["Zero cross-session context loss when switching teammates", "Executive rollups grounded in real work item status"],
           file: "skills/ld-status-and-handoff/SKILL.md",
           prompt: "Generate a concise weekly stakeholder status update for initiative CST-001 from the live SharePoint lists and Confluence."
+        },
+        {
+          id: "whats-next", phase: "backlog", group: "Cross-Cutting Standards", name: "What's Next? (Process Guide)",
+          pocock: "Process guide", agents: ["agent-1", "agent-2", "agent-3", "agent-4"],
+          summary: "Read-only. Reads an initiative or work item from the SharePoint lists and Confluence, places it on the 9-phase route, and names the one next step, who does it, and a prompt to paste.",
+          rules: ["Never guesses from chat history: the lists are the source of truth", "One next step only, with the agent and skill that does it"],
+          file: "skills/whats-next/SKILL.md",
+          prompt: "What's next on CST-001-02? I'm not sure how to continue."
         },
         {
           id: "implement-rise", phase: "build", group: "3. Multimodal Studio (Agent 03)", name: "Implement Articulate Rise 360",

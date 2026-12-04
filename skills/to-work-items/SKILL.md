@@ -1,7 +1,7 @@
 ---
 name: To Work Items & Dependency Graph
 slug: to-work-items
-description: Use when breaking down an approved Confluence Learning Design Specification (LDS) into rows in the SharePoint list L&D Work Items (one per deliverable or learner-task slice, plus translation items) with Blocked-by dependencies, including cutting large trainings into learner-task slices.
+description: Use when an approved Confluence Learning Design Specification (LDS) should be broken into rows in the SharePoint list L&D Work Items: one English Lead item per deliverable or per learner-task slice (cutting anything over 15 minutes into slices), translation items only for the selected languages, Blocked-by dependencies, and a self-contained brief on each item. Trigger on "create the work items", "break down the spec", "slice this", "set up the backlog", "the LDS is approved". Adds missing items without creating duplicates.
 ---
 
 # To Work Items & Dependency Graph (`to-work-items`)
@@ -83,3 +83,9 @@ Never batch-create list items without human inspection:
    Ask *"Reply `create work items` (or specify adjustments to granularity/assignees) to create these items in the SharePoint list L&D Work Items."*
 3. **Create in Dependency Order:** Create all English Lead items first, then the translation items (so their `Blocked by` lookups can point to existing items). Then set the initiative row to `In Progress`.
 4. After creating the items, read them back and show the live keys and links. Then, after user confirmation, populate **Section 8 (`Work Items & Traceability Index`)** on the Confluence LDS page with the keys, item links and canonical Storyboard titles.
+
+---
+
+## Next Step
+
+Next: Pick up the first `Refined` English Lead item in a fresh Agent 3 chat with its `@implement-*` skill (one chat per item). Not sure where an item stands? Run `@whats-next` with its key.

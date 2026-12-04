@@ -1,7 +1,7 @@
 ---
 name: Implement Workshop & M365 Copilot Kit
 slug: implement-workshop
-description: Use when designing a live Instructor-Led Training (ILT) or Virtual Workshop (VILT), including Facilitator Run-of-Show, Participant Workbook, interactive HTML case boards/takeaway Job Aids, and M365 Copilot PowerPoint/Word prompts.
+description: Use when designing a live workshop (in-person ILT or Teams VILT) from a Workshop work item (CST-XXX-NN) or a Workshop DEL-* in an approved Learning Design Spec: the minute-by-minute facilitator run-of-show, breakout cases and coaching rubrics, the participant workbook, an optional HTML case board, and M365 Copilot prompts for the PowerPoint deck and Word workbook. Trigger on "workshop", "live session", "facilitator guide", "run of show", "VILT" or a Workshop work item key.
 ---
 
 # Implement Workshop & M365 Copilot Kit (`implement-workshop`)
@@ -54,3 +54,9 @@ Generate downloadable source files in chat (via Langdock File Creation, which th
 ## 4. Two-Step Commit Protocol
 
 Preview the Confluence Blueprint and M365 Copilot Pack in chat/Canvas first. Wait for explicit confirmation before publishing `[CST-XXX-NN] <Title> — Workshop Blueprint` to **Confluence** under `02 — Training Initiatives / [CST-XXX] <Initiative Name>` (creating the `[CST-XXX]` parent page first if missing), exporting the downloadable `.docx` files in chat, and updating the work item in `L&D Work Items` (`Storyboard (Confluence)` link, `Status` = `In Progress`). Instruct the ID to run `@qa-review` in **Agent 4** before SME review.
+
+---
+
+## Next Step
+
+Next: Run a fresh-context `@qa-review` on the blueprint in a new Agent 4 chat. Not sure where an item stands? Run `@whats-next` with its key.

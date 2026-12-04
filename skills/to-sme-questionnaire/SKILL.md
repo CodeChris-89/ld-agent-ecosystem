@@ -1,7 +1,7 @@
 ---
 name: SME Discovery & Gap Questionnaire
 slug: to-sme-questionnaire
-description: Use when turning unresolved domain questions, missing process details, or messy SharePoint/Teams transcripts into a structured SME questionnaire, async SME discovery brief, or live SME interview guide.
+description: Use when open questions that only a subject matter expert can answer block the spec: turns discovery gaps, SOPs, decks and Teams transcripts into a 15-minute async SME Discovery & Gap Brief of 7-10 questions, or a 25-minute live interview guide. Trigger on "questions for the SME", "SME brief", "interview guide", "what do we still need from the expert?".
 ---
 
 # SME Discovery & Gap Questionnaire (`to-sme-questionnaire`)
@@ -53,3 +53,9 @@ Prompt the SME for **one real, non-obvious edge case** (Situation → Tempting W
 2. Ask whether the user wants to:
    - **Publish to Confluence** as `[CST-XXX] SME Discovery & Gap Brief — <Title>` under parent page `02 — Training Initiatives / [CST-XXX] <Initiative Name>` (if the `[CST-XXX] <Initiative Name>` parent page does not exist yet under `02 — Training Initiatives`, create that parent page first upon confirmation), **and/or**
    - **Generate a downloadable `.docx` / `.md` file** in chat (via Langdock File Creation) to send directly to the SME in Teams/Outlook and save to SharePoint `/01-SME-Inputs/`.
+
+---
+
+## Next Step
+
+Next: Send the brief to the Lead SME and set `Needs SME input` = Yes on the initiative. When the answers arrive, draft the spec with `@to-learning-spec` in Agent 1. Not sure where an item stands? Run `@whats-next` with its key.

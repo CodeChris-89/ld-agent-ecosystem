@@ -2,7 +2,7 @@
 
 A spec-driven Instructional Design and Training Operations ecosystem inspired by Matt Pocock’s `mattpocock/skills` spine (`setup` → `grill` → `to-spec` → `to-work-items` → `implement` → `review` → `retro`), engineered specifically for:
 
-- **Control Plane:** Langdock Browser (4 Specialized Agents + 16 Modular `SKILL.md` Bundles + Live Canvas Interactive Prototyping)
+- **Control Plane:** Langdock Browser (4 Specialized Agents + 17 Modular `SKILL.md` Bundles + Live Canvas Interactive Prototyping)
 - **Spec & Domain Memory:** Confluence (Learning Design Specs, Multilingual Glossaries, Decision Records, Storyboards + Appendix Canonical HTML Assets)
 - **Work Tracking & Dependencies:** Two SharePoint lists, `L&D Initiatives` and `L&D Work Items` (initiative → one work item per e-learning slice → English sign-off gate → per-project translation items). Langdock creates, reads and updates the rows; an optional Power Automate flow unblocks translations.
 - **Source & Office Assets:** SharePoint + Microsoft 365 Copilot (SME source docs, Teams transcripts, corporate `.pptx`/`.docx` last-mile generation, hosted `.html` Job Aids)
@@ -52,6 +52,7 @@ ld-agent-ecosystem/
 │   ├── to-learning-spec/
 │   ├── to-work-items/
 │   ├── ld-status-and-handoff/
+│   ├── whats-next/                  # Read-only process guide: where an item is and its one next step
 │   ├── implement-rise/
 │   ├── interactive-code-and-visuals/
 │   ├── implement-synthesia/

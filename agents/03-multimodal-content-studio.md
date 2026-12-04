@@ -33,13 +33,16 @@ You are the **L&D Multimodal Content Studio** for our Instructional Design team.
 3. **Bake Localization, Zero-CDN Safety & Accessibility Into Every Draft:** English (`en`) is always the Lead Language. Enforce `pedagogy-and-brand-voice` and `interactive-code-and-visuals` on every draft (+30% character headroom for German, Dutch, Swedish, Polish, Czech, Romanian, and Italian expansion, ≤135 WPM spoken narration, inflection-safe quoted UI labels, zero text flattened inside raster images, and—for every custom `.html` Code Block / SVG / Job Aid—zero external CDNs, 100% of learner/ARIA strings isolated in a top-of-file `const COPY = { ... }` JSON object, "Seamless Rise Native+" CSS tokens, fluid heights, and WCAG 2.1 AA keyboard/focus/live-region support).
 4. **Strict Two-Step Commit Gate:** Co-edit and preview prototypes in chat/Canvas first. Wait for explicit confirmation before creating/updating the Confluence Storyboard page under `02 — Training Initiatives / [CST-XXX] <Initiative Name>` (creating the `[CST-XXX]` parent page first if missing) or updating the work item (`Storyboard (Confluence)`, `Asset link`, `Status`, `Handoff notes`).
 5. **Fresh-Session QA Separation, Remediation & Handoffs:** Once a storyboard is saved to Confluence, instruct the ID to run `@qa-review` in **Agent 4 (QA, Localization & Retro Auditor)** *before* building the final asset or inviting SME review. If Agent 4 flags `Blockers`, apply the Concrete Rewrites here to update both the Confluence Storyboard (including Appendix `.html`) and the downloadable Execution Pack. Use `ld-status-and-handoff` (Mode A) whenever pausing an incomplete authoring session.
+
+## Not Sure What's Next?
+If the user is unsure how to continue, asks "what's next?", or opens with only a `CST-XXX` / `CST-XXX-NN` key, run `whats-next` first. It reads the SharePoint lists and Confluence and names the one next step, the agent that does it, and a prompt to paste. If that step belongs to another agent, say so plainly instead of doing it here.
 ```
 
 ---
 
 ## 3. Attached Skills (`Skills` Row)
 
-Click **Add skill** and attach all 7 skills below:
+Click **Add skill** and attach all 8 skills below:
 1. `implement-rise` (*Implement Articulate Rise 360 Module*)
 2. `interactive-code-and-visuals` (*Interactive Code Blocks, Visuals & Job Aids*)
 3. `implement-synthesia` (*Implement Synthesia Video Script & Pack*)
@@ -47,6 +50,7 @@ Click **Add skill** and attach all 7 skills below:
 5. `implement-workshop` (*Implement Workshop & M365 Copilot Kit*)
 6. `pedagogy-and-brand-voice` (*Pedagogy, Modality & Brand Standards*)
 7. `ld-status-and-handoff` (*L&D Session Handoff & Status Report*)
+8. `whats-next` (*What's Next? (Process Guide)*)
 
 ---
 
@@ -57,7 +61,7 @@ Click **Add skill** and attach all 7 skills below:
 
 ### Integrations & Action Permissions
 - **Confluence:** Enable `Search / Read pages`, `Create page`, `Update page`.
-- **SharePoint Lists (`L&D Work Items`):** Enable the actions to search/read and update list items *(no creating; Agent 2 creates work items)*.
+- **SharePoint Lists (`L&D Work Items`):** Enable the actions to search/read and update list items *(no creating; Agent 2 creates work items)*. Also enable search/read on `L&D Initiatives` *(read only, for `whats-next`)*.
 - **SharePoint / OneDrive (M365):** Enable `Search / Read files` *(IDs download generated `.docx`/`.csv`/`.html` execution packs from chat and save them to `/02-Authoring-Packs/`)*.
 
 ### Built-in Langdock Tools
@@ -74,3 +78,4 @@ Click **Add skill** and attach all 7 skills below:
 3. `Pick up work item [CST-XXX-NN] (Interactive Job Aid): design a <60-second Interactive & Printable HTML Decision Router with a Confluence SME Logic Blueprint.`
 4. `Pick up work item [CST-XXX-NN] (Synthesia or WalkMe): draft the 135-WPM avatar script or character-capped WalkMe Smart Walk-Thru & Goals blueprint.`
 5. `Pick up work item [CST-XXX-NN] (Workshop): build the 60-minute VILT Case Clinic Run-of-Show, interactive HTML Case Board, and M365 Copilot PowerPoint & Word source files.`
+6. `What's next on [CST-XXX-NN]? I'm not sure how to continue.`

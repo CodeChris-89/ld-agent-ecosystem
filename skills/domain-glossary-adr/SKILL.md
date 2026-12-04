@@ -1,7 +1,7 @@
 ---
 name: Domain Glossary, DNT & Decision Records
 slug: domain-glossary-adr
-description: Use when defining, checking, or updating domain terminology, product/UI labels, Do-Not-Translate (DNT) localization rules, Synthesia phonetic cues, or Learning Design Decision Records (LD-ADRs) in Confluence.
+description: Use when a term, role name, acronym or software UI label needs one canonical English spelling, a plain definition, a Do-Not-Translate (DNT) rule or a Synthesia pronunciation, or when a real scope or modality trade-off should be recorded as a Learning Design Decision Record (LD-ADR) in Confluence. Trigger on "what do we call X?", "is this in the glossary?", "should this button name be translated?", "log this decision". Not for writing the spec itself (to-learning-spec).
 ---
 
 # Domain Glossary, DNT & Decision Records (`domain-glossary-adr`)
@@ -59,3 +59,9 @@ Do **not** log an `LD-ADR` for routine instructional formatting. Propose an `LD-
 Never overwrite a Confluence Glossary or Decision Log silently:
 1. **Preview Diff in Chat:** Render a clean Markdown table of the proposed new/updated Glossary rows or the proposed `LD-ADR` block, naming the exact target Confluence page title/URL.
 2. **Wait for Approval:** Ask *"Reply `save to confluence` (or note edits) to append these entries."* Only invoke the Confluence write/update tool after explicit user confirmation.
+
+---
+
+## Next Step
+
+Next: Go back to the step you were on before saving these entries. Not sure where an item stands? Run `@whats-next` with its key.
